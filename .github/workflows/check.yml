@@ -1,0 +1,109 @@
+# The checks a change has to pass, and a build of what a release holds.
+#
+# macos: tools/check.sh, which is the tests and clippy of the three
+#   workspaces (the command line and the library crates, the desktop app,
+#   the web build) and the licence and advisory check. macOS is the system
+#   the desktop app is released for, and its tests need nothing installed
+#   there. Then the release build of the command line.
+# linux: the command line's tests and its release build, the same tests for
+#   a 32-bit target (sizes read from a file are as wide as the machine's
+#   addresses, and the web build's are 32 bits wide), and the web build
+#   itself, made by web/build.sh without the tag-role weights.
+#
+# The desktop bundle (cargo tauri build) is not made here. Nothing is
+# published, uploaded or released by this workflow, and it uses no secrets.
+name: check
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_DENY_VERSION: 0.22.3
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      # Each action is pinned to the commit its tag names.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy --component rustfmt
+          rustup default stable
+      # Downloaded crates only, keyed by the three lock files. The target
+      # folder is not kept: it is several gigabytes.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+          key: crates-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'app/Cargo.lock', 'web/Cargo.lock') }}
+          restore-keys: crates-${{ runner.os }}-
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: deny
+        with:
+          path: ~/.cargo/bin/cargo-deny
+          key: cargo-deny-${{ runner.os }}-${{ runner.arch }}-${{ env.CARGO_DENY_VERSION }}
+      - name: cargo-deny
+        if: steps.deny.outputs.cache-hit != 'true'
+        run: cargo install cargo-deny --version "$CARGO_DENY_VERSION" --locked
+      - name: Check
+        run: tools/check.sh
+      - name: The command line, as released
+        run: cargo build --release --locked -p rung-cli
+
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NARROW: i686-unknown-linux-musl
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal --target "$NARROW" --target wasm32-unknown-unknown
+          rustup default stable
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+          key: crates-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'app/Cargo.lock', 'web/Cargo.lock') }}
+          restore-keys: crates-${{ runner.os }}-
+      - name: Tests
+        run: cargo test --workspace --locked
+      - name: Tests where sizes are 32 bits wide
+        run: cargo test --workspace --locked --target "$NARROW"
+      - name: The command line, as released
+        run: cargo build --release --locked -p rung-cli
+      # The version web/Cargo.toml names; web/build.sh refuses another.
+      - name: The version of wasm-bindgen the web build names
+        id: bindgen
+        run: echo "version=$(sed -n 's/^wasm-bindgen = "=\(.*\)"$/\1/p' web/Cargo.toml)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: bindgen-cache
+        with:
+          path: ~/.cargo/bin/wasm-bindgen
+          key: wasm-bindgen-${{ runner.os }}-${{ runner.arch }}-${{ steps.bindgen.outputs.version }}
+      - name: wasm-bindgen
+        if: steps.bindgen-cache.outputs.cache-hit != 'true'
+        env:
+          VERSION: ${{ steps.bindgen.outputs.version }}
+        run: cargo install wasm-bindgen-cli --version "$VERSION" --locked
+      - name: The web build
+        run: web/build.sh

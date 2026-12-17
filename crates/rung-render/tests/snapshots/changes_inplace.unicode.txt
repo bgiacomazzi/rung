@@ -1,0 +1,46 @@
+~ On rung 14, OTE R201_Steam_Trip was replaced by TON R201_HiHi_Dly.
+  Reactor_R201 / R201_Interlocks / rung 14 · safety · - OTE R201_Steam_Trip · + TON R201_HiHi_Dly 2000 0
+  ~ Rung 14
+    ┆ High-high temperature must hold for 2 s before the trip
+    │  TT2011_HiHi   - R201_Steam_Trip          │
+    ├──────┤ ├─────┬╌╌╌╌╌╌╌╌( )╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┬─┤
+    │              ┃ ┌──────────────────────┐ ┃ │
+    │              └━┤ + TON                ├━┘ │
+    │                │ Timer  R201_HiHi_Dly │   │
+    │                │ Preset          2000 │   │
+    │                │ Accum              0 │   │
+    │                └──────────────────────┘   │
+    ╌╌╌ with - was removed, ━━━ with + was added. Both are drawn in one rung here; they are not parallel logic.
+
++ Rung 15 was added.
+  Reactor_R201 / R201_Interlocks / rung 15 · safety · + [XIC R201_HiHi_Dly.DN , XIC R201_Steam_Trip XIO R201_Trip_Reset] OTE R201_Steam_Trip
+  + Rung 15
+    ┆ Steam trip, held until reset
+    │   + R201_HiHi_Dly.DN                     + R201_Steam_Trip  │
+    ├━┬━━━━━━━━┤ ├━━━━━━━━━━━━━━━━━━━━━━━━━━━┬━━━━━━━━( )━━━━━━━━━┤
+    │ ┃ + R201_Steam_Trip  + R201_Trip_Reset ┃                    │
+    │ └━━━━━━━━┤ ├━━━━━━━━━━━━━━━━┤/├━━━━━━━━┘                    │
+
+~ On rung 6, a branch with XIC AlwaysTrue was added around XIC FSL3104_SealWater_OK.
+  Utilities / P310_Permissives / rung 6 · + XIC AlwaysTrue · ~ TON preset 3000 -> 5000
+  ~ Rung 6
+    │  P310_Start_Req   FSL3104_SealWater_OK   ┌─────────────────┐  P310_Run_Permit  │
+    ├───────┤ ├───────┬─────────┤ ├──────────┬─┤ ~ TON           ├────────( )────────┤
+    │                 ┃ + AlwaysTrue         ┃ │ Timer  P310_Dly │                   │
+    │                 └━━━━━┤ ├━━━━━━━━━━━━━━┘ │ Preset     5000 │                   │
+    │                                          │ Accum         0 │                   │
+    │                                          └─────────────────┘                   │
+
+~ In R201_TempCtl, 1 line was changed and 2 lines were added.
+  Reactor_R201 / R201_TempCtl / line 3
+        2  TIC2011.SP := Recipe.Temp_SP;
+  -     3  TIC2011.SP_HiLim := 140.0;
+  +     3  TIC2011.SP_HiLim := 138.0;
+        4  IF R201_Steam_Trip THEN
+        5      XV2014_Cmd := FALSE;
+  +     6      TIC2011.Mode := MANUAL;
+  +     7      TIC2011.CV := 0.0;
+        8  END_IF;
+
+~ Tag XV2016_FB_Tmr was renamed to XV2016_Fbk_Tmr.
+  project · 37 places · XV2016_FB_Tmr -> XV2016_Fbk_Tmr

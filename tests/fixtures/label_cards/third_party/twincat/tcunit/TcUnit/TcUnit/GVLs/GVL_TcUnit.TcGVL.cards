@@ -1,0 +1,125 @@
+id: 4c65b068c1e2/program:GVL_TcUnit/TcUnitRunner
+tag: TcUnitRunner
+scope: global variable list GVL_TcUnit
+controller: GVL_TcUnit
+type: FB_TcUnitRunner
+kind: global parameter
+description: (none)
+uses in logic: none
+-----
+id: 4c65b068c1e2/program:GVL_TcUnit/TestSuiteIsRegistered
+tag: TestSuiteIsRegistered
+scope: global variable list GVL_TcUnit
+controller: GVL_TcUnit
+type: BOOL
+kind: global parameter
+description: (none)
+uses in logic: none
+-----
+id: 4c65b068c1e2/program:GVL_TcUnit/CurrentTestSuiteBeingCalled
+tag: CurrentTestSuiteBeingCalled
+scope: global variable list GVL_TcUnit
+controller: GVL_TcUnit
+type: POINTER TO FB_TestSuite
+kind: global parameter
+description: (none)
+uses in logic: none
+-----
+id: 4c65b068c1e2/program:GVL_TcUnit/CurrentTestNameBeingCalled
+tag: CurrentTestNameBeingCalled
+scope: global variable list GVL_TcUnit
+controller: GVL_TcUnit
+type: T_MaxString
+kind: global parameter
+description: (none)
+uses in logic: none
+-----
+id: 4c65b068c1e2/program:GVL_TcUnit/GetCpuCounter
+tag: GetCpuCounter
+scope: global variable list GVL_TcUnit
+controller: GVL_TcUnit
+type: GETCPUCOUNTER
+kind: global parameter
+description: (none)
+uses in logic: none
+-----
+id: 4c65b068c1e2/program:GVL_TcUnit/StartedAt
+tag: StartedAt
+scope: global variable list GVL_TcUnit
+controller: GVL_TcUnit
+type: LWORD
+kind: global parameter
+description: (none)
+uses in logic: none
+-----
+id: 4c65b068c1e2/program:GVL_TcUnit/Duration
+tag: Duration
+scope: global variable list GVL_TcUnit
+controller: GVL_TcUnit
+type: LREAL
+kind: global parameter
+description: (none)
+uses in logic: none
+-----
+id: 4c65b068c1e2/program:GVL_TcUnit/CurrentTestIsFinished
+tag: CurrentTestIsFinished
+scope: global variable list GVL_TcUnit
+controller: GVL_TcUnit
+type: BOOL
+kind: global parameter
+description: (none)
+uses in logic: none
+-----
+id: 4c65b068c1e2/program:GVL_TcUnit/IgnoreCurrentTest
+tag: IgnoreCurrentTest
+scope: global variable list GVL_TcUnit
+controller: GVL_TcUnit
+type: BOOL
+kind: global parameter
+description: (none)
+uses in logic: none
+-----
+id: 4c65b068c1e2/program:GVL_TcUnit/NumberOfInitializedTestSuites
+tag: NumberOfInitializedTestSuites
+scope: global variable list GVL_TcUnit
+controller: GVL_TcUnit
+type: UINT
+kind: global parameter
+description: (none)
+uses in logic: none
+-----
+id: 4c65b068c1e2/program:GVL_TcUnit/TestSuiteAddresses
+tag: TestSuiteAddresses
+scope: global variable list GVL_TcUnit
+controller: GVL_TcUnit
+type: ARRAY[1..GVL_Param_TcUnit.MaxNumberOfTestSuites] OF POINTER TO FB_TestSuite
+kind: global parameter
+description: (none)
+uses in logic: none
+-----
+id: 4c65b068c1e2/program:GVL_TcUnit/CurrentlyRunningOrderedTestInTestSuite
+tag: CurrentlyRunningOrderedTestInTestSuite
+scope: global variable list GVL_TcUnit
+controller: GVL_TcUnit
+type: ARRAY[1..GVL_Param_TcUnit.MaxNumberOfTestSuites] OF UINT(1..GVL_Param_TcUnit.Max…
+kind: global parameter
+description: (none)
+uses in logic: none
+-----
+id: 4c65b068c1e2/program:GVL_TcUnit/AdsMessageQueue
+tag: AdsMessageQueue
+scope: global variable list GVL_TcUnit
+controller: GVL_TcUnit
+type: FB_AdsLogStringMessageFifoQueue
+kind: global parameter
+description: (none)
+uses in logic: none
+-----
+id: 4c65b068c1e2/program:GVL_TcUnit/HundredNanosecondToSecond
+tag: HundredNanosecondToSecond
+scope: global variable list GVL_TcUnit
+controller: GVL_TcUnit
+type: LREAL
+kind: global parameter; constant
+description: (none)
+uses in logic: none

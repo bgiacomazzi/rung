@@ -1,0 +1,23 @@
+[
+ "",
+ "\n",
+ "\n\n \n",
+ "XIC(Start_PB) OTE(Motor_Run)",
+ "MotorRunCmd PIDLoop XIC aB ABc aBC ABCd",
+ "Timer1.DN Timer12.PRE T100 x00012 1234 12 100200 0",
+ "tag: Motors\nscope: controller\ntype: BOOL\ndescription: (none)\nuses in logic: 2, in 2 rungs or lines\nread: XIC 2\nnever written in logic\nshown: 2 of 2 places\n[reads] Main / Motor rung 0\n    comment: start and stop\n    XIC(Start_PB) OTE(Motor_Run)\n[reads] Main / Motor line 12\n      a := b;\n    > Motor := Start;\n",
+ "motoring motors motorx mmm mx xm motor motorss",
+ "start Start START sTART StarT startStart",
+ "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+ "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+ "00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+ "abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyza Abcdefghijklmnopqrstuvwxyz",
+ "é É ß … ééé café Ünïcödé naïve",
+ "\u0000\u0001\u001f \t_ __a__ _\u007f_ \u0085     　",
+ "a\r\nb\rc\u000bd\u000ce",
+ "😀 a😀b 👍🏽 １２ ٣ ² Ⅷ",
+ "İstanbul ıi ſ K straße",
+ "x#y%z a.b[c]/t=>1+2-0 \"q\" 'q' `q` {a} <b> a|b a&b a~b a^b a@b a!b a?b a;b a$b a*b a\\b",
+ "[reads] [writes] [reads+writes] [uses] [NL] [UNK] [PAD] [CLS] [Q_ROLE] [Q_PROT] ##s ## ##",
+ "a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c"
+]

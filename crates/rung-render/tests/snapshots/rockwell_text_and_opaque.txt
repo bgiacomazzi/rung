@@ -1,0 +1,17 @@
+== R201_TempCtl
+    1  // jacket temperature cascade
+    2  TIC2011.SP := Recipe.Temp_SP;
+    3  TIC2011.SP_HiLim := 138.0;
+    4  IF R201_Steam_Trip THEN
+    5      XV2014_Cmd := FALSE;
+    6      TIC2011.Mode := MANUAL;
+    7      TIC2011.CV := 0.0;
+    8  END_IF;
+    9  PIDE(TIC2011);
+== Loop_Control
+  (FBD content is not drawn yet. It is kept and compared as text.)
+    sheet 1
+    PIDE TIC2011
+    wire TT2011 -> TIC2011.PV
+== Vendor_Skid
+  (EncodedData content is protected by its author and stays closed.)

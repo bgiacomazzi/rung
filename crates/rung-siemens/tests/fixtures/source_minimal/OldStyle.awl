@@ -1,0 +1,14 @@
+FUNCTION "FC_Old" : Void
+VERSION : 0.1
+   VAR_INPUT 
+      a : Bool;
+      table : Array[0..3] of Int := [1, 2,
+                                     3, 4];
+   END_VAR
+
+BEGIN
+NETWORK
+TITLE = Copy
+      A #a;
+      = "Out";
+END_FUNCTION

@@ -1,0 +1,38 @@
+FUNCTION "FC_StlMore" : VOID
+VERSION : 0.1
+VAR_INPUT
+  Start : BOOL ;
+  Level : INT ;
+END_VAR
+VAR_OUTPUT
+  Lamp : BOOL ;
+  Copy : INT ;
+END_VAR
+VAR_TEMP
+  Edge : BOOL ;
+  Pulse : BOOL ;
+  Ran : BOOL ;
+END_VAR
+BEGIN
+NETWORK
+TITLE = load and transfer
+      L     #Level;
+      T     #Copy;
+NETWORK
+TITLE = an edge between the checks and the write
+      A     #Start;
+      FP    #Edge;
+      =     #Pulse;
+NETWORK
+TITLE = set and reset
+      A     #Pulse;
+      S     #Lamp;
+      A     "DB_Motor".Stop;
+      R     #Lamp;
+NETWORK
+TITLE = a call with parameters
+      CALL  "FC_Stl" (
+           Start := #Start,
+           Stop  := "DB_Motor".Stop,
+           Motor := #Ran);
+END_FUNCTION

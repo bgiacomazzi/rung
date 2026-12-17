@@ -1,0 +1,224 @@
+id: 0c87f67aa117/controller/BatchComplete
+tag: BatchComplete
+scope: controller
+controller: ConveyorDemo
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: OTE 1
+never read in logic
+shown: 1 of 1 places
+[writes] MainProgram / MainRoutine rung 5
+    comment: Indicate when the five-part batch is complete.
+    XIC(Parts.DN) OTE(BatchComplete)
+-----
+id: 0c87f67aa117/controller/DisplayedPartCount
+tag: DisplayedPartCount
+scope: controller
+controller: ConveyorDemo
+type: DINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: ADD 1
+never read in logic
+shown: 1 of 1 places
+[writes] MainProgram / Reporting rung 0
+    comment: A simple arithmetic calculation in a called routine.
+    ADD(Parts.ACC,0,DisplayedPartCount)
+-----
+id: 0c87f67aa117/controller/MotorRunning
+tag: MotorRunning
+scope: controller
+controller: ConveyorDemo
+type: BOOL
+description: (none)
+uses in logic: 4, in 3 rungs or lines
+read: XIC 2, XIO 1
+written: OTE 1
+shown: 3 of 3 places
+[writes] MainProgram / MainRoutine rung 2
+    comment: Motor runs after the startup delay.
+    XIC(StartDelay.DN) XIC(RunLatch) OTE(MotorRunning)
+[reads] MainProgram / MainRoutine rung 4
+    comment: Count pulses only while the motor is running.
+    XIC(MotorRunning) XIC(PartPulse) CTU(Parts,?,?)
+[reads] MainProgram / MainRoutine rung 7
+    comment: Drive the speed command, or clear it when stopped.
+    [XIC(MotorRunning) MOV(SpeedSetpoint,SpeedCommand),XIO(MotorRunning) CLR(SpeedCommand)]
+-----
+id: 0c87f67aa117/controller/PartPulse
+tag: PartPulse
+scope: controller
+controller: ConveyorDemo
+type: BOOL
+description: (none)
+uses in logic: 2, in 2 rungs or lines
+read: XIC 1
+written: OTE 1
+shown: 2 of 2 places
+[writes] MainProgram / MainRoutine rung 3
+    comment: Detect one pulse per passing part.
+    XIC(PartSensor) ONS(SensorMemory) OTE(PartPulse)
+[reads] MainProgram / MainRoutine rung 4
+    comment: Count pulses only while the motor is running.
+    XIC(MotorRunning) XIC(PartPulse) CTU(Parts,?,?)
+-----
+id: 0c87f67aa117/controller/Parts
+tag: Parts
+scope: controller
+controller: ConveyorDemo
+type: COUNTER
+description: (none)
+uses in logic: 4, in 4 rungs or lines
+read: ADD 1, XIC 1
+written: RES 1
+read and written: CTU 1
+members: .ACC read ADD 1; .DN read XIC 1
+shown: 4 of 4 places
+[reads+writes] MainProgram / MainRoutine rung 4
+    comment: Count pulses only while the motor is running.
+    XIC(MotorRunning) XIC(PartPulse) CTU(Parts,?,?)
+[writes] MainProgram / MainRoutine rung 6
+    comment: Reset the batch counter on operator request.
+    XIC(ResetPB) RES(Parts)
+[reads] MainProgram / MainRoutine rung 5
+    comment: Indicate when the five-part batch is complete.
+    XIC(Parts.DN) OTE(BatchComplete)
+[reads] MainProgram / Reporting rung 0
+    comment: A simple arithmetic calculation in a called routine.
+    ADD(Parts.ACC,0,DisplayedPartCount)
+-----
+id: 0c87f67aa117/controller/PartSensor
+tag: PartSensor
+scope: controller
+controller: ConveyorDemo
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: XIC 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / MainRoutine rung 3
+    comment: Detect one pulse per passing part.
+    XIC(PartSensor) ONS(SensorMemory) OTE(PartPulse)
+-----
+id: 0c87f67aa117/controller/ResetPB
+tag: ResetPB
+scope: controller
+controller: ConveyorDemo
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: XIC 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / MainRoutine rung 6
+    comment: Reset the batch counter on operator request.
+    XIC(ResetPB) RES(Parts)
+-----
+id: 0c87f67aa117/controller/RunLatch
+tag: RunLatch
+scope: controller
+controller: ConveyorDemo
+type: BOOL
+description: (none)
+uses in logic: 4, in 3 rungs or lines
+read: XIC 3
+written: OTE 1
+shown: 3 of 3 places
+[reads+writes] MainProgram / MainRoutine rung 0
+    comment: Hold run request until Stop is pressed.
+    XIO(StopPB) [XIC(StartPB),XIC(RunLatch)] OTE(RunLatch)
+[reads] MainProgram / MainRoutine rung 1
+    comment: Delay motor start by 1,000 simulated milliseconds.
+    XIC(RunLatch) TON(StartDelay,?,?)
+[reads] MainProgram / MainRoutine rung 2
+    comment: Motor runs after the startup delay.
+    XIC(StartDelay.DN) XIC(RunLatch) OTE(MotorRunning)
+-----
+id: 0c87f67aa117/controller/SensorMemory
+tag: SensorMemory
+scope: controller
+controller: ConveyorDemo
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read and written: ONS 1
+shown: 1 of 1 places
+[reads+writes] MainProgram / MainRoutine rung 3
+    comment: Detect one pulse per passing part.
+    XIC(PartSensor) ONS(SensorMemory) OTE(PartPulse)
+-----
+id: 0c87f67aa117/controller/SpeedCommand
+tag: SpeedCommand
+scope: controller
+controller: ConveyorDemo
+type: DINT
+description: (none)
+uses in logic: 2, in 1 rungs or lines
+written: CLR 1, MOV 1
+never read in logic
+shown: 1 of 1 places
+[writes] MainProgram / MainRoutine rung 7
+    comment: Drive the speed command, or clear it when stopped.
+    [XIC(MotorRunning) MOV(SpeedSetpoint,SpeedCommand),XIO(MotorRunning) CLR(SpeedCommand)]
+-----
+id: 0c87f67aa117/controller/SpeedSetpoint
+tag: SpeedSetpoint
+scope: controller
+controller: ConveyorDemo
+type: DINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: MOV 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / MainRoutine rung 7
+    comment: Drive the speed command, or clear it when stopped.
+    [XIC(MotorRunning) MOV(SpeedSetpoint,SpeedCommand),XIO(MotorRunning) CLR(SpeedCommand)]
+-----
+id: 0c87f67aa117/controller/StartDelay
+tag: StartDelay
+scope: controller
+controller: ConveyorDemo
+type: TIMER
+description: (none)
+uses in logic: 2, in 2 rungs or lines
+read: XIC 1
+read and written: TON 1
+members: .DN read XIC 1
+shown: 2 of 2 places
+[reads+writes] MainProgram / MainRoutine rung 1
+    comment: Delay motor start by 1,000 simulated milliseconds.
+    XIC(RunLatch) TON(StartDelay,?,?)
+[reads] MainProgram / MainRoutine rung 2
+    comment: Motor runs after the startup delay.
+    XIC(StartDelay.DN) XIC(RunLatch) OTE(MotorRunning)
+-----
+id: 0c87f67aa117/controller/StartPB
+tag: StartPB
+scope: controller
+controller: ConveyorDemo
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: XIC 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / MainRoutine rung 0
+    comment: Hold run request until Stop is pressed.
+    XIO(StopPB) [XIC(StartPB),XIC(RunLatch)] OTE(RunLatch)
+-----
+id: 0c87f67aa117/controller/StopPB
+tag: StopPB
+scope: controller
+controller: ConveyorDemo
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: XIO 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / MainRoutine rung 0
+    comment: Hold run request until Stop is pressed.
+    XIO(StopPB) [XIC(StartPB),XIC(RunLatch)] OTE(RunLatch)

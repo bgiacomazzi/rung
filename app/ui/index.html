@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rung</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="rung.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="main.js"></script>
+</head>
+<body class="dark soft spark">
+<nav id="act" aria-label="Views">
+  <button type="button" data-act="explorer" title="Explorer" aria-label="Explorer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5"/></svg></button>
+  <button type="button" data-act="search" title="Search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg></button>
+  <button type="button" data-act="compare" title="Compare" aria-label="Compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v16H4zM13 4h7v16h-7zM6 9h3M15 9h3M15 13h3"/></svg></button>
+  <button type="button" data-act="protection" title="Protection" aria-label="Protection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6z"/></svg></button>
+</nav>
+<aside id="side"></aside>
+<div id="split" role="separator" aria-orientation="vertical" aria-controls="side" aria-label="Side bar width" tabindex="0"></div>
+<main id="mainw">
+  <div id="tabs" role="tablist" aria-label="Open tabs"></div>
+  <div id="crumb" aria-label="Path"></div>
+  <div id="ed"></div>
+  <section id="panel" aria-label="Panel"></section>
+</main>
+<footer id="status"></footer>
+<div id="pop" role="tooltip"></div>
+<div id="pal" role="dialog" aria-label="Go to">
+  <div class="box">
+    <input id="palq" type="text" role="combobox" aria-expanded="true" aria-controls="pall" aria-autocomplete="list" placeholder="Go to a tag, routine or command" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Go to a tag, routine or command">
+    <div id="pall" role="listbox" aria-label="Go to"></div>
+  </div>
+</div>
+<div id="drop"><div>Drop one file to view it, or two to compare them</div></div>
+<div id="toast" role="status"></div>
+<template id="spark"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M6.500 2.500l1.100 2.900 2.900 1.100-2.900 1.100-1.100 2.900-1.100-2.900-2.900-1.100 2.900-1.100zM11.800 1l.450 1.250 1.250.450-1.250.450-.450 1.250-.450-1.250-1.250-.450 1.250-.450zM11.300 9.600l.500 1.400 1.400.500-1.400.500-.500 1.400-.500-1.400-1.400-.500 1.400-.500z"/></svg></template>
+</body>
+</html>

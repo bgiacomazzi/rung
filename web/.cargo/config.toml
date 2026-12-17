@@ -1,0 +1,9 @@
+# One target directory for the whole repository.
+[build]
+target-dir = "../target"
+
+# WebAssembly SIMD: the tag-role model's matrix product has a kernel for
+# it, and labelling takes about a third of the time. Every current browser
+# runs it (Chrome 91, Firefox 89, Safari 16.4).
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128"]

@@ -1,0 +1,6 @@
+MultiLingualTexts:
+  - id: MLC_a1
+    en-US: Request to open
+  - id: MLC_n1
+    de-DE: Ventil mit Selbsthaltung
+    en-US: Valve with seal-in

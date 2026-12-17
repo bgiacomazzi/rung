@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_Limits" Id="{11111111-2222-4333-8444-555555555604}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	rMax : REAL := 80.0;
+END_VAR
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

@@ -1,0 +1,162 @@
+id: 08aae34b4fc1/program:PLC_PRG/Start
+tag: Start
+scope: program PLC_PRG
+controller: codesys_dialect.project
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: contact 1
+never written in logic
+shown: 1 of 1 places
+[reads] PLC_PRG / PLC_PRG rung 1
+    comment: Start/stop seal-in.
+    [contact(Start),contact(Motor)] contact{negated=true}(Stop) [coil(Motor),coil{latch=set}(Running)]
+-----
+id: 08aae34b4fc1/program:PLC_PRG/Stop
+tag: Stop
+scope: program PLC_PRG
+controller: codesys_dialect.project
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: contact 1
+never written in logic
+shown: 1 of 1 places
+[reads] PLC_PRG / PLC_PRG rung 1
+    comment: Start/stop seal-in.
+    [contact(Start),contact(Motor)] contact{negated=true}(Stop) [coil(Motor),coil{latch=set}(Running)]
+-----
+id: 08aae34b4fc1/program:PLC_PRG/Motor
+tag: Motor
+scope: program PLC_PRG
+controller: codesys_dialect.project
+type: BOOL
+description: (none)
+uses in logic: 3, in 2 rungs or lines
+read: contact 2
+written: coil 1
+shown: 2 of 2 places
+[reads+writes] PLC_PRG / PLC_PRG rung 1
+    comment: Start/stop seal-in.
+    [contact(Start),contact(Motor)] contact{negated=true}(Stop) [coil(Motor),coil{latch=set}(Running)]
+[reads] PLC_PRG / PLC_PRG rung 2
+    contact(Motor) TON@RunTimer{power_in=IN,power_out=Q}(IN:=,PT:=T#5s,Q=>,ET=>Elapsed) coil(AtSpeed)
+-----
+id: 08aae34b4fc1/program:PLC_PRG/Running
+tag: Running
+scope: program PLC_PRG
+controller: codesys_dialect.project
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: coil 1
+never read in logic
+shown: 1 of 1 places
+[writes] PLC_PRG / PLC_PRG rung 1
+    comment: Start/stop seal-in.
+    [contact(Start),contact(Motor)] contact{negated=true}(Stop) [coil(Motor),coil{latch=set}(Running)]
+-----
+id: 08aae34b4fc1/program:PLC_PRG/AtSpeed
+tag: AtSpeed
+scope: program PLC_PRG
+controller: codesys_dialect.project
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: coil 1
+never read in logic
+shown: 1 of 1 places
+[writes] PLC_PRG / PLC_PRG rung 2
+    contact(Motor) TON@RunTimer{power_in=IN,power_out=Q}(IN:=,PT:=T#5s,Q=>,ET=>Elapsed) coil(AtSpeed)
+-----
+id: 08aae34b4fc1/program:PLC_PRG/Ready
+tag: Ready
+scope: program PLC_PRG
+controller: codesys_dialect.project
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: coil 1
+never read in logic
+shown: 1 of 1 places
+[writes] PLC_PRG / PLC_PRG rung 3
+    comment: Result pin has no name.
+    contact{edge=rising}(Enable) AND{power_in=In1,power_out=` `}(In1:=,In2:=???,` `=>) coil{negated=true}(Ready)
+-----
+id: 08aae34b4fc1/program:PLC_PRG/Faulted
+tag: Faulted
+scope: program PLC_PRG
+controller: codesys_dialect.project
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: coil 1
+never read in logic
+shown: 1 of 1 places
+[writes] PLC_PRG / PLC_PRG rung 4
+    [contact(Reset_PB),contact(Auto_Reset)] coil{latch=reset}(Faulted)
+-----
+id: 08aae34b4fc1/program:PLC_PRG/Enable
+tag: Enable
+scope: program PLC_PRG
+controller: codesys_dialect.project
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: contact 1
+never written in logic
+shown: 1 of 1 places
+[reads] PLC_PRG / PLC_PRG rung 3
+    comment: Result pin has no name.
+    contact{edge=rising}(Enable) AND{power_in=In1,power_out=` `}(In1:=,In2:=???,` `=>) coil{negated=true}(Ready)
+-----
+id: 08aae34b4fc1/program:PLC_PRG/Reset_PB
+tag: Reset_PB
+scope: program PLC_PRG
+controller: codesys_dialect.project
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: contact 1
+never written in logic
+shown: 1 of 1 places
+[reads] PLC_PRG / PLC_PRG rung 4
+    [contact(Reset_PB),contact(Auto_Reset)] coil{latch=reset}(Faulted)
+-----
+id: 08aae34b4fc1/program:PLC_PRG/Auto_Reset
+tag: Auto_Reset
+scope: program PLC_PRG
+controller: codesys_dialect.project
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: contact 1
+never written in logic
+shown: 1 of 1 places
+[reads] PLC_PRG / PLC_PRG rung 4
+    [contact(Reset_PB),contact(Auto_Reset)] coil{latch=reset}(Faulted)
+-----
+id: 08aae34b4fc1/program:PLC_PRG/RunTimer
+tag: RunTimer
+scope: program PLC_PRG
+controller: codesys_dialect.project
+type: TON
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read and written: TON 1
+shown: 1 of 1 places
+[reads+writes] PLC_PRG / PLC_PRG rung 2
+    contact(Motor) TON@RunTimer{power_in=IN,power_out=Q}(IN:=,PT:=T#5s,Q=>,ET=>Elapsed) coil(AtSpeed)
+-----
+id: 08aae34b4fc1/program:PLC_PRG/Elapsed
+tag: Elapsed
+scope: program PLC_PRG
+controller: codesys_dialect.project
+type: TIME
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: TON 1
+never read in logic
+shown: 1 of 1 places
+[writes] PLC_PRG / PLC_PRG rung 2
+    contact(Motor) TON@RunTimer{power_in=IN,power_out=Q}(IN:=,PT:=T#5s,Q=>,ET=>Elapsed) coil(AtSpeed)

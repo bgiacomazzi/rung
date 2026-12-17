@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-written hostile input for Rung's tests: well-formed XML whose content is wrong in many ways. -->
+<project xmlns="http://www.plcopen.org/xml/tc6_0201" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <fileHeader companyName="x" productName="x" productVersion="1" creationDateTime="not a date"/>
+  <contentHeader name="Hostile&#x202E;&#9;[31m"><coordinateInfo><fbd><scaling x="1" y="1"/></fbd><ld><scaling x="1" y="1"/></ld><sfc><scaling x="1" y="1"/></sfc></coordinateInfo></contentHeader>
+  <types>
+    <dataTypes>
+      <dataType name=""><baseType/></dataType>
+      <dataType><baseType><struct><variable/><variable name="m"><type><array><baseType/></array></type></variable></struct></baseType></dataType>
+      <dataType name="E"><baseType><enum/></baseType><initialValue><arrayValue><value><structValue><value/></structValue></value></arrayValue></initialValue></dataType>
+    </dataTypes>
+    <pous>
+      <pou name="Evil&#x202E;&#9;[31m" pouType="&#x202E;&#9;[31m">
+        <interface><returnType/><localVars><variable name="v"><type><derived/></type><initialValue/></variable></localVars><bogusVars/></interface>
+        <actions><action/><action name="A"><body><LD><contact/><coil localId=""/></LD></body></action></actions>
+        <transitions><transition name="T"><body/></transition></transitions>
+        <body>
+          <LD>
+            <leftPowerRail localId="1"><connectionPointOut formalParameter=""/></leftPowerRail>
+            <!-- positions that are not numbers, or huge -->
+            <contact localId="2"><position x="1e999" y="-99999999999999999999999"/><connectionPointIn><connection refLocalId="1"/></connectionPointIn><connectionPointOut/><variable>a&#x202E;&#9;[31m</variable></contact>
+            <coil localId="3"><position x="NaN" y=""/><connectionPointIn><connection refLocalId="2"/><connection refLocalId="2"/></connectionPointIn><variable/></coil>
+            <!-- a block wired to itself on every pin, with pins that have no name -->
+            <block localId="4"><inputVariables><variable><connectionPointIn><connection refLocalId="4"/></connectionPointIn></variable><variable formalParameter="EN"><connectionPointIn><connection refLocalId="4" formalParameter="nope"/></connectionPointIn></variable></inputVariables><inOutVariables><variable formalParameter="IO"><connectionPointIn><connection refLocalId="1"/></connectionPointIn></variable></inOutVariables><outputVariables><variable/></outputVariables></block>
+            <!-- a rail that consumes, a coil fed by a right rail, a wire with no reference -->
+            <rightPowerRail localId="5"><connectionPointIn><connection refLocalId="6"/></connectionPointIn></rightPowerRail>
+            <coil localId="6"><connectionPointIn><connection refLocalId="5"/><connection/></connectionPointIn><variable>r</variable></coil>
+            <!-- variables wired every wrong way -->
+            <inVariable localId="7"><connectionPointOut/><expression>x</expression></inVariable>
+            <outVariable localId="8"><connectionPointIn><connection refLocalId="7"/><connection refLocalId="9"/></connectionPointIn><expression>y</expression></outVariable>
+            <inOutVariable localId="9" negatedIn="true" edgeOut="sideways"><connectionPointIn><connection refLocalId="8"/></connectionPointIn><connectionPointOut/><expression>z</expression></inOutVariable>
+            <contact localId="10"><connectionPointIn><connection refLocalId="7"/></connectionPointIn><variable>fromvar</variable></contact>
+            <contact localId="11"><connectionPointIn><expression>1 &gt; 0</expression></connectionPointIn><variable>fromexpr</variable></contact>
+            <jump localId="12"><connectionPointIn><connection refLocalId="13"/></connectionPointIn></jump>
+            <return localId="13"><connectionPointIn><connection refLocalId="12"/></connectionPointIn></return>
+            <label localId="14"/><label localId="15" label="L2"/>
+            <vendorElement localId="16"/>
+            <actionBlock localId="17"><connectionPointIn><connection refLocalId="2"/></connectionPointIn></actionBlock>
+            <unknownThing localId="18" xmlns="urn:elsewhere"><connectionPointIn><connection refLocalId="2"/></connectionPointIn></unknownThing>
+          </LD>
+        </body>
+        <body><FBD><block localId="1" typeName="X"><inputVariables><variable formalParameter="A"><connectionPointIn><connection refLocalId="1"/></connectionPointIn></variable></inputVariables></block><block localId="1"/></FBD></body>
+        <body><SFC><step localId="1"/><step localId="1"/><transition><condition><reference/></condition></transition></SFC></body>
+        <body><ST/></body>
+        <body><IL><xhtml:p/></IL></body>
+        <addData><data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext"/><data/></addData>
+      </pou>
+      <pou/>
+    </pous>
+  </types>
+  <instances>
+    <configurations>
+      <configuration><resource><task/><task name="t" interval="" single="" priority=""><pouInstance/></task><pouInstance/><globalVars name=""><variable/></globalVars></resource></configuration>
+      <task name="stray"/>
+    </configurations>
+  </instances>
+  <addData><data name="x"><pou name="Nested" pouType="function"><addData><data name="y"><pou name="Deeper" pouType="program"/></data></addData></pou></data></addData>
+</project>

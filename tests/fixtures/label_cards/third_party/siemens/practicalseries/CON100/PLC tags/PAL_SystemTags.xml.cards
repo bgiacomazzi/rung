@@ -1,0 +1,251 @@
+id: 32310f92c1b9/controller/_SysSignals01
+tag: _SysSignals01
+scope: controller
+controller: (no name)
+type: Byte
+kind: global parameter; address %MB0; external access ExternalWritable=fal…
+description: System signals byte 01 — Logic and scan synchronised pulses
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_False
+tag: _False
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M0.0; external access ExternalWritable=fal…
+description: System Logic Bit — Always FALSE
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_True
+tag: _True
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M0.1; external access ExternalWritable=fal…
+description: System Logic Bit — Always TRUE
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_50ms
+tag: _50ms
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M0.2; external access ExternalWritable=fal…
+description: System Timing — 50 ms pulse scan synchronised
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_100ms
+tag: _100ms
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M0.3; external access ExternalWritable=fal…
+description: System Timing — 100 ms pulse scan synchronised
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_200ms
+tag: _200ms
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M0.4; external access ExternalWritable=fal…
+description: System Timing — 200 ms pulse scan synchronised
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_500ms
+tag: _500ms
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M0.5; external access ExternalWritable=fal…
+description: System Timing — 500 ms pulse scan synchronised
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_1s
+tag: _1s
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M0.6; external access ExternalWritable=fal…
+description: System Timing — 1 s pulse scan synchronised
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_2s
+tag: _2s
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M0.7; external access ExternalWritable=fal…
+description: System Timing — 2 s pulse scan synchronised
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_SysSignals02
+tag: _SysSignals02
+scope: controller
+controller: (no name)
+type: Byte
+kind: global parameter; address %MB1; external access ExternalWritable=fal…
+description: System signals byte 02 — scan signals and common square waves
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_CycleTick
+tag: _CycleTick
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M1.0; external access ExternalWritable=fal…
+description: System Timing — Cycle tick (active odd cycles, alternates with _CycleTock)
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_CycleTock
+tag: _CycleTock
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M1.1; external access ExternalWritable=fal…
+description: System Timing — Cycle tock (active even cycles, alternates with _CycleTick)
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_CycleFirst
+tag: _CycleFirst
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M1.2; external access ExternalWritable=fal…
+description: System Timing — First cycle detected
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_100msSqW
+tag: _100msSqW
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M1.3; external access ExternalWritable=fal…
+description: System Timing — 100 ms square wave scan synchronised
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_200msSqW
+tag: _200msSqW
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M1.4; external access ExternalWritable=fal…
+description: System Timing — 200 ms square wave scan synchronised
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_500msSqW
+tag: _500msSqW
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M1.5; external access ExternalWritable=fal…
+description: System Timing — 500 ms square wave scan synchronised
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_1sSqW
+tag: _1sSqW
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M1.6; external access ExternalWritable=fal…
+description: System Timing — 1 s square wave scan synchronised
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_2sSqW
+tag: _2sSqW
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M1.7; external access ExternalWritable=fal…
+description: System Timing — 2 s square wave scan synchronised
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_ClockMem
+tag: _ClockMem
+scope: controller
+controller: (no name)
+type: Byte
+kind: global parameter; address %MB10; external access ExternalWritable=fal…
+description: Clock Memory (populated by the CPU)
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_ClockMem_100msSqW
+tag: _ClockMem_100msSqW
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M10.0; external access ExternalWritable=fal…
+description: Clock Memory — 10.0 Hz square wave 0.1 s period
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_ClockMem_200msSqW
+tag: _ClockMem_200msSqW
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M10.1; external access ExternalWritable=fal…
+description: Clock Memory — 5.00 Hz square wave 0.2 s period
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_ClockMem_400msSqW
+tag: _ClockMem_400msSqW
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M10.2; external access ExternalWritable=fal…
+description: Clock Memory — 2.50 Hz square wave 0.4 s period
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_ClockMem_500msSqW
+tag: _ClockMem_500msSqW
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M10.3; external access ExternalWritable=fal…
+description: Clock Memory — 2.00 Hz square wave 0.5 s period
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_ClockMem_800msSqW
+tag: _ClockMem_800msSqW
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M10.4; external access ExternalWritable=fal…
+description: Clock Memory — 1.25 Hz square wave 0.8 s period
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_ClockMem_1000msSqW
+tag: _ClockMem_1000msSqW
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M10.5; external access ExternalWritable=fal…
+description: Clock Memory — 1.00 Hz square wave 1.0 s period
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_ClockMem_1600msSqW
+tag: _ClockMem_1600msSqW
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M10.6; external access ExternalWritable=fal…
+description: Clock Memory — 0.62 Hz square wave 1.6 s period
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_ClockMem_2000msSqW
+tag: _ClockMem_2000msSqW
+scope: controller
+controller: (no name)
+type: Bool
+kind: global parameter; address %M10.7; external access ExternalWritable=fal…
+description: Clock Memory — 0.50 Hz square wave 2.0 s period
+uses in logic: none
+-----
+id: 32310f92c1b9/controller/_SysSignals
+tag: _SysSignals
+scope: controller
+controller: (no name)
+type: Int
+kind: global parameter; address %MW0; external access ExternalWritable=fal…
+description: System signals
+uses in logic: none

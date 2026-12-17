@@ -1,0 +1,379 @@
+/* The shell. Rung drawings are styled by rung.css (the renderer's own rules);
+   this file gives the --rung-* variables their value in each theme. */
+
+:root {
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --add: #3fb950; --del: #f85149; --chg: #d29922;
+  /* Corners: controls (buttons, inputs), blocks in the text (notes, networks),
+     cards (changes, the palette), and what floats (hover card, toast). */
+  --radius-control: 3px; --radius-block: 4px; --radius-card: 6px; --radius-pop: 5px;
+  /* What is written on the status bar's fill (--status, per theme). */
+  --onstatus: #fff;
+  /* The panels: their corners and the space between them (see `soft` below). */
+  --radius-surface: 0px; --gap: 0px;
+}
+body.dark {
+  --bg: #1f1f1f; --side: #181818; --act: #181818; --tab: #181818; --line: #2b2b2b;
+  --text: #cccccc; --bright: #ffffff; --dim: #8b8b8b; --hover: #2a2d2e; --sel: #04395e;
+  --wire: #c5c5c5; --accent: #0078d4; --link: #3794ff; --status: #0078d4; --onacc: #ffffff;
+  --cmt: #12261a; --cmtt: #7fc793; --pop: #252526; --kw: #569cd6; --co: #6a9955;
+  --rung-accent: #3794ff;
+  --trip: #f85149; --condition: #e3a13a; --bypass: #d670d6;
+  color-scheme: dark;
+}
+body.light {
+  --bg: #ffffff; --side: #f8f8f8; --act: #f8f8f8; --tab: #f8f8f8; --line: #e5e5e5;
+  --text: #3b3b3b; --bright: #000000; --dim: #767676; --hover: #f0f0f0; --sel: #e4f0fb;
+  --wire: #1f1f1f; --accent: #005fb8; --link: #005fb8; --status: #005fb8; --onacc: #ffffff;
+  --cmt: #eef8f0; --cmtt: #1a6b33; --pop: #ffffff; --kw: #0000ff; --co: #008000;
+  --add: #1a7f37; --del: #cf222e; --chg: #9a6700;
+  --rung-accent: #005fb8;
+  --trip: #cf222e; --condition: #9a6700; --bypass: #a02bb0;
+  color-scheme: light;
+}
+body.hc {
+  --bg: #000000; --side: #000000; --act: #000000; --tab: #000000; --line: #6fc3df;
+  --text: #ffffff; --bright: #ffffff; --dim: #d4d4d4; --hover: #1a1a1a; --sel: #0f4a85;
+  --wire: #ffffff; --accent: #f38518; --link: #f38518; --status: #000000; --onacc: #000000;
+  --cmt: #000000; --cmtt: #89d185; --pop: #000000; --kw: #569cd6; --co: #7ca668;
+  --rung-accent: #f38518;
+  --trip: #ff7b72; --condition: #f2cc60; --bypass: #f0a6f5;
+  color-scheme: dark;
+}
+body {
+  --rung-bg: var(--bg); --rung-side: var(--side); --rung-line: var(--line); --rung-text: var(--text);
+  --rung-bright: var(--bright); --rung-dim: var(--dim); --rung-hover: var(--hover); --rung-wire: var(--wire);
+  --rung-box: var(--side); --rung-cmt: var(--cmt); --rung-cmtt: var(--cmtt);
+  --rung-add: var(--add); --rung-del: var(--del); --rung-chg: var(--chg);
+  /* What is behind the panels, and their edge. */
+  --page: var(--side); --edge: var(--line);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: grid; grid-template-columns: 48px var(--side-width, 270px) var(--gap) 1fr; grid-template-rows: 1fr 22px;
+  overflow: hidden; cursor: default; user-select: none; -webkit-user-select: none;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+/* whatever takes the keyboard's focus shows it: buttons and links, and the rows and tabs that are pressed like buttons (`pressed` in dom.js) */
+:is(button, input, summary, a, [tabindex="0"]):focus-visible { outline: 1px solid var(--link); outline-offset: -1px; }
+[hidden] { display: none !important; }
+.mono { font-family: var(--mono); }
+.dim { color: var(--dim); }
+.sel { user-select: text; -webkit-user-select: text; cursor: text; }
+
+/* activity bar */
+#act { background: var(--act); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; padding-top: 6px; gap: 2px; }
+#act button { width: 48px; height: 46px; color: var(--dim); border-left: 2px solid transparent; display: grid; place-items: center; }
+#act button.on { color: var(--bright); border-left-color: var(--accent); }
+#act button:hover { color: var(--bright); }
+#act svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+
+/* side bar and tree */
+#side { background: var(--side); border-right: 1px solid var(--line); overflow: auto; min-width: 0; padding-bottom: 12px; }
+.sh { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); padding: 10px 16px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sh .ai { margin-left: 4px; }
+.side-note { padding: 8px 16px; color: var(--dim); }
+.side-note .btn { margin-top: 10px; }
+.it { display: flex; gap: 6px; align-items: center; padding: 2px 10px; cursor: pointer; white-space: nowrap; height: 22px; }
+.it:hover { background: var(--hover); }
+.it.on { background: var(--sel); color: var(--bright); }
+.it.plain { cursor: default; }
+.it.plain:hover { background: none; }
+.it .lb { overflow: hidden; text-overflow: ellipsis; }
+.it .r { margin-left: auto; padding-left: 8px; font-size: 11px; color: var(--dim); flex: none; }
+.tw { width: 14px; color: var(--dim); font-size: 10px; text-align: center; flex: none; }
+.ic { width: 20px; height: 14px; flex: none; border-radius: 2px; font: 700 8px/14px var(--mono); text-align: center; color: #fff; background: #6b6b6b; }
+.ic.ld { background: #3b82c4; } .ic.st { background: #8f6fd1; } .ic.fb { background: #2e9e8f; } .ic.sf { background: #b0703c; } .ic.il { background: #7d8590; }
+.ic.tg { background: #c48a2c; width: 14px; } .ic.ao { background: #2e9e8f; width: 14px; } .ic.ty { background: #7d8590; width: 14px; }
+.ic.fo { background: none; color: var(--dim); font-size: 11px; width: 14px; }
+
+/* the side bar's edge, which is dragged to change its width (split.js). It
+   takes the gap between the panels; where there is none it is a strip over
+   the side bar's border. */
+#split, #split:focus-visible { position: relative; cursor: col-resize; touch-action: none; outline: none; }
+#split::before { content: ""; position: absolute; top: 0; bottom: 0; left: -3px; right: -3px; z-index: 5; }
+#split::after { content: ""; position: absolute; top: 10px; bottom: 10px; left: 50%; width: 2px; margin-left: -1px; border-radius: 1px; z-index: 5; transition: background .12s; }
+#split:hover::after, #split:focus-visible::after, .resizing #split::after { background: color-mix(in srgb, var(--accent) 70%, transparent); }
+/* While it is dragged nothing under the pointer answers to it. */
+.resizing, .resizing * { cursor: col-resize !important; }
+.resizing #side, .resizing #mainw { pointer-events: none; }
+
+/* editor area */
+#mainw { display: grid; grid-template-rows: 35px 22px 1fr auto; min-width: 0; min-height: 0; }
+#tabs { display: flex; background: var(--tab); border-bottom: 1px solid var(--line); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+#tabs::-webkit-scrollbar { display: none; }
+.tab { padding: 0 8px 0 14px; display: flex; align-items: center; gap: 7px; border-right: 1px solid var(--line); color: var(--dim); cursor: pointer; white-space: nowrap; flex: none; }
+.tab.on { background: var(--bg); color: var(--bright); box-shadow: inset 0 1px 0 var(--accent); }
+.tab .x { width: 18px; height: 18px; border-radius: var(--radius-control); color: var(--dim); font-size: 12px; line-height: 18px; text-align: center; visibility: hidden; }
+.tab:hover .x, .tab.on .x, .tab:focus-within .x { visibility: visible; }
+.tab .x:hover { background: var(--hover); color: var(--bright); }
+.tab .nox { width: 6px; }
+/* the path to what is open: in a narrow window its first parts give way, and the last, which names what is open, stays whole */
+#crumb { padding: 0 16px; color: var(--dim); font-size: 12px; display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; min-width: 0; }
+#crumb span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#crumb b { color: var(--text); font-weight: 600; flex: none; }
+#ed { position: relative; min-height: 0; min-width: 0; }
+.view { position: absolute; inset: 0; overflow: auto; padding: 14px 22px 30px; }
+.view:focus { outline: none; }
+
+/* bottom panel */
+#panel { border-top: 1px solid var(--line); height: 0; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+#panel.on { height: 220px; }
+/* A closed panel's controls are out of the keyboard's way too. */
+#panel:not(.on) > * { visibility: hidden; }
+.ph { display: flex; gap: 18px; padding: 6px 16px 0; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); flex: none; }
+.ph button { text-transform: inherit; letter-spacing: inherit; padding-bottom: 4px; border-bottom: 1px solid transparent; }
+.ph button.on { color: var(--bright); border-bottom-color: var(--bright); }
+.ph .x { margin-left: auto; }
+.pb { overflow: auto; flex: 1; padding: 4px 0; }
+.pb .lead { padding: 4px 16px; color: var(--dim); }
+.pb .lead b { color: var(--bright); font-family: var(--mono); font-weight: 600; }
+.pb input { margin: 4px 16px; width: calc(100% - 32px); background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius-control); padding: 5px 8px; font: inherit; }
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: 3px 16px; text-align: left; white-space: nowrap; }
+th { font-weight: 400; color: var(--dim); font-size: 11px; position: sticky; top: 0; background: var(--bg); }
+/* A column's heading stays at the very top of what scrolls, over the padding there, so no row shows above it. */
+.view th { top: -14px; }
+.pb th { top: -4px; }
+td.wrap { white-space: normal; }
+tr.row { cursor: pointer; }
+tr.row:hover { background: var(--hover); }
+.sev { display: inline-block; width: 16px; font: 700 12px var(--mono); }
+.sev.error { color: var(--del); } .sev.warning { color: var(--chg); } .sev.info { color: var(--dim); }
+
+/* status bar */
+#status { grid-column: 1 / -1; background: var(--status); color: var(--onstatus); font-size: 12px; display: flex; align-items: center; gap: 16px; padding: 0 10px; border-top: 1px solid var(--line); white-space: nowrap; overflow: hidden; }
+#status button { color: var(--onstatus); }
+#status button:hover { text-decoration: underline; }
+#status button.on { font-weight: 700; text-decoration: underline; }
+#status .g { flex: 1; }
+/* nothing in the bar is squeezed: main.js takes facts out whole until the rest fits, and the name is shortened last */
+#status > * { flex: none; }
+#status > .name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#status .busy::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; border: 2px solid var(--onstatus); border-top-color: transparent; animation: spin .8s linear infinite; vertical-align: -1px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* rungs */
+.routine-head { margin-bottom: 10px; }
+.routine-head .desc { color: var(--dim); margin-top: 2px; }
+.notice { border: 1px solid var(--line); border-left: 3px solid var(--chg); border-radius: var(--radius-block); padding: 8px 12px; margin-bottom: 12px; }
+.rung { margin-bottom: 2px; }
+.rung.flash .bd, .rung.flash .net, .ln.flash { animation: fl 1.6s; }
+@keyframes fl { 0% { background: var(--sel); } 100% { background: none; } }
+.bd { overflow-x: auto; padding: 2px 0; }
+.bd svg { display: block; }
+.bd.bad { color: var(--del); padding: 8px 0; }
+.rung-svg .rg-tag:hover, .rung-svg .rg-name:hover { fill: var(--link); text-decoration: underline; }
+.rung-svg .rg-name { cursor: pointer; }
+.rung-svg .hit { fill: var(--link); font-weight: 700; }
+.end { font: 12px var(--mono); color: var(--dim); padding: 6px 0 0 14px; }
+.net { border: 1px solid var(--line); border-radius: var(--radius-block); margin: 6px 0 8px 44px; overflow: hidden; }
+.net .nh { background: var(--side); padding: 4px 10px; border-bottom: 1px solid var(--line); font-weight: 600; color: var(--bright); }
+.net .nh .dim { font-weight: 400; margin-left: 8px; }
+.net .cm { background: var(--cmt); color: var(--cmtt); padding: 3px 10px; font-size: 12px; white-space: pre-wrap; border-bottom: 1px solid var(--line); }
+pre.st { font: 12.5px/20px var(--mono); margin: 0; user-select: text; -webkit-user-select: text; cursor: text; }
+pre.st .ln { white-space: pre; height: 20px; }
+pre.st .no { display: inline-block; width: 52px; color: var(--dim); text-align: right; padding-right: 16px; user-select: none; -webkit-user-select: none; }
+pre.st .a { background: color-mix(in srgb, var(--add) 18%, transparent); }
+pre.st .d { background: color-mix(in srgb, var(--del) 18%, transparent); }
+.kw { color: var(--kw); } .co { color: var(--co); }
+.more { color: var(--dim); padding: 4px 0 4px 52px; }
+
+/* tag tables */
+.tbl td, .tbl th { padding: 3px 12px; }
+.tbl td.wrap { white-space: normal; min-width: 240px; }
+.tbl tr:hover td { background: var(--hover); }
+
+/* tag roles: the tags a model points out, each with its AI badge (roles.js) */
+.rc { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; line-height: 16px; padding: 0 3px 0 7px; border: 1px solid currentColor; border-radius: 99px; white-space: nowrap; }
+.rc-trip, .rn-trip { color: var(--trip); } .rc-condition, .rn-condition { color: var(--condition); } .rc-bypass, .rn-bypass { color: var(--bypass); }
+.ai { display: inline-block; font: 700 9px/12px var(--mono); letter-spacing: .04em; padding: 0 4px; border-radius: 99px; background: var(--dim); color: var(--bg); vertical-align: 1px; }
+.ai svg { display: none; }
+#status .ai { background: var(--onstatus); color: var(--status); }
+/* `spark` on the body (index.html): the model's mark is a sparkle in the
+   colour of the text beside it. Without it the mark is the letters AI. */
+body.spark .ai, body.spark #status .ai { padding: 0; border-radius: 0; background: none; color: inherit; vertical-align: -2px; line-height: 0; }
+body.spark .ai svg { display: inline-block; width: 13px; height: 13px; fill: currentColor; }
+body.spark .ai span { display: none; }
+body.spark .rc { gap: 4px; padding-right: 6px; }
+.rs { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; padding: 0 0 8px 44px; }
+.rt { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+.rl { display: flex; gap: 8px; align-items: center; }
+.chg .hd .rs { grid-column: 2; padding: 6px 0 0; }
+.chg .hd .rs:empty { display: none; }
+.chg.prot { border-left: 3px solid var(--chg); }
+.protline { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-left: 3px solid var(--chg); border-radius: var(--radius-block); padding: 8px 12px; margin-bottom: 14px; }
+.protline b { color: var(--bright); font-weight: 600; flex: 1; }
+.protline .ai, .protline .btn { flex: none; }
+body:not(.roles-off) .prot-only .chg:not(.prot) { display: none; }
+body:not(.roles-off) .rung-svg text.rl-trip { fill: var(--trip); } body:not(.roles-off) .rung-svg text.rl-condition { fill: var(--condition); } body:not(.roles-off) .rung-svg text.rl-bypass { fill: var(--bypass); }
+body:not(.roles-off) .rung-svg g.rl-trip .rg-w { stroke: var(--trip); } body:not(.roles-off) .rung-svg g.rl-condition .rg-w { stroke: var(--condition); } body:not(.roles-off) .rung-svg g.rl-bypass .rg-w { stroke: var(--bypass); }
+.roles-off .rung .rs, .roles-off #pop .rl, .roles-off .chg .hd .rs, .roles-off .protline { display: none; }
+.roles-off .chg.prot { border-left: 1px solid var(--line); }
+.reading, .tags-read { margin-bottom: 10px; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 180px)); gap: 12px; margin-bottom: 14px; }
+.kpi { border: 1px solid var(--line); border-radius: var(--radius-card); padding: 10px 14px; text-align: left; background: var(--side); display: grid; }
+.kpi:hover, .kpi.on { border-color: var(--link); }
+.kpi b { font-size: 24px; font-weight: 300; }
+.kpi span { color: var(--dim); }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--dim); }
+.dot.rd-trip { background: var(--trip); } .dot.rd-condition { background: var(--condition); } .dot.rd-bypass { background: var(--bypass); }
+.it.sub { padding-left: 24px; }
+
+/* welcome */
+.wel { max-width: 860px; margin: 5vh auto; }
+.wel h1 { font-weight: 300; font-size: 30px; margin: 0; color: var(--bright); }
+.wel h3 { font-weight: 400; font-size: 15px; margin: 0 0 8px; color: var(--bright); }
+.wel .lk { color: var(--link); cursor: pointer; display: block; padding: 3px 0; text-align: left; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wel .lk:hover { text-decoration: underline; }
+.wel .lk .dim { margin-left: 6px; }
+.wg { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; }
+.wg > div { min-width: 0; }
+.drop { border: 1px dashed var(--dim); border-radius: var(--radius-card); padding: 26px; text-align: center; margin-top: 18px; cursor: pointer; display: block; width: 100%; color: var(--text); }
+.drop:hover { border-color: var(--link); }
+.chip { display: inline-block; font: 11px var(--mono); border: 1px solid var(--line); border-radius: var(--radius-block); padding: 2px 7px; color: var(--dim); margin: 8px 4px 0 0; }
+.problem { border: 1px solid var(--del); border-left-width: 3px; border-radius: var(--radius-block); padding: 10px 14px; margin-bottom: 22px; user-select: text; -webkit-user-select: text; }
+
+/* changes */
+.chg { border: 1px solid var(--line); border-radius: var(--radius-card); margin-bottom: 16px; overflow: hidden; }
+.chg .hd { padding: 10px 14px; background: var(--side); display: grid; grid-template-columns: 18px 1fr; }
+.chg.body .hd { border-bottom: 1px solid var(--line); }
+.chg .hd b { color: var(--bright); font-size: 14px; font-weight: 600; user-select: text; -webkit-user-select: text; }
+.chg .hd .ex { font: 12px var(--mono); color: var(--dim); margin-top: 2px; grid-column: 2; white-space: normal; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.chg .dr { padding: 8px 10px; overflow-x: auto; min-height: 60px; }
+.chg .dr.wait { color: var(--dim); }
+.chg.flash { animation: flb 1.6s; }
+@keyframes flb { 0% { border-color: var(--link); } 100% { border-color: var(--line); } }
+.mk { display: inline-block; width: 18px; font: 700 13px var(--mono); flex: none; }
+.mk.added { color: var(--add); } .mk.removed { color: var(--del); } .mk.changed, .mk.moved, .mk.renamed { color: var(--chg); }
+.sl { padding: 7px 14px; cursor: pointer; white-space: normal; display: grid; grid-template-columns: 18px 1fr; }
+.sl:hover { background: var(--hover); }
+.sl .ex { font: 11px var(--mono); color: var(--dim); grid-column: 2; overflow-wrap: anywhere; }
+.btn { border: 1px solid var(--line); border-radius: var(--radius-control); padding: 4px 12px; background: var(--side); color: var(--text); white-space: nowrap; }
+.btn:hover { border-color: var(--link); }
+.btn.pri { background: var(--accent); border-color: var(--accent); color: var(--onacc); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius-control); overflow: hidden; }
+.seg button { padding: 3px 10px; }
+.seg button.on { background: var(--accent); color: var(--onacc); }
+.bar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+.bar .g { flex: 1; }
+.pill { display: inline-block; font-size: 11px; padding: 0 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--dim); line-height: 18px; margin-left: 6px; }
+.pill.warn { color: var(--chg); border-color: var(--chg); }
+.note { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius-block); padding: 10px 14px; margin-bottom: 14px; }
+.sides { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin-bottom: 14px; }
+.sides .k { color: var(--dim); }
+.verdict { margin-bottom: 14px; color: var(--dim); }
+.verdict div:first-child { color: var(--bright); }
+.verdict .counts { margin-top: 6px; color: var(--text); font-weight: 600; }
+.note .btn { margin-top: 10px; }
+
+/* what leaves the app: the buttons that save a file, and the file's facts */
+.bar.out { margin-bottom: 8px; }
+.opt { display: flex; gap: 6px; align-items: center; }
+details.menu { position: relative; }
+details.menu > summary { list-style: none; cursor: pointer; }
+details.menu > summary::-webkit-details-marker { display: none; }
+details.menu > div { position: absolute; right: 0; top: calc(100% + 4px); z-index: 10; display: grid; gap: 8px; min-width: 190px; padding: 10px 12px; background: var(--pop); border: 1px solid var(--line); border-radius: var(--radius-pop); box-shadow: 0 4px 18px #0006; }
+.sides .dates { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 12px; }
+table.facts { width: auto; border-collapse: collapse; margin: 2px 4px; }
+table.facts td, table.facts th { padding: 2px 12px; text-align: left; vertical-align: top; }
+table.facts th { color: var(--dim); font-weight: 600; }
+
+/* hover card, palette, drop, toast */
+#pop { position: fixed; display: none; background: var(--pop); border: 1px solid var(--line); border-radius: var(--radius-pop); padding: 8px 11px; max-width: 340px; box-shadow: 0 4px 18px #0006; z-index: 20; font-size: 12px; pointer-events: none; overflow-wrap: anywhere; }
+#pop.on { display: block; }
+#pop b { color: var(--bright); font-family: var(--mono); }
+#pop div + div { margin-top: 2px; }
+#pal { position: fixed; inset: 0; display: none; z-index: 30; }
+#pal.on { display: block; }
+#pal .box { width: 600px; max-width: calc(100vw - 40px); margin: 8px auto 0; background: var(--pop); border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: 0 8px 30px #0008; overflow: hidden; }
+#pal input { width: 100%; background: var(--bg); border: 0; border-bottom: 1px solid var(--line); padding: 9px 12px; color: var(--text); font: inherit; outline: 0; }
+#pal .pi { padding: 5px 12px; display: flex; gap: 8px; cursor: pointer; white-space: nowrap; }
+#pal .pi .lb { overflow: hidden; text-overflow: ellipsis; }
+#pal .pi.on, #pal .pi:hover { background: var(--sel); }
+#pal .pi .r { margin-left: auto; color: var(--dim); font-size: 11px; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
+#drop { position: fixed; inset: 0; display: none; z-index: 45; background: color-mix(in srgb, var(--bg) 82%, transparent); place-items: center; pointer-events: none; }
+#drop.on { display: grid; }
+#drop > div { border: 2px dashed var(--link); border-radius: 10px; padding: 40px 60px; font-size: 18px; color: var(--bright); background: var(--pop); }
+#toast { position: fixed; bottom: 34px; right: 16px; max-width: 520px; background: var(--pop); border: 1px solid var(--accent); padding: 8px 14px; border-radius: var(--radius-pop); display: none; z-index: 50; cursor: pointer; white-space: pre-wrap; user-select: text; -webkit-user-select: text; }
+#toast.on { display: block; }
+#toast.bad { border-color: var(--del); }
+
+/* ---- soft: the workbench as rounded surfaces on a tinted page ----
+
+   One layer over the rules above, switched on by `soft` on the body
+   (index.html). Without that class the page has square panels edge to
+   edge and a status bar of the accent colour. The first
+   block is the whole of the layer's taste: the corners, the gap between
+   surfaces, the page behind them and their edge, and a status bar that is
+   part of the page. The rules after it only put those to use. */
+body.soft {
+  --radius-control: 6px; --radius-block: 6px; --radius-card: 8px; --radius-pop: 10px;
+  --radius-surface: 10px; --gap: 6px;
+  --status: var(--page); --onstatus: var(--text);
+  --float: 0 10px 30px rgb(0 0 0 / .14), 0 1px 3px rgb(0 0 0 / .08);
+}
+body.soft.light { --page: #eef0f3; --edge: #dde0e5; --line: #e8eaed; --hover: #eef0f3; }
+body.soft.dark { --page: #121212; --edge: #2d2d2d; }
+body.soft.hc { --page: #000000; --edge: var(--line); --onstatus: #ffffff; --float: none; }
+
+body.soft { background: var(--page); padding: var(--gap) var(--gap) 0; grid-template-rows: 1fr 28px; }
+body.soft #act, body.soft #side, body.soft #mainw { border: 1px solid var(--edge); }
+body.soft #act { border-right: 0; border-radius: var(--radius-surface) 0 0 var(--radius-surface); padding-top: 8px; gap: 4px; }
+body.soft #side { border-radius: 0 var(--radius-surface) var(--radius-surface) 0; }
+body.soft #mainw { border-radius: var(--radius-surface); overflow: hidden; background: var(--bg); }
+body.soft #act button { width: 36px; height: 36px; border-left: 0; border-radius: var(--radius-control); }
+body.soft #act button.on { background: var(--sel); }
+body.soft .it { margin: 0 6px; height: 24px; border-radius: var(--radius-control); }
+body.soft #tabs { padding: 4px 4px 0; gap: 2px; }
+body.soft .tab { border: 1px solid transparent; border-bottom: 0; border-radius: var(--radius-control) var(--radius-control) 0 0; }
+body.soft .tab.on { border-color: var(--line); box-shadow: 0 1px 0 var(--bg); }
+body.soft #status { border-top: 0; padding: 0 12px 4px; gap: 14px; }
+body.soft #status button { padding: 1px 6px; margin: 0 -6px; border-radius: var(--radius-control); }
+body.soft #status button:hover { text-decoration: none; background: color-mix(in srgb, var(--onstatus) 10%, transparent); }
+body.soft #status button.on { text-decoration: none; color: var(--link); }
+body.soft #pop, body.soft #pal .box, body.soft #toast { box-shadow: var(--float); }
+body.soft #pal .box { margin-top: 12px; }
+body.soft #pal .pi { margin: 0 4px; border-radius: var(--radius-control); }
+body.soft #pal input { padding: 11px 14px; }
+body.soft .ic { border-radius: 3px; }
+body.soft :is(button, input, summary, a, [tabindex="0"]):focus-visible { outline: 2px solid color-mix(in srgb, var(--link) 60%, transparent); outline-offset: 1px; }
+/* a row of a table or of the side bar has no room around it: its ring is inside */
+body.soft :is(tr, .it, .sl, .tab):focus-visible { outline-offset: -2px; }
+body.soft.hc :is(button, input, summary, a, [tabindex="0"]):focus-visible { outline-color: var(--link); }
+body.soft #split:focus-visible { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rung.flash .bd, .rung.flash .net, .ln.flash, .chg.flash, #status .busy::before { animation: none; }
+  #split::after { transition: none; }
+}
+
+/* On paper: the view on screen and the path above it, with nothing of the
+   app around them, in the light theme's colours whatever the screen shows.
+   A rung, a network or one drawing of a change is not split between pages
+   when it fits on one, a change's sentence stays with what is under it,
+   and a table's heading comes again on each page. */
+@page { size: landscape; margin: 12mm; }
+@media print {
+  body.dark, body.light, body.hc {
+    --bg: #ffffff; --side: #ffffff; --line: #bdbdbd; --text: #000000; --bright: #000000; --dim: #555555; --hover: #ffffff; --sel: #ffffff;
+    --wire: #000000; --accent: #000000; --link: #000000; --cmt: #f2f2f2; --cmtt: #000000; --pop: #ffffff; --kw: #000000; --co: #555555;
+    --add: #1a7f37; --del: #cf222e; --chg: #9a6700; --rung-accent: #000000;
+    --trip: #cf222e; --condition: #9a6700; --bypass: #a02bb0;
+    color-scheme: light;
+  }
+  html, body, body.soft, #mainw, body.soft #mainw, #ed { display: block; height: auto; overflow: visible; position: static; border: 0; border-radius: 0; padding: 0; background: #fff; }
+  #act, #side, #split, #tabs, #panel, #status, #pop, #pal, #drop, #toast, .bar, .more .btn, .protline .btn { display: none !important; }
+  #crumb { padding: 0 0 8px; overflow: visible; white-space: normal; flex-wrap: wrap; }
+  .view { position: static; overflow: visible; padding: 0; }
+  .rung, .net, .chg .hd, svg.rung-svg, tr, .routine-head .notice { break-inside: avoid; }
+  .chg .hd, .nh, h1 { break-after: avoid; }
+  .chg { overflow: visible; }
+  thead { display: table-header-group; }
+  svg.rung-svg { max-width: 100%; height: auto; }
+  .rung.flash .bd, .rung.flash .net, .ln.flash, .chg.flash { animation: none; }
+}

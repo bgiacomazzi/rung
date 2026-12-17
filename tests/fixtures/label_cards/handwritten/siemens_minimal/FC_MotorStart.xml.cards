@@ -1,0 +1,82 @@
+id: f2cd854e4a9e/program:FC_MotorStart/Start
+tag: Start
+scope: function FC_MotorStart
+controller: (no name)
+type: Bool
+kind: input parameter
+description: Start pushbutton
+uses in logic: 1, in 1 rungs or lines
+read: Contact 1
+never written in logic
+shown: 1 of 1 places
+[reads] FC_MotorStart / FC_MotorStart rung 1
+    comment: Start or Run seals in; Fault drops it.
+    [Contact(#Start),Contact(#Run)] Contact(!#Fault) Coil(#Run)
+-----
+id: f2cd854e4a9e/program:FC_MotorStart/Fault
+tag: Fault
+scope: function FC_MotorStart
+controller: (no name)
+type: Bool
+kind: input parameter
+description: Drive fault, opens the seal-in
+uses in logic: 1, in 1 rungs or lines
+read: Contact 1
+never written in logic
+shown: 1 of 1 places
+[reads] FC_MotorStart / FC_MotorStart rung 1
+    comment: Start or Run seals in; Fault drops it.
+    [Contact(#Start),Contact(#Run)] Contact(!#Fault) Coil(#Run)
+-----
+id: f2cd854e4a9e/program:FC_MotorStart/Running
+tag: Running
+scope: function FC_MotorStart
+controller: (no name)
+type: Bool
+kind: output parameter
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: Coil 1
+never read in logic
+shown: 1 of 1 places
+[writes] FC_MotorStart / FC_MotorStart rung 2
+    Contact(#Run) TON@`#StartDelay`{time_type=Time,version=1.0}(PT:=T#5s,ET=>) Coil(#Running)
+-----
+id: f2cd854e4a9e/program:FC_MotorStart/Run
+tag: Run
+scope: function FC_MotorStart
+controller: (no name)
+type: Bool
+kind: in_out parameter
+description: (none)
+uses in logic: 3, in 2 rungs or lines
+read: Contact 2
+written: Coil 1
+shown: 2 of 2 places
+[reads+writes] FC_MotorStart / FC_MotorStart rung 1
+    comment: Start or Run seals in; Fault drops it.
+    [Contact(#Start),Contact(#Run)] Contact(!#Fault) Coil(#Run)
+[reads] FC_MotorStart / FC_MotorStart rung 2
+    Contact(#Run) TON@`#StartDelay`{time_type=Time,version=1.0}(PT:=T#5s,ET=>) Coil(#Running)
+-----
+id: f2cd854e4a9e/program:FC_MotorStart/StartDelay
+tag: StartDelay
+scope: function FC_MotorStart
+controller: (no name)
+type: TON_TIME
+kind: in_out parameter
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read and written: TON 1
+shown: 1 of 1 places
+[reads+writes] FC_MotorStart / FC_MotorStart rung 2
+    Contact(#Run) TON@`#StartDelay`{time_type=Time,version=1.0}(PT:=T#5s,ET=>) Coil(#Running)
+-----
+id: f2cd854e4a9e/program:FC_MotorStart/Ret_Val
+tag: Ret_Val
+scope: function FC_MotorStart
+controller: (no name)
+type: Void
+kind: return parameter
+description: (none)
+uses in logic: none

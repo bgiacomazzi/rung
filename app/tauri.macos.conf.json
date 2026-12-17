@@ -1,0 +1,68 @@
+{
+  "bundle": {
+    "fileAssociations": [
+      {
+        "ext": [
+          "acd",
+          "l5x"
+        ],
+        "name": "Rockwell Logix program",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [
+          "ap13",
+          "ap14",
+          "ap15",
+          "ap16",
+          "ap17",
+          "ap18",
+          "ap19",
+          "ap20",
+          "ap21",
+          "ap15_1",
+          "zap13",
+          "zap14",
+          "zap15",
+          "zap16",
+          "zap17",
+          "zap18",
+          "zap19",
+          "zap20",
+          "zap21",
+          "zap15_1"
+        ],
+        "name": "Siemens TIA Portal project",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [
+          "tsproj",
+          "plcproj",
+          "tnzip",
+          "tszip",
+          "tpzip",
+          "tcpou",
+          "tcdut",
+          "tcgvl",
+          "tcio",
+          "tctto"
+        ],
+        "name": "TwinCAT 3 project",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [
+          "project",
+          "projectarchive"
+        ],
+        "name": "CODESYS project",
+        "role": "Viewer",
+        "rank": "Alternate"
+      }
+    ]
+  }
+}

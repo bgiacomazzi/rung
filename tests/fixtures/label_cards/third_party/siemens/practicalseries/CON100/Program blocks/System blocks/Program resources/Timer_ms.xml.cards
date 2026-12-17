@@ -1,0 +1,35 @@
+id: c98bbddc2ecf/program:Timer_ms/PT
+tag: PT
+scope: data block Timer_ms
+controller: (no name)
+type: Time
+kind: static parameter
+description: (none)
+uses in logic: none
+-----
+id: c98bbddc2ecf/program:Timer_ms/ET
+tag: ET
+scope: data block Timer_ms
+controller: (no name)
+type: Time
+kind: static parameter; external access ExternalWritable=fal…
+description: (none)
+uses in logic: none
+-----
+id: c98bbddc2ecf/program:Timer_ms/IN
+tag: IN
+scope: data block Timer_ms
+controller: (no name)
+type: Bool
+kind: static parameter
+description: (none)
+uses in logic: none
+-----
+id: c98bbddc2ecf/program:Timer_ms/Q
+tag: Q
+scope: data block Timer_ms
+controller: (no name)
+type: Bool
+kind: static parameter; external access ExternalWritable=fal…
+description: (none)
+uses in logic: none

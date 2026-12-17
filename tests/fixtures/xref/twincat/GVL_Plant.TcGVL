@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_Plant" Id="{11111111-2222-4333-8444-555555555601}">
+    <Declaration><![CDATA[VAR_GLOBAL
+	bEstopOk : BOOL;
+	bAirOk   : BOOL;
+END_VAR
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

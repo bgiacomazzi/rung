@@ -1,0 +1,106 @@
+id: f56702726ecd/program:FB_Latch/Set
+tag: Set
+scope: function block FB_Latch
+controller: (no name)
+type: Bool
+kind: input parameter
+description: Request to latch
+uses in logic: 1, in 1 rungs or lines
+read: text 1
+never written in logic
+shown: 1 of 1 places
+[reads] FB_Latch / FB_Latch line 4
+      #latched := FALSE;
+    > ELSIF #Set THEN
+      #latched := TRUE;
+-----
+id: f56702726ecd/program:FB_Latch/Reset
+tag: Reset
+scope: function block FB_Latch
+controller: (no name)
+type: Bool
+kind: input parameter
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: text 1
+never written in logic
+shown: 1 of 1 places
+[reads] FB_Latch / FB_Latch line 2
+      // Reset wins over Set
+    > IF #Reset THEN
+      #latched := FALSE;
+-----
+id: f56702726ecd/program:FB_Latch/Delay
+tag: Delay
+scope: function block FB_Latch
+controller: (no name)
+type: Time
+kind: input parameter
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: text 1
+never written in logic
+shown: 1 of 1 places
+[reads] FB_Latch / FB_Latch line 9
+      #delayTimer(IN := #latched,
+    > PT := #Delay);
+      #Q := #delayTimer.Q;
+-----
+id: f56702726ecd/program:FB_Latch/Q
+tag: Q
+scope: function block FB_Latch
+controller: (no name)
+type: Bool
+kind: output parameter
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: text 1
+never read in logic
+shown: 1 of 1 places
+[writes] FB_Latch / FB_Latch line 10
+      PT := #Delay);
+    > #Q := #delayTimer.Q;
+-----
+id: f56702726ecd/program:FB_Latch/latched
+tag: latched
+scope: function block FB_Latch
+controller: (no name)
+type: Bool
+kind: static parameter
+description: (none)
+uses in logic: 3, in 3 rungs or lines
+read: text 1
+written: text 2
+shown: 3 of 3 places
+[writes] FB_Latch / FB_Latch line 3
+      IF #Reset THEN
+    > #latched := FALSE;
+      ELSIF #Set THEN
+[writes] FB_Latch / FB_Latch line 5
+      ELSIF #Set THEN
+    > #latched := TRUE;
+      END_IF;
+[reads] FB_Latch / FB_Latch line 8
+      END_IF;
+    > #delayTimer(IN := #latched,
+      PT := #Delay);
+-----
+id: f56702726ecd/program:FB_Latch/delayTimer
+tag: delayTimer
+scope: function block FB_Latch
+controller: (no name)
+type: TON_TIME
+kind: static parameter
+description: (none)
+uses in logic: 2, in 2 rungs or lines
+read: text 1
+read and written: text 1
+members: .Q read text 1
+shown: 2 of 2 places
+[reads+writes] FB_Latch / FB_Latch line 8
+      END_IF;
+    > #delayTimer(IN := #latched,
+      PT := #Delay);
+[reads] FB_Latch / FB_Latch line 10
+      PT := #Delay);
+    > #Q := #delayTimer.Q;

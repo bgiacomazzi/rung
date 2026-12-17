@@ -1,0 +1,39 @@
+{
+  "identifier": "main",
+  "description": "Everything the one window may do: call Rung's own commands and listen for the events they send. No file system, shell, network, dialog or window permission.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-start",
+    "allow-recent",
+    "allow-clear-recent",
+    "allow-open-file",
+    "allow-open-folder",
+    "allow-compare-files",
+    "allow-open-recent",
+    "allow-open-listed",
+    "allow-routine",
+    "allow-rungs",
+    "allow-lines",
+    "allow-tags",
+    "allow-hover",
+    "allow-xref",
+    "allow-search",
+    "allow-change",
+    "allow-roles",
+    "allow-routine-roles",
+    "allow-compare-roles",
+    "allow-compare-anyway",
+    "allow-swap-sides",
+    "allow-facts",
+    "allow-compare-facts",
+    "allow-save",
+    "allow-close",
+    "allow-keep-preference",
+    "allow-print-page",
+    "allow-page-ready"
+  ]
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="MAIN" Id="{11111111-2222-4333-8444-555555555602}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+	bStart  : BOOL;
+	bMotor  : BOOL;
+	fbTimer : TON;
+	fbValve : FB_Valve;
+	bOpen   : BOOL;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[bMotor := bStart AND bEstopOk AND GVL_Plant.bAirOk;
+fbTimer(IN := bMotor, PT := T#5S);
+fbValve(bEnable := bEstopOk, bOpened => bOpen);
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

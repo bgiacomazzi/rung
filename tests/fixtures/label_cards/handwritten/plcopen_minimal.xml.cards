@@ -1,0 +1,123 @@
+id: 6bf32514b081/program:MotorLadder/Start
+tag: Start
+scope: program MotorLadder
+controller: plcopen_minimal
+type: BOOL
+kind: input parameter
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: contact 1
+never written in logic
+shown: 1 of 1 places
+[reads] MotorLadder / MotorLadder rung 1
+    [contact(Start),contact(Motor)] contact{negated=true}(Stop) coil(Motor)
+-----
+id: 6bf32514b081/program:MotorLadder/Stop
+tag: Stop
+scope: program MotorLadder
+controller: plcopen_minimal
+type: BOOL
+kind: input parameter
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: contact 1
+never written in logic
+shown: 1 of 1 places
+[reads] MotorLadder / MotorLadder rung 1
+    [contact(Start),contact(Motor)] contact{negated=true}(Stop) coil(Motor)
+-----
+id: 6bf32514b081/program:MotorLadder/Motor
+tag: Motor
+scope: program MotorLadder
+controller: plcopen_minimal
+type: BOOL
+kind: output parameter
+description: (none)
+uses in logic: 3, in 2 rungs or lines
+read: contact 2
+written: coil 1
+shown: 2 of 2 places
+[reads+writes] MotorLadder / MotorLadder rung 1
+    [contact(Start),contact(Motor)] contact{negated=true}(Stop) coil(Motor)
+[reads] MotorLadder / MotorLadder rung 2
+    contact(Motor) TON@RunTimer{power_in=IN,power_out=Q}(IN:=,PT:=T#5s,Q=>,ET=>) coil(AtSpeed)
+-----
+id: 6bf32514b081/program:MotorLadder/AtSpeed
+tag: AtSpeed
+scope: program MotorLadder
+controller: plcopen_minimal
+type: BOOL
+kind: output parameter
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: coil 1
+never read in logic
+shown: 1 of 1 places
+[writes] MotorLadder / MotorLadder rung 2
+    contact(Motor) TON@RunTimer{power_in=IN,power_out=Q}(IN:=,PT:=T#5s,Q=>,ET=>) coil(AtSpeed)
+-----
+id: 6bf32514b081/program:MotorLadder/RunTimer
+tag: RunTimer
+scope: program MotorLadder
+controller: plcopen_minimal
+type: TON
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read and written: TON 1
+shown: 1 of 1 places
+[reads+writes] MotorLadder / MotorLadder rung 2
+    contact(Motor) TON@RunTimer{power_in=IN,power_out=Q}(IN:=,PT:=T#5s,Q=>,ET=>) coil(AtSpeed)
+-----
+id: 6bf32514b081/program:SpeedScale/SpeedScale
+tag: SpeedScale
+scope: function SpeedScale
+controller: plcopen_minimal
+type: REAL
+kind: return parameter
+description: (none)
+uses in logic: 2, in 2 rungs or lines
+written: text 2
+never read in logic
+shown: 2 of 2 places
+[writes] SpeedScale / SpeedScale line 2
+      IF Raw < 0 THEN
+    > SpeedScale := 0.0;
+      ELSE
+[writes] SpeedScale / SpeedScale line 4
+      ELSE
+    > SpeedScale := INT_TO_REAL(Raw) / 32767.0 * Span;
+      END_IF;
+-----
+id: 6bf32514b081/program:SpeedScale/Raw
+tag: Raw
+scope: function SpeedScale
+controller: plcopen_minimal
+type: INT
+kind: input parameter
+description: (none)
+uses in logic: 2, in 2 rungs or lines
+read: text 2
+never written in logic
+shown: 2 of 2 places
+[reads] SpeedScale / SpeedScale line 1
+    > IF Raw < 0 THEN
+      SpeedScale := 0.0;
+[reads] SpeedScale / SpeedScale line 4
+      ELSE
+    > SpeedScale := INT_TO_REAL(Raw) / 32767.0 * Span;
+      END_IF;
+-----
+id: 6bf32514b081/program:SpeedScale/Span
+tag: Span
+scope: function SpeedScale
+controller: plcopen_minimal
+type: REAL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: text 1
+never written in logic
+shown: 1 of 1 places
+[reads] SpeedScale / SpeedScale line 4
+      ELSE
+    > SpeedScale := INT_TO_REAL(Raw) / 32767.0 * Span;
+      END_IF;

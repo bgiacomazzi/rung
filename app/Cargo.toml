@@ -1,0 +1,80 @@
+[package]
+name = "rung-app"
+description = "The Rung desktop app"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.94"
+license = "Apache-2.0"
+authors = ["TRACTIAN"]
+publish = false
+
+# The app is its own workspace so that the command line and the library
+# crates keep their short dependency list and build without a web view.
+# It shares the target directory of the main workspace (.cargo/config.toml).
+[workspace]
+
+[lib]
+name = "rung_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rung-app"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[dependencies]
+# What is open and what the page asks about it: shared with the web build.
+rung-session = { path = "../crates/rung-session" }
+rung-model = { path = "../crates/rung-model" }
+rung-safe = { path = "../crates/rung-safe" }
+rung-formats = { path = "../crates/rung-formats" }
+rung-roles = { path = "../crates/rung-roles" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tauri = { version = "2.13.0", features = [] }
+tauri-plugin-dialog = "2.9.0"
+
+[dev-dependencies]
+# Tauri's mock runtime, so the tests can call the commands the way the page
+# does, through the same permission check, without opening a window.
+tauri = { version = "2.13.0", features = ["test"] }
+# The made-up model, for the tests of the roles.
+rung-roles = { path = "../crates/rung-roles", features = ["sample"] }
+# The style sheet the page's copy is checked against, and the layouts of a change.
+rung-render = { path = "../crates/rung-render" }
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+
+# The tag-role model is arithmetic in tight loops: built for size it
+# takes about half as long again as built for speed.
+[profile.release.package.rung-roles]
+opt-level = 3
+
+[profile.release.package.matrixmultiply]
+opt-level = 3
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+tauri-plugin-single-instance = "2"
+
+# The lints of the root workspace (its Cargo.toml), stated again because
+# this is a workspace of its own.
+[lints.rust]
+unsafe_code = "deny"
+unreachable_pub = "warn"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+dbg_macro = "deny"
+todo = "deny"

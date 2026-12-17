@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- A ladder whose rungs each have a gap. -->
+  <rect x="100" y="100" width="824" height="824" rx="184" fill="#005fb8"/>
+  <path transform="translate(203 203) scale(9.65625)" d="M11 9L11 55M53 9L53 55M11 19L23 19M33 19L53 19M11 32L31 32M41 32L53 32M11 45L19 45M29 45L53 45" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

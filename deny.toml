@@ -1,0 +1,29 @@
+# Licence and advisory check for the command line and the library crates,
+# and, with the web build's lock file, for the web build:
+#   cargo deny check licenses advisories
+#   cargo deny --manifest-path web/Cargo.toml --config deny.toml check licenses advisories
+# The desktop app has its own lock file and a longer list: app/deny.toml.
+# docs/dependencies.md says what each crate is for.
+
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+# A package nobody maintains is reported wherever it is in the tree. Left
+# to itself the check reports only those a crate of the workspace names,
+# and the web build, a workspace of its own, would not meet ttf-parser.
+unmaintained = "all"
+ignore = [
+    # ttf-parser is no longer maintained. It reads only the four font files
+    # carried in rung-pdf, never a file a person opens. See docs/dependencies.md.
+    { id = "RUSTSEC-2026-0192", reason = "reads only the fonts carried in rung-pdf" },
+]
+
+[licenses]
+version = 2
+# Every package offers MIT or Apache-2.0. Unicode-3.0 is for the Unicode
+# tables in unicode-normalization and unicode-ident, beside one of the two.
+allow = ["MIT", "Apache-2.0", "Unicode-3.0"]
+confidence-threshold = 0.9

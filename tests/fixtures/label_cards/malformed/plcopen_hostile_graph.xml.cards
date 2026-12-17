@@ -1,0 +1,28 @@
+id: 7c4f1848c6e7/controller/
+tag: 
+scope: controller
+controller: Hostile [31m
+type: (not given) (a user data type)
+type members: , m ARRAY[] OF
+kind: global parameter
+description: (none)
+uses in logic: none
+-----
+id: 7c4f1848c6e7/program:Evil [31m/Evil [31m
+tag: Evil [31m
+scope: [31m Evil [31m
+controller: Hostile [31m
+type: (not given) (a user data type)
+type members: , m ARRAY[] OF
+kind: return parameter
+description: (none)
+uses in logic: none
+-----
+id: 7c4f1848c6e7/program:Evil [31m/v
+tag: v
+scope: [31m Evil [31m
+controller: Hostile [31m
+type: (not given) (a user data type)
+type members: , m ARRAY[] OF
+description: (none)
+uses in logic: none

@@ -1,0 +1,63 @@
+{
+  "productName": "Rung",
+  "version": "0.1.0",
+  "identifier": "com.tractian.rung",
+  "mainBinaryName": "rung-app",
+  "build": {
+    "frontendDist": "ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "Rung",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 760,
+        "minHeight": 480,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src ipc: http://ipc.localhost; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'",
+      "freezePrototype": true,
+      "capabilities": [
+        "main"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "DeveloperTool",
+    "copyright": "Copyright TRACTIAN. Apache-2.0.",
+    "shortDescription": "Opens industrial controller programs with no vendor software.",
+    "resources": {
+      "resources/roles/": "roles/",
+      "../LICENSE": "LICENSE",
+      "../licenses/*.txt": "licenses/"
+    },
+    "longDescription": "Rung opens Rockwell ACD and L5X, PLCopen XML, TwinCAT 3, CODESYS and TIA Portal files on your own computer, draws the ladder, and says and draws what changed between two files. Offline, no account.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "10.15",
+      "signingIdentity": "-"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper"
+      },
+      "nsis": {
+        "installerHooks": "windows/hooks.nsh"
+      }
+    }
+  }
+}

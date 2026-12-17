@@ -1,0 +1,255 @@
+id: 0d8ca2760243/controller/Start_PB
+tag: Start_PB
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: BOOL
+description: Start pushbutton, momentary
+uses in logic: 1, in 1 rungs or lines
+read: XIC 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / Motor_Control rung 0
+    comment: Start/stop seal-in. The guard must be closed, or the bypass key turned, and no fault latched.
+    [XIC(Start_PB),XIC(Motor1_Run_Cmd)] XIC(Stop_PB_OK) [XIC(Guard_Closed),XIC(Guard_Bypass_Key)] XIO(Motor1_Faulted) OTE(Motor1_Run_Cmd)
+-----
+id: 0d8ca2760243/controller/Stop_PB_OK
+tag: Stop_PB_OK
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: BOOL
+description: Stop pushbutton, wired normally closed (true = not pressed)
+uses in logic: 1, in 1 rungs or lines
+read: XIC 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / Motor_Control rung 0
+    comment: Start/stop seal-in. The guard must be closed, or the bypass key turned, and no fault latched.
+    [XIC(Start_PB),XIC(Motor1_Run_Cmd)] XIC(Stop_PB_OK) [XIC(Guard_Closed),XIC(Guard_Bypass_Key)] XIO(Motor1_Faulted) OTE(Motor1_Run_Cmd)
+-----
+id: 0d8ca2760243/controller/Guard_Closed
+tag: Guard_Closed
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: XIC 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / Motor_Control rung 0
+    comment: Start/stop seal-in. The guard must be closed, or the bypass key turned, and no fault latched.
+    [XIC(Start_PB),XIC(Motor1_Run_Cmd)] XIC(Stop_PB_OK) [XIC(Guard_Closed),XIC(Guard_Bypass_Key)] XIO(Motor1_Faulted) OTE(Motor1_Run_Cmd)
+-----
+id: 0d8ca2760243/controller/Guard_Bypass_Key
+tag: Guard_Bypass_Key
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: XIC 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / Motor_Control rung 0
+    comment: Start/stop seal-in. The guard must be closed, or the bypass key turned, and no fault latched.
+    [XIC(Start_PB),XIC(Motor1_Run_Cmd)] XIC(Stop_PB_OK) [XIC(Guard_Closed),XIC(Guard_Bypass_Key)] XIO(Motor1_Faulted) OTE(Motor1_Run_Cmd)
+-----
+id: 0d8ca2760243/controller/Motor1_OL_Trip
+tag: Motor1_OL_Trip
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: FaultLatch 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / Motor_Control rung 3
+    comment: Overload fault latch (Add-On Instruction call).
+    FaultLatch(Motor1_Fault,Motor1_OL_Trip,Fault_Reset_PB,Motor1_Faulted)
+-----
+id: 0d8ca2760243/controller/Fault_Reset_PB
+tag: Fault_Reset_PB
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: FaultLatch 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / Motor_Control rung 3
+    comment: Overload fault latch (Add-On Instruction call).
+    FaultLatch(Motor1_Fault,Motor1_OL_Trip,Fault_Reset_PB,Motor1_Faulted)
+-----
+id: 0d8ca2760243/controller/Motor1_Faulted
+tag: Motor1_Faulted
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: BOOL
+description: (none)
+uses in logic: 2, in 2 rungs or lines
+read: XIO 1
+written: FaultLatch 1
+shown: 2 of 2 places
+[writes] MainProgram / Motor_Control rung 3
+    comment: Overload fault latch (Add-On Instruction call).
+    FaultLatch(Motor1_Fault,Motor1_OL_Trip,Fault_Reset_PB,Motor1_Faulted)
+[reads] MainProgram / Motor_Control rung 0
+    comment: Start/stop seal-in. The guard must be closed, or the bypass key turned, and no fault latched.
+    [XIC(Start_PB),XIC(Motor1_Run_Cmd)] XIC(Stop_PB_OK) [XIC(Guard_Closed),XIC(Guard_Bypass_Key)] XIO(Motor1_Faulted) OTE(Motor1_Run_Cmd)
+-----
+id: 0d8ca2760243/controller/Motor1_Run_Cmd
+tag: Motor1_Run_Cmd
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: BOOL
+description: (none)
+uses in logic: 3, in 2 rungs or lines
+read: XIC 2
+written: OTE 1
+shown: 2 of 2 places
+[reads+writes] MainProgram / Motor_Control rung 0
+    comment: Start/stop seal-in. The guard must be closed, or the bypass key turned, and no fault latched.
+    [XIC(Start_PB),XIC(Motor1_Run_Cmd)] XIC(Stop_PB_OK) [XIC(Guard_Closed),XIC(Guard_Bypass_Key)] XIO(Motor1_Faulted) OTE(Motor1_Run_Cmd)
+[reads] MainProgram / Motor_Control rung 1
+    comment: Pre-start delay, then run the contactor.
+    XIC(Motor1_Run_Cmd) TON(Motor1_StartDelay,?,?)
+-----
+id: 0d8ca2760243/controller/Motor1_Run
+tag: Motor1_Run
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: BOOL
+description: Motor 1 contactor output
+uses in logic: 4, in 4 rungs or lines
+read: text 2, XIC 1
+written: OTE 1
+shown: 4 of 4 places
+[writes] MainProgram / Motor_Control rung 2
+    XIC(Motor1_StartDelay.DN) OTE(Motor1_Run)
+[reads] MainProgram / Motor_Control rung 4
+    XIC(Motor1_Run) [MOV(Speed_SP,Speed_Ref),GRT(Speed_SP,Speed_Max) OTE(Speed_High_Alarm)]
+[reads] MainProgram / Motor_Stats line 2
+      (* Count motor starts on the rising edge of the run output *)
+    > IF Motor1_Run AND NOT Motor1_Run_Last THEN
+      Motor1_Starts := Motor1_Starts + 1;
+[reads] MainProgram / Motor_Stats line 5
+      END_IF;
+    > Motor1_Run_Last := Motor1_Run;
+-----
+id: 0d8ca2760243/controller/Motor1_StartDelay
+tag: Motor1_StartDelay
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: TIMER
+description: Pre-start warning horn time
+uses in logic: 2, in 2 rungs or lines
+read: XIC 1
+read and written: TON 1
+members: .DN read XIC 1
+shown: 2 of 2 places
+[reads+writes] MainProgram / Motor_Control rung 1
+    comment: Pre-start delay, then run the contactor.
+    XIC(Motor1_Run_Cmd) TON(Motor1_StartDelay,?,?)
+[reads] MainProgram / Motor_Control rung 2
+    XIC(Motor1_StartDelay.DN) OTE(Motor1_Run)
+-----
+id: 0d8ca2760243/controller/Motor1_Fault
+tag: Motor1_Fault
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: FaultLatch (an Add-On Instruction instance)
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read and written: FaultLatch 1
+shown: 1 of 1 places
+[reads+writes] MainProgram / Motor_Control rung 3
+    comment: Overload fault latch (Add-On Instruction call).
+    FaultLatch(Motor1_Fault,Motor1_OL_Trip,Fault_Reset_PB,Motor1_Faulted)
+-----
+id: 0d8ca2760243/controller/Speed_SP
+tag: Speed_SP
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: REAL
+description: (none)
+uses in logic: 2, in 1 rungs or lines
+read: GRT 1, MOV 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / Motor_Control rung 4
+    XIC(Motor1_Run) [MOV(Speed_SP,Speed_Ref),GRT(Speed_SP,Speed_Max) OTE(Speed_High_Alarm)]
+-----
+id: 0d8ca2760243/controller/Speed_Ref
+tag: Speed_Ref
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: REAL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: MOV 1
+never read in logic
+shown: 1 of 1 places
+[writes] MainProgram / Motor_Control rung 4
+    XIC(Motor1_Run) [MOV(Speed_SP,Speed_Ref),GRT(Speed_SP,Speed_Max) OTE(Speed_High_Alarm)]
+-----
+id: 0d8ca2760243/controller/Speed_Max
+tag: Speed_Max
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: REAL
+kind: constant; external access Read Only
+description: Maximum speed reference, Hz (constant: part of the logic)
+uses in logic: 1, in 1 rungs or lines
+read: GRT 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / Motor_Control rung 4
+    XIC(Motor1_Run) [MOV(Speed_SP,Speed_Ref),GRT(Speed_SP,Speed_Max) OTE(Speed_High_Alarm)]
+-----
+id: 0d8ca2760243/controller/Speed_High_Alarm
+tag: Speed_High_Alarm
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: OTE 1
+never read in logic
+shown: 1 of 1 places
+[writes] MainProgram / Motor_Control rung 4
+    XIC(Motor1_Run) [MOV(Speed_SP,Speed_Ref),GRT(Speed_SP,Speed_Max) OTE(Speed_High_Alarm)]
+-----
+id: 0d8ca2760243/controller/Motor1_Starts
+tag: Motor1_Starts
+scope: controller
+controller: Motor_Demo (1756-L83E)
+type: DINT
+description: (none)
+uses in logic: 2, in 1 rungs or lines
+read: text 1
+written: text 1
+shown: 1 of 1 places
+[reads+writes] MainProgram / Motor_Stats line 3
+      IF Motor1_Run AND NOT Motor1_Run_Last THEN
+    > Motor1_Starts := Motor1_Starts + 1;
+      END_IF;
+-----
+id: 0d8ca2760243/program:MainProgram/Motor1_Run_Last
+tag: Motor1_Run_Last
+scope: program MainProgram
+controller: Motor_Demo (1756-L83E)
+type: BOOL
+description: (none)
+uses in logic: 2, in 2 rungs or lines
+read: text 1
+written: text 1
+shown: 2 of 2 places
+[writes] MainProgram / Motor_Stats line 5
+      END_IF;
+    > Motor1_Run_Last := Motor1_Run;
+[reads] MainProgram / Motor_Stats line 2
+      (* Count motor starts on the rising edge of the run output *)
+    > IF Motor1_Run AND NOT Motor1_Run_Last THEN
+      Motor1_Starts := Motor1_Starts + 1;

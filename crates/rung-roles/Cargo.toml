@@ -1,0 +1,37 @@
+[package]
+name = "rung-roles"
+description = "The tag-role model: loads its weights and runs it on the processor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rung-model.workspace = true
+rung-label.workspace = true
+serde_json.workspace = true
+matrixmultiply.workspace = true
+
+[dev-dependencies]
+# Opens the fixture projects for the tests and the parity example.
+rung-formats.workspace = true
+# The tests run on the made-up model: this turns it on for them, so that
+# `cargo test -p rung-roles` does not skip them.
+rung-roles = { path = ".", features = ["sample"] }
+
+[features]
+# A made-up model for tests (src/sample.rs). Not for release builds.
+sample = []
+
+[[test]]
+name = "sample"
+required-features = ["sample"]
+
+[[test]]
+name = "hostile"
+required-features = ["sample"]

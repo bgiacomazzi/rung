@@ -1,0 +1,13 @@
+id: 80ac11f71b36/program:FC_NOT/i
+tag: i
+scope: function FC_NOT
+controller: FC_NOT
+type: BOOL
+kind: input parameter
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: contact 1
+never written in logic
+shown: 1 of 1 places
+[reads] FC_NOT / FC_NOT rung 1
+    contact{negated=true}(i) coil(FC_NOT)

@@ -1,0 +1,21 @@
+[package]
+name = "rung-label"
+description = "Tag cards and the tokenizer of the tag-role model"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rung-model.workspace = true
+rung-xref.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+# Opens the fixture projects for the parity tests.
+rung-formats.workspace = true

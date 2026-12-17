@@ -1,0 +1,56 @@
+[package]
+name = "rung-web"
+description = "Rung in a browser: the readers and the page's commands as WebAssembly"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "Apache-2.0"
+authors = ["TRACTIAN"]
+publish = false
+
+# A workspace of its own, like the desktop app, so that the command line
+# and the library crates keep their short dependency list. It shares the
+# target directory of the main workspace (.cargo/config.toml).
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# What is open and what the page asks about it: shared with the desktop app.
+rung-session = { path = "../crates/rung-session" }
+# Reading one file, or listing what an archive holds.
+rung-formats = { path = "../crates/rung-formats" }
+rung-roles = { path = "../crates/rung-roles" }
+rung-safe = { path = "../crates/rung-safe" }
+serde_json = "1.0.157"
+# The bridge between this code and the page's JavaScript. `build.sh` runs
+# the wasm-bindgen program of the same version over what cargo builds.
+wasm-bindgen = "=0.2.130"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+# Not `strip = true`: wasm-bindgen reads the section that says which
+# WebAssembly features the code uses, and takes the names out itself.
+strip = "debuginfo"
+
+# The tag-role model is arithmetic in tight loops: built for size it
+# takes about half as long again as built for speed.
+[profile.release.package.rung-roles]
+opt-level = 3
+
+[profile.release.package.matrixmultiply]
+opt-level = 3
+
+# The lints of the root workspace (its Cargo.toml), stated again because
+# this is a workspace of its own.
+[lints.rust]
+unsafe_code = "deny"
+unreachable_pub = "warn"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+dbg_macro = "deny"
+todo = "deny"

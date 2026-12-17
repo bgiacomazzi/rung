@@ -1,0 +1,85 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rung-model",
+    "crates/rung-safe",
+    "crates/rung-formats",
+    "crates/rung-rockwell",
+    "crates/rung-acd",
+    "crates/rung-plcopen",
+    "crates/rung-twincat",
+    "crates/rung-siemens",
+    "crates/rung-tia",
+    "crates/rung-codesys",
+    "crates/rung-diff",
+    "crates/rung-render",
+    "crates/rung-xref",
+    "crates/rung-label",
+    "crates/rung-roles",
+    "crates/rung-pdf",
+    "crates/rung-sheet",
+    "crates/rung-session",
+    "crates/rung-cli",
+]
+# app/ (the Tauri desktop app) and web/ (the build for a browser) are
+# workspaces of their own, so these crates keep their short dependency list.
+# They share this target directory.
+exclude = ["app", "web"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "Apache-2.0"
+authors = ["TRACTIAN"]
+publish = false
+
+# Set once here; every crate takes them with `[lints] workspace = true`.
+[workspace.lints.rust]
+# Three places are allowed by name, each with its reason beside it.
+unsafe_code = "deny"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+dbg_macro = "deny"
+todo = "deny"
+
+# Every third-party crate is listed once here; docs/dependencies.md says why each is there.
+[workspace.dependencies]
+rung-model = { path = "crates/rung-model" }
+rung-safe = { path = "crates/rung-safe" }
+rung-formats = { path = "crates/rung-formats" }
+rung-rockwell = { path = "crates/rung-rockwell" }
+rung-acd = { path = "crates/rung-acd" }
+rung-plcopen = { path = "crates/rung-plcopen" }
+rung-twincat = { path = "crates/rung-twincat" }
+rung-siemens = { path = "crates/rung-siemens" }
+rung-tia = { path = "crates/rung-tia" }
+rung-codesys = { path = "crates/rung-codesys" }
+rung-diff = { path = "crates/rung-diff" }
+rung-render = { path = "crates/rung-render" }
+rung-xref = { path = "crates/rung-xref" }
+rung-label = { path = "crates/rung-label" }
+rung-roles = { path = "crates/rung-roles" }
+rung-pdf = { path = "crates/rung-pdf" }
+rung-sheet = { path = "crates/rung-sheet" }
+rung-session = { path = "crates/rung-session" }
+
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+unicode-normalization = "0.1.26"
+roxmltree = "0.21.2"
+flate2 = { version = "1.1.11", default-features = false, features = ["rust_backend"] }
+matrixmultiply = "0.3.11"
+pdf-writer = "0.15.0"
+ttf-parser = { version = "0.25.1", default-features = false, features = ["std"] }
+subsetter = "=0.1.1"
+
+# This is built on laptops: no debug info keeps the shared target directory small.
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0

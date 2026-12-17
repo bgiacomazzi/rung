@@ -1,0 +1,16 @@
+FUNCTION "FC_Stl" : VOID
+VERSION : 0.1
+VAR_INPUT
+  Start : BOOL ;
+  Stop : BOOL ;
+END_VAR
+VAR_OUTPUT
+  Motor : BOOL ;
+END_VAR
+BEGIN
+NETWORK
+TITLE = start and stop
+      A     #Start;
+      AN    #Stop;
+      =     #Motor;
+END_FUNCTION

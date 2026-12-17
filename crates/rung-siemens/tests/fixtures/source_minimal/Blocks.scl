@@ -1,0 +1,50 @@
+FUNCTION "FC_Scale" : Real
+TITLE = Scale a raw value
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      raw : Int;   // Raw value from the card
+      span { ExternalAccessible := 'False'; ExternalVisible := 'False'; ExternalWritable := 'False'} : Real := 100.0;
+   END_VAR
+
+   VAR_TEMP 
+      ratio : Real;
+   END_VAR
+
+   VAR CONSTANT 
+      RAW_MAX : Int := 27648;
+   END_VAR
+
+
+BEGIN
+	// 27648 is full scale
+	#ratio := INT_TO_REAL(#raw) / INT_TO_REAL(#RAW_MAX);
+	#FC_Scale := #ratio * #span;
+END_FUNCTION
+
+DATA_BLOCK "DB_Settings"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR 
+      limits : Struct
+         low : Real;
+         high : Real := 80.0;
+      END_STRUCT;
+      url : String := 'http://plc.example';   // not a comment inside the quotes
+   END_VAR
+
+
+BEGIN
+   limits.low := 5.0;
+
+END_DATA_BLOCK
+
+TYPE "UT_Limits"
+VERSION : 0.1
+   STRUCT
+      low : Real;
+      high : Real;
+   END_STRUCT;
+
+END_TYPE

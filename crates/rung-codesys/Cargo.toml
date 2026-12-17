@@ -1,0 +1,24 @@
+[package]
+name = "rung-codesys"
+description = "CODESYS V3 project reader (.project, .library, .projectarchive), read-only"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rung-model.workspace = true
+rung-safe.workspace = true
+# TwinCAT 3 is built on the same editors. Declaration text is read by the
+# same careful parser, and the newer ladder editor stores the same JSON
+# document, so both readers give the same model for the same logic.
+rung-twincat.workspace = true
+
+[dev-dependencies]
+# Packs the project files the tests build.
+flate2.workspace = true

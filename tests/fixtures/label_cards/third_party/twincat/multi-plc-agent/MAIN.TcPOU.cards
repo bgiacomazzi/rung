@@ -1,0 +1,139 @@
+id: dd39ed01909f/program:MAIN/StartPB
+tag: StartPB
+scope: program MAIN
+controller: MAIN
+type: BOOL
+description: (none)
+uses in logic: 2, in 2 rungs or lines
+read: contact 2
+never written in logic
+shown: 2 of 2 places
+[reads] MAIN / MAIN rung 1
+    comment: Arm after start release with all permissives healthy
+    [contact(Armed),contact{negated=true}(StartPB)] contact(StopHealthy) contact(EStopHealthy) coil(Armed)
+[reads] MAIN / MAIN rung 2
+    comment: Seal in run; permissive loss immediately drops run
+    [contact(RunRequest),contact(StartPB) contact(Armed)] contact(StopHealthy) contact(EStopHealthy) coil(RunRequest)
+-----
+id: dd39ed01909f/program:MAIN/StopHealthy
+tag: StopHealthy
+scope: program MAIN
+controller: MAIN
+type: BOOL
+description: (none)
+uses in logic: 2, in 2 rungs or lines
+read: contact 2
+never written in logic
+shown: 2 of 2 places
+[reads] MAIN / MAIN rung 1
+    comment: Arm after start release with all permissives healthy
+    [contact(Armed),contact{negated=true}(StartPB)] contact(StopHealthy) contact(EStopHealthy) coil(Armed)
+[reads] MAIN / MAIN rung 2
+    comment: Seal in run; permissive loss immediately drops run
+    [contact(RunRequest),contact(StartPB) contact(Armed)] contact(StopHealthy) contact(EStopHealthy) coil(RunRequest)
+-----
+id: dd39ed01909f/program:MAIN/EStopHealthy
+tag: EStopHealthy
+scope: program MAIN
+controller: MAIN
+type: BOOL
+description: (none)
+uses in logic: 2, in 2 rungs or lines
+read: contact 2
+never written in logic
+shown: 2 of 2 places
+[reads] MAIN / MAIN rung 1
+    comment: Arm after start release with all permissives healthy
+    [contact(Armed),contact{negated=true}(StartPB)] contact(StopHealthy) contact(EStopHealthy) coil(Armed)
+[reads] MAIN / MAIN rung 2
+    comment: Seal in run; permissive loss immediately drops run
+    [contact(RunRequest),contact(StartPB) contact(Armed)] contact(StopHealthy) contact(EStopHealthy) coil(RunRequest)
+-----
+id: dd39ed01909f/program:MAIN/Armed
+tag: Armed
+scope: program MAIN
+controller: MAIN
+type: BOOL
+description: (none)
+uses in logic: 3, in 2 rungs or lines
+read: contact 2
+written: coil 1
+shown: 2 of 2 places
+[reads+writes] MAIN / MAIN rung 1
+    comment: Arm after start release with all permissives healthy
+    [contact(Armed),contact{negated=true}(StartPB)] contact(StopHealthy) contact(EStopHealthy) coil(Armed)
+[reads] MAIN / MAIN rung 2
+    comment: Seal in run; permissive loss immediately drops run
+    [contact(RunRequest),contact(StartPB) contact(Armed)] contact(StopHealthy) contact(EStopHealthy) coil(RunRequest)
+-----
+id: dd39ed01909f/program:MAIN/RunRequest
+tag: RunRequest
+scope: program MAIN
+controller: MAIN
+type: BOOL
+description: (none)
+uses in logic: 5, in 4 rungs or lines
+read: contact 4
+written: coil 1
+shown: 4 of 4 places
+[reads+writes] MAIN / MAIN rung 2
+    comment: Seal in run; permissive loss immediately drops run
+    [contact(RunRequest),contact(StartPB) contact(Armed)] contact(StopHealthy) contact(EStopHealthy) coil(RunRequest)
+[reads] MAIN / MAIN rung 3
+    comment: Three-second start warning delay
+    contact(RunRequest) TON@StartDelay(IN:=,PT:=T#3S,Q=>)
+[reads] MAIN / MAIN rung 4
+    comment: Horn sounds only while the start delay is incomplete
+    contact(RunRequest) contact{negated=true}(StartDelay.Q) coil(Horn)
+[reads] MAIN / MAIN rung 5
+    comment: Motor starts only after the warning delay
+    contact(RunRequest) contact(StartDelay.Q) coil(Motor)
+-----
+id: dd39ed01909f/program:MAIN/Motor
+tag: Motor
+scope: program MAIN
+controller: MAIN
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: coil 1
+never read in logic
+shown: 1 of 1 places
+[writes] MAIN / MAIN rung 5
+    comment: Motor starts only after the warning delay
+    contact(RunRequest) contact(StartDelay.Q) coil(Motor)
+-----
+id: dd39ed01909f/program:MAIN/Horn
+tag: Horn
+scope: program MAIN
+controller: MAIN
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: coil 1
+never read in logic
+shown: 1 of 1 places
+[writes] MAIN / MAIN rung 4
+    comment: Horn sounds only while the start delay is incomplete
+    contact(RunRequest) contact{negated=true}(StartDelay.Q) coil(Horn)
+-----
+id: dd39ed01909f/program:MAIN/StartDelay
+tag: StartDelay
+scope: program MAIN
+controller: MAIN
+type: TON
+description: (none)
+uses in logic: 3, in 3 rungs or lines
+read: contact 2
+read and written: TON 1
+members: .Q read contact 2
+shown: 3 of 3 places
+[reads+writes] MAIN / MAIN rung 3
+    comment: Three-second start warning delay
+    contact(RunRequest) TON@StartDelay(IN:=,PT:=T#3S,Q=>)
+[reads] MAIN / MAIN rung 4
+    comment: Horn sounds only while the start delay is incomplete
+    contact(RunRequest) contact{negated=true}(StartDelay.Q) coil(Horn)
+[reads] MAIN / MAIN rung 5
+    comment: Motor starts only after the warning delay
+    contact(RunRequest) contact(StartDelay.Q) coil(Motor)

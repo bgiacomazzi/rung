@@ -1,0 +1,134 @@
+id: 36d1941804b8/program:FC18151_StdSubTimeEventRTC/TRIGGER
+tag: TRIGGER
+scope: function FC18151_StdSubTimeEventRTC
+controller: (no name)
+type: Bool
+kind: input parameter
+description: Trigger signal record start time on rising edge, end time on falling edge
+uses in logic: 6, in 4 rungs or lines
+read: Contact 6
+never written in logic
+shown: 4 of 4 places
+[reads] FC18151_StdSubTimeEventRTC / FC18151_StdSubTimeEventRTC rung 2
+    comment: ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄ MODIFICATION HISTORY The revision data shown here, in the network comments, contains additional information reflecting the software development workflow un…
+    [Contact(!#TRIGGER),Contact(#TRIGGER)] [S_Move{DisabledENO=true}(in:='FC18151',out=>#revInfo.REV_BLOCK),S_Move{DisabledENO=true}(in:='002.000',out=>#revInfo.REV_NUMBER),S_Move{DisabledENO=true}(in:='2022.04.16',out=>#revInfo.REV_DATE),S_Move{DisabledENO=true}(in:=`'M. Gledhill'`,out=>#revInfo.REV_AUTHOR)]
+[reads] FC18151_StdSubTimeEventRTC / FC18151_StdSubTimeEventRTC rung 3
+    comment: ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ If the TRIGGER parameter has gone high, and is seen for the first time (status_Running = 0), THEN a rising edge has been detected on the TRIGGER signal (ev…
+    Contact(#TRIGGER) Contact(!#DYNAMIC_DATA.status_Running) RD_LOC_T{date_type=DTL,version=1.0}(OUT=>#DYNAMIC_DATA.actual_StartTime,RET_VAL=>#wrkInt) SCoil(#DYNAMIC_DATA.status_Running)
+[reads] FC18151_StdSubTimeEventRTC / FC18151_StdSubTimeEventRTC rung 4
+    comment: ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ If the TRIGGER parameter has gone low, and is seen for the first time (status_Running = 1), THEN a falling edge has been detected on the TRIGGER signal (ev…
+    Contact(!#TRIGGER) Contact(#DYNAMIC_DATA.status_Running) [RD_LOC_T{date_type=DTL,version=1.0}(OUT=>#DYNAMIC_DATA.actual_EndTime,RET_VAL=>#wrkInt) RCoil(#DYNAMIC_DATA.status_Running),T_DIFF{date_type=DTL,time_type=LTime,version=2.1}(IN1:=#DYNAMIC_DATA.actual_EndTime,IN2:=#DYNAMIC_DATA.actual_StartTime,OUT=>#DYNAMIC_DATA.actual_Duration)]
+[reads] FC18151_StdSubTimeEventRTC / FC18151_StdSubTimeEventRTC rung 6
+    comment: ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ LICENCE AND CONTACT INFORMATION This software and its associated documentation is made available under the MIT Licence: ═══════════════════════════════════…
+    [Contact(!#TRIGGER),Contact(#TRIGGER)] [S_Move{DisabledENO=true}(in:=`'MIT LICENSE'`,out=>#licInfo.LICENCE_TYPE),S_Move{DisabledENO=true}(in:=`'2020 Michael Gledhill'`,out=>#licInfo.COPYRIGHT)]
+-----
+id: 36d1941804b8/program:FC18151_StdSubTimeEventRTC/DYNAMIC_DATA
+tag: DYNAMIC_DATA
+scope: function FC18151_StdSubTimeEventRTC
+controller: (no name)
+type: "UT38151_Dy_SubTimeEventRTC"
+kind: in_out parameter
+description: Dynamic data storage (UDT)
+uses in logic: 11, in 3 rungs or lines
+read: Contact 2, T_DIFF 2, T_CONV 1
+written: RD_LOC_T 2, Div 1, RCoil 1, SCoil 1, T_DIFF 1
+members: .status_Running read Contact 2; .actual_Duration read T_CONV 1; .actual_Duration written T_DIFF 1; .actual_DurationSec written Div 1; .actual_EndTime read T_DIFF 1; .actual_EndTime written RD_LOC_T 1; .actual_StartTime read T_DIFF 1; .actual_StartTime written RD_LOC_T 1 (+2 more)
+shown: 3 of 3 places
+[reads+writes] FC18151_StdSubTimeEventRTC / FC18151_StdSubTimeEventRTC rung 3
+    comment: ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ If the TRIGGER parameter has gone high, and is seen for the first time (status_Running = 0), THEN a rising edge has been detected on the TRIGGER signal (ev…
+    Contact(#TRIGGER) Contact(!#DYNAMIC_DATA.status_Running) RD_LOC_T{date_type=DTL,version=1.0}(OUT=>#DYNAMIC_DATA.actual_StartTime,RET_VAL=>#wrkInt) SCoil(#DYNAMIC_DATA.status_Running)
+[reads+writes] FC18151_StdSubTimeEventRTC / FC18151_StdSubTimeEventRTC rung 4
+    comment: ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ If the TRIGGER parameter has gone low, and is seen for the first time (status_Running = 1), THEN a falling edge has been detected on the TRIGGER signal (ev…
+    Contact(!#TRIGGER) Contact(#DYNAMIC_DATA.status_Running) [RD_LOC_T{date_type=DTL,version=1.0}(OUT=>#DYNAMIC_DATA.actual_EndTime,RET_VAL=>#wrkInt) RCoil(#DYNAMIC_DATA.status_Running),T_DIFF{date_type=DTL,time_type=LTime,version=2.1}(IN1:=#DYNAMIC_DATA.actual_EndTime,IN2:=#DYNAMIC_DATA.actual_StartTime,OUT=>#DYNAMIC_DATA.actual_Duration)]
+[reads+writes] FC18151_StdSubTimeEventRTC / FC18151_StdSubTimeEventRTC rung 5
+    comment: ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ The actual_Duration signal is of data type LTime (a 64-bit number representing the recorded duration in nanoseconds). The actual_Duration signal is convert…
+    T_CONV{dest_type=ULInt,src_type=LTime,version=1.2}(IN:=#DYNAMIC_DATA.actual_Duration,OUT=>#wrkLInt) [Convert{DestType=Real,DisabledENO=true,SrcType=ULInt}(in:=#wrkLInt,out=>#wrkReal),Div{DisabledENO=true}(in1:=#wrkReal,in2:=1.0E+09,out=>#DYNAMIC_DATA.actual_DurationSec)]
+-----
+id: 36d1941804b8/program:FC18151_StdSubTimeEventRTC/revInfo
+tag: revInfo
+scope: function FC18151_StdSubTimeEventRTC
+controller: (no name)
+type: "UT01000_St_SysRevision"
+kind: temp parameter
+description: Revision information for this block
+uses in logic: 4, in 1 rungs or lines
+written: S_Move 4
+never read in logic
+members: .REV_AUTHOR written S_Move 1; .REV_BLOCK written S_Move 1; .REV_DATE written S_Move 1; .REV_NUMBER written S_Move 1
+shown: 1 of 1 places
+[writes] FC18151_StdSubTimeEventRTC / FC18151_StdSubTimeEventRTC rung 2
+    comment: ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄ MODIFICATION HISTORY The revision data shown here, in the network comments, contains additional information reflecting the software development workflow un…
+    [Contact(!#TRIGGER),Contact(#TRIGGER)] [S_Move{DisabledENO=true}(in:='FC18151',out=>#revInfo.REV_BLOCK),S_Move{DisabledENO=true}(in:='002.000',out=>#revInfo.REV_NUMBER),S_Move{DisabledENO=true}(in:='2022.04.16',out=>#revInfo.REV_DATE),S_Move{DisabledENO=true}(in:=`'M. Gledhill'`,out=>#revInfo.REV_AUTHOR)]
+-----
+id: 36d1941804b8/program:FC18151_StdSubTimeEventRTC/licInfo
+tag: licInfo
+scope: function FC18151_StdSubTimeEventRTC
+controller: (no name)
+type: "UT01001_St_SysLicence"
+kind: temp parameter
+description: Licence information for this block
+uses in logic: 2, in 1 rungs or lines
+written: S_Move 2
+never read in logic
+members: .COPYRIGHT written S_Move 1; .LICENCE_TYPE written S_Move 1
+shown: 1 of 1 places
+[writes] FC18151_StdSubTimeEventRTC / FC18151_StdSubTimeEventRTC rung 6
+    comment: ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ LICENCE AND CONTACT INFORMATION This software and its associated documentation is made available under the MIT Licence: ═══════════════════════════════════…
+    [Contact(!#TRIGGER),Contact(#TRIGGER)] [S_Move{DisabledENO=true}(in:=`'MIT LICENSE'`,out=>#licInfo.LICENCE_TYPE),S_Move{DisabledENO=true}(in:=`'2020 Michael Gledhill'`,out=>#licInfo.COPYRIGHT)]
+-----
+id: 36d1941804b8/program:FC18151_StdSubTimeEventRTC/wrkInt
+tag: wrkInt
+scope: function FC18151_StdSubTimeEventRTC
+controller: (no name)
+type: Int
+kind: temp parameter
+description: Working storage area (integer)
+uses in logic: 2, in 2 rungs or lines
+written: RD_LOC_T 2
+never read in logic
+shown: 2 of 2 places
+[writes] FC18151_StdSubTimeEventRTC / FC18151_StdSubTimeEventRTC rung 3
+    comment: ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ If the TRIGGER parameter has gone high, and is seen for the first time (status_Running = 0), THEN a rising edge has been detected on the TRIGGER signal (ev…
+    Contact(#TRIGGER) Contact(!#DYNAMIC_DATA.status_Running) RD_LOC_T{date_type=DTL,version=1.0}(OUT=>#DYNAMIC_DATA.actual_StartTime,RET_VAL=>#wrkInt) SCoil(#DYNAMIC_DATA.status_Running)
+[writes] FC18151_StdSubTimeEventRTC / FC18151_StdSubTimeEventRTC rung 4
+    comment: ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ If the TRIGGER parameter has gone low, and is seen for the first time (status_Running = 1), THEN a falling edge has been detected on the TRIGGER signal (ev…
+    Contact(!#TRIGGER) Contact(#DYNAMIC_DATA.status_Running) [RD_LOC_T{date_type=DTL,version=1.0}(OUT=>#DYNAMIC_DATA.actual_EndTime,RET_VAL=>#wrkInt) RCoil(#DYNAMIC_DATA.status_Running),T_DIFF{date_type=DTL,time_type=LTime,version=2.1}(IN1:=#DYNAMIC_DATA.actual_EndTime,IN2:=#DYNAMIC_DATA.actual_StartTime,OUT=>#DYNAMIC_DATA.actual_Duration)]
+-----
+id: 36d1941804b8/program:FC18151_StdSubTimeEventRTC/wrkReal
+tag: wrkReal
+scope: function FC18151_StdSubTimeEventRTC
+controller: (no name)
+type: Real
+kind: temp parameter
+description: Working storage area (real)
+uses in logic: 2, in 1 rungs or lines
+read: Div 1
+written: Convert 1
+shown: 1 of 1 places
+[reads+writes] FC18151_StdSubTimeEventRTC / FC18151_StdSubTimeEventRTC rung 5
+    comment: ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ The actual_Duration signal is of data type LTime (a 64-bit number representing the recorded duration in nanoseconds). The actual_Duration signal is convert…
+    T_CONV{dest_type=ULInt,src_type=LTime,version=1.2}(IN:=#DYNAMIC_DATA.actual_Duration,OUT=>#wrkLInt) [Convert{DestType=Real,DisabledENO=true,SrcType=ULInt}(in:=#wrkLInt,out=>#wrkReal),Div{DisabledENO=true}(in1:=#wrkReal,in2:=1.0E+09,out=>#DYNAMIC_DATA.actual_DurationSec)]
+-----
+id: 36d1941804b8/program:FC18151_StdSubTimeEventRTC/wrkLInt
+tag: wrkLInt
+scope: function FC18151_StdSubTimeEventRTC
+controller: (no name)
+type: ULInt
+kind: temp parameter
+description: Working storage area (long integer, unsigned)
+uses in logic: 2, in 1 rungs or lines
+read: Convert 1
+written: T_CONV 1
+shown: 1 of 1 places
+[reads+writes] FC18151_StdSubTimeEventRTC / FC18151_StdSubTimeEventRTC rung 5
+    comment: ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ The actual_Duration signal is of data type LTime (a 64-bit number representing the recorded duration in nanoseconds). The actual_Duration signal is convert…
+    T_CONV{dest_type=ULInt,src_type=LTime,version=1.2}(IN:=#DYNAMIC_DATA.actual_Duration,OUT=>#wrkLInt) [Convert{DestType=Real,DisabledENO=true,SrcType=ULInt}(in:=#wrkLInt,out=>#wrkReal),Div{DisabledENO=true}(in1:=#wrkReal,in2:=1.0E+09,out=>#DYNAMIC_DATA.actual_DurationSec)]
+-----
+id: 36d1941804b8/program:FC18151_StdSubTimeEventRTC/Ret_Val
+tag: Ret_Val
+scope: function FC18151_StdSubTimeEventRTC
+controller: (no name)
+type: Void
+kind: return parameter
+description: (none)
+uses in logic: none

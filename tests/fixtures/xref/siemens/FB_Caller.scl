@@ -1,0 +1,17 @@
+FUNCTION_BLOCK "FB_Caller"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      Go : Bool;
+   END_VAR
+   VAR_OUTPUT
+      Done : Bool;
+   END_VAR
+   VAR
+      case1 : "FB_Case";
+   END_VAR
+
+BEGIN
+	#case1(Set := #Go AND "Guard_OK",
+	       Q => #Done);
+END_FUNCTION_BLOCK

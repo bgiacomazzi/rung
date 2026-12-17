@@ -1,0 +1,23 @@
+[package]
+name = "rung-tia"
+description = "Siemens TIA Portal project reader (project folders and archives), read-only"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rung-model.workspace = true
+rung-safe.workspace = true
+# A project file stores networks and interfaces in a form close to TIA
+# Portal's own export. They are rewritten into that export form and handed to
+# the export reader, so both give the same model for the same project.
+rung-siemens.workspace = true
+# Every block of the newer file layout ends in its SHA-256; checking it is
+# what proves the framing.
+sha2.workspace = true

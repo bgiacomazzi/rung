@@ -1,0 +1,68 @@
+/* What the web build adds to app.css: the splash, the start card, and the
+   line in the workspace that says what the page is (shell.js). */
+
+/* the splash: in index.html itself (build.sh), so it is there at the first
+   paint. shell.js takes it away when the page has what it needs. */
+#splash { position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; gap: 14px; padding-bottom: 8vh; background: var(--page); color: var(--bright); transition: opacity .2s ease-out; }
+#splash img { width: 56px; height: 56px; }
+#splash b { font-size: 15px; font-weight: 600; }
+#splash i { position: relative; width: 44px; height: 2px; margin-top: 6px; border-radius: 2px; overflow: hidden; background: var(--edge); }
+#splash i::after { content: ""; position: absolute; inset: 0; width: 40%; border-radius: 2px; background: var(--accent); animation: splash .8s ease-in-out infinite alternate; }
+@keyframes splash { to { transform: translateX(150%); } }
+/* The mark goes first, so that it is not seen through on top of the card. */
+#splash > * { transition: opacity .08s ease-out; }
+#splash.gone, #splash.gone > * { opacity: 0; pointer-events: none; }
+
+/* the start card */
+body.start > nav, body.start > aside, body.start > #split, body.start > main, body.start > footer { visibility: hidden; }
+#start { position: fixed; inset: 0; z-index: 10; overflow: auto; background: var(--page); display: grid; place-items: center; padding: 24px 16px; }
+#start .card { width: 100%; max-width: 560px; background: var(--bg); border: 1px solid var(--edge); border-radius: calc(var(--radius-surface) + 2px); padding: 28px 32px 22px; box-shadow: 0 1px 2px #0000000d, 0 12px 40px #00000014; }
+#start .name { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+#start .name a { display: flex; align-items: center; gap: 8px; color: var(--bright); font-weight: 600; text-decoration: none; }
+#start .name img { width: 22px; height: 22px; }
+#start h1 { font-weight: 300; font-size: 26px; line-height: 1.2; margin: 26px 0 16px; color: var(--bright); }
+#start .target { border: 1.5px dashed var(--dim); border-radius: var(--radius-card); padding: 34px 20px 28px; text-align: center; font-size: 15px; color: var(--text); background: var(--side); }
+#start .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; }
+#start .acts .btn { padding: 7px 14px; font-size: 13px; background: var(--bg); }
+#start .acts .btn.pri { background: var(--accent); }
+#start .busy { margin-top: 16px; font-size: 12px; color: var(--dim); }
+#start .formats { margin-top: 6px; }
+#start .sample { display: flex; align-items: baseline; gap: 10px; width: 100%; margin-top: 22px; padding: 11px 14px; border: 1px solid var(--line); border-radius: var(--radius-card); text-align: left; }
+#start .sample:hover { border-color: var(--link); }
+#start .sample b { font: 600 13px var(--mono); color: var(--link); }
+#start .sample span:last-child { margin-left: auto; font-size: 12px; white-space: nowrap; }
+#start .foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); }
+#start a, #ident a { color: var(--link); text-decoration: none; }
+#start .foot a:hover, #ident a:hover { text-decoration: underline; }
+
+@media (max-width: 520px) {
+  #start { padding: 12px; place-items: start center; }
+  #start .card { padding: 20px 18px 16px; }
+  #start h1 { font-size: 22px; margin-top: 20px; }
+  #start .target { padding: 24px 12px 20px; }
+  #start .acts .btn { flex: 1 1 100%; }
+  #start .sample { flex-wrap: wrap; }
+  #start .sample span:last-child { flex-basis: 100%; }
+}
+
+/* the workspace: the link to the desktop app at the end of the row above
+   the editor, beside the path, which gives way to it in a narrow window */
+#mainw { grid-template-columns: minmax(0, 1fr) auto; }
+#mainw > * { grid-column: 1 / -1; }
+#mainw > #crumb { grid-row: 2; grid-column: 1; }
+#mainw > #ident { grid-row: 2; grid-column: 2; display: flex; align-items: center; padding: 0 14px 0 4px; font-size: 12px; white-space: nowrap; }
+body:not(.start) > nav, body:not(.start) > aside, body:not(.start) > main, body:not(.start) > footer { animation: arrive .16s ease-out; }
+@keyframes arrive { from { opacity: 0; } }
+
+#toast { line-height: 1.6; }
+
+/* on paper, nothing of what the browser's page has around the view */
+@media print {
+  #ident, #splash, #start { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #splash, #splash > * { transition: none; }
+  #splash i::after { animation: none; width: 100%; opacity: .5; }
+  body:not(.start) > nav, body:not(.start) > aside, body:not(.start) > main, body:not(.start) > footer { animation: none; }
+}

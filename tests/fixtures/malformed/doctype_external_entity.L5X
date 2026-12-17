@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<!DOCTYPE RSLogix5000Content [<!ENTITY x SYSTEM "file:///etc/passwd">]>
+<RSLogix5000Content SchemaRevision="1.0"><Controller Name="&x;"/></RSLogix5000Content>

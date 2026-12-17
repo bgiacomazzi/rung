@@ -1,0 +1,19 @@
+[package]
+name = "rung-acd"
+description = "Rockwell ACD reader, read-only"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rung-model.workspace = true
+rung-safe.workspace = true
+# The rung text an ACD stores is the same neutral text an L5X carries, so the
+# grammar and the instruction table are shared rather than copied.
+rung-rockwell.workspace = true

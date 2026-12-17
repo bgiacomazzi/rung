@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="MAIN" Id="{11111111-2222-4333-8444-555555555501}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+	bStart      : BOOL;
+	bStop       : BOOL;
+	bMotor      : BOOL;
+	fbRunTimer  : TON;
+	nStarts     : UDINT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[bMotor := (bStart OR bMotor) AND NOT bStop;
+fbRunTimer(IN := bMotor, PT := T#5S);
+ResetCounter();
+]]></ST>
+    </Implementation>
+    <Action Name="ResetCounter" Id="{11111111-2222-4333-8444-555555555502}">
+      <Implementation>
+        <ST><![CDATA[IF bStop THEN
+	nStarts := 0;
+END_IF
+]]></ST>
+      </Implementation>
+    </Action>
+    <Method Name="CountStart" Id="{11111111-2222-4333-8444-555555555503}">
+      <Declaration><![CDATA[METHOD CountStart : UDINT
+VAR_INPUT
+	bEdge : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF bEdge THEN
+	nStarts := nStarts + 1;
+END_IF
+CountStart := nStarts;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Running" Id="{11111111-2222-4333-8444-555555555504}">
+      <Declaration><![CDATA[PROPERTY Running : BOOL
+]]></Declaration>
+      <Get Name="Get" Id="{11111111-2222-4333-8444-555555555505}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Running := bMotor;
+]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <LineIds Name="MAIN">
+      <LineId Id="2" Count="2" />
+    </LineIds>
+    <LineIds Name="MAIN.ResetCounter">
+      <LineId Id="1" Count="2" />
+    </LineIds>
+    <LineIds Name="MAIN.CountStart">
+      <LineId Id="3" Count="3" />
+    </LineIds>
+    <LineIds Name="MAIN.Running.Get">
+      <LineId Id="2" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

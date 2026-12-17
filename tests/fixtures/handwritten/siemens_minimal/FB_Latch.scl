@@ -1,0 +1,35 @@
+FUNCTION_BLOCK "FB_Latch"
+TITLE = Latch with on-delay
+{ S7_Optimized_Access := 'TRUE' }
+AUTHOR : rung
+FAMILY : samples
+VERSION : 0.1
+   VAR_INPUT
+      Set : Bool;   // Request to latch
+      Reset : Bool;
+      Delay : Time := T#2s;
+   END_VAR
+
+   VAR_OUTPUT
+      Q : Bool;
+   END_VAR
+
+   VAR
+      latched : Bool;
+      delayTimer {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;
+   END_VAR
+
+
+BEGIN
+	// Reset wins over Set
+	IF #Reset THEN
+	    #latched := FALSE;
+	ELSIF #Set THEN
+	    #latched := TRUE;
+	END_IF;
+
+	#delayTimer(IN := #latched,
+	            PT := #Delay);
+	#Q := #delayTimer.Q;
+END_FUNCTION_BLOCK
+

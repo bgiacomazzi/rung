@@ -1,0 +1,327 @@
+id: e653c2b0fed6/program:FB_TestSuite/InstancePath
+tag: InstancePath
+scope: function block FB_TestSuite
+controller: FB_TestSuite
+type: T_MaxString
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: text 1
+never written in logic
+shown: 1 of 1 places
+[reads] FB_TestSuite / GetInstancePath line 1
+    > GetInstancePath := InstancePath;
+-----
+id: e653c2b0fed6/program:FB_TestSuite/GetCurrentTaskIndex
+tag: GetCurrentTaskIndex
+scope: function block FB_TestSuite
+controller: FB_TestSuite
+type: GETCURTASKINDEX
+description: (none)
+uses in logic: 2, in 2 rungs or lines
+read: text 1
+read and written: text 1
+members: .index read text 1
+shown: 2 of 2 places
+[reads+writes] FB_TestSuite / AddTest line 13
+      END_IF
+    > GetCurrentTaskIndex(); // Gets the task index of where this function block instance is being run in
+      (* Check if the test name already exists. Make sure there are no other tests with the same name already
+[reads] FB_TestSuite / AddTest line 18
+      added for this test suite *)
+    > CycleCount := TwinCAT_SystemInfoVarList._TaskInfo[GetCurrentTaskIndex.index].CycleCount;
+      // Limit the test analyse to the max array limit of 'Tests[]'
+-----
+id: e653c2b0fed6/program:FB_TestSuite/NumberOfTests
+tag: NumberOfTests
+scope: function block FB_TestSuite
+controller: FB_TestSuite
+type: UINT(0..GVL_Param_TcUnit.MaxNumberOfTestsForEachTestSuite)
+description: (none)
+uses in logic: 8, in 7 rungs or lines
+read: text 7
+written: text 1
+shown: 6 of 7 places
+[reads+writes] FB_TestSuite / AddTest line 51
+      Tests[IteratorCounter].SetName(Name := TrimmedTestName);
+    > NumberOfTests := NumberOfTests + 1;
+      TestCycleCountIndex[NumberOfTests] := CycleCount;
+[reads] FB_TestSuite / AddTest line 52
+      NumberOfTests := NumberOfTests + 1;
+    > TestCycleCountIndex[NumberOfTests] := CycleCount;
+      IF IgnoreCurrentTestCase THEN
+[reads] FB_TestSuite / AreAllTestsFinished line 3
+      AreAllTestsFinished := FALSE;
+    > IF NumberOfTests > 0 THEN
+      AreAllTestsFinished := TRUE;
+[reads] FB_TestSuite / AreAllTestsFinished line 16
+      GetCurTaskIndex();
+    > IF NumberOfTests = 0 AND NOT TwinCAT_SystemInfoVarList._TaskInfo[GetCurTaskIndex.index].FirstCycle AND StartedAt > 0 THEN
+      AreAllTestsFinished := TRUE;
+[reads] FB_TestSuite / CalculateAndSetNumberOfAssertsForTest line 8
+      IF NumberOfTests > 0 THEN
+    > FOR IteratorCounter := 1 TO NumberOfTests BY 1 DO
+      IF Tests[IteratorCounter].GetName() = TestName THEN
+[reads] FB_TestSuite / GetNumberOfTests line 1
+    > GetNumberOfTests := NumberOfTests;
+-----
+id: e653c2b0fed6/program:FB_TestSuite/Tests
+tag: Tests
+scope: function block FB_TestSuite
+controller: FB_TestSuite
+type: ARRAY[1..GVL_Param_TcUnit.MaxNumberOfTestsForEachTestSuite] OF FB_Test
+description: (none)
+uses in logic: 24, in 23 rungs or lines
+read: text 2
+used, access not known: text 22
+members: [..].GetName used text 7; [..].IsFinished used text 3; [..] read text 2; [..].IsSkipped used text 2; [..].GetTestOrder used text 1; [..].IsFailed used text 1; [..].SetAssertionMessage used text 1; [..].SetAssertionType used text 1 (+6 more)
+shown: 6 of 23 places
+[uses] FB_TestSuite / AddTest line 25
+      FOR IteratorCounter := 1 TO NumberOfTestsToAnalyse BY 1 DO
+    > IF Tests[IteratorCounter].GetName() = TrimmedTestName THEN
+      TestWithThisNameAlreadyExists := TRUE;
+[uses] FB_TestSuite / AreAllTestsFinished line 9
+      FOR Counter := 1 TO NumberOfTestsToAnalyse BY 1 DO
+    > AreAllTestsFinished := AreAllTestsFinished AND (Tests[Counter].IsFinished() OR Tests[Counter].IsSkipped());
+      END_FOR
+[uses] FB_TestSuite / GetTestByName line 3
+      FOR IteratorCounter := 1 TO NumberOfTestsToAnalyse BY 1 DO
+    > IF Tests[IteratorCounter].GetName() = TestName THEN
+      GetTestByName REF= Tests[IteratorCounter];
+[uses] FB_TestSuite / GetTestOrderNumber line 6
+      IF Tests[IteratorCounter].GetName() = TestName THEN
+    > GetTestOrderNumber := Tests[IteratorCounter].GetTestOrder();
+      RETURN;
+[uses] FB_TestSuite / SetTestFailed line 7
+      Tests[IteratorCounter].SetFailed();
+    > Tests[IteratorCounter].SetAssertionType(AssertType := AssertionType);
+      Tests[IteratorCounter].SetAssertionMessage(AssertMessage := AssertionMessage);
+[uses] FB_TestSuite / SetTestFinished line 6
+      IF NOT Tests[IteratorCounter].IsFinished() THEN
+    > Tests[IteratorCounter].SetFinishedAndDuration(FinishedAt := FinishedAt);
+      END_IF
+-----
+id: e653c2b0fed6/program:FB_TestSuite/TestDuplicateNameTrigger
+tag: TestDuplicateNameTrigger
+scope: function block FB_TestSuite
+controller: FB_TestSuite
+type: ARRAY[1..GVL_Param_TcUnit.MaxNumberOfTestsForEachTestSuite] OF R_TRIG
+description: (none)
+uses in logic: 2, in 2 rungs or lines
+read: text 1
+used, access not known: text 1
+members: [..] used text 1; [..].Q read text 1
+shown: 2 of 2 places
+[uses] FB_TestSuite / AddTest line 32
+      Send a message notification, but only if we have not done so already. *)
+    > TestDuplicateNameTrigger[IteratorCounter](CLK := TRUE);
+      IF TestDuplicateNameTrigger[IteratorCounter].Q THEN // Rising edge detected. We have not reported this before
+[reads] FB_TestSuite / AddTest line 33
+      TestDuplicateNameTrigger[IteratorCounter](CLK := TRUE);
+    > IF TestDuplicateNameTrigger[IteratorCounter].Q THEN // Rising edge detected. We have not reported this before
+      TestInstancePath := F_RemoveInstancePathAndProjectNameFromTestInstancePath(TestInstancePath :=
+-----
+id: e653c2b0fed6/program:FB_TestSuite/TestCycleCountIndex
+tag: TestCycleCountIndex
+scope: function block FB_TestSuite
+controller: FB_TestSuite
+type: ARRAY[1..GVL_Param_TcUnit.MaxNumberOfTestsForEachTestSuite] OF UDINT
+description: (none)
+uses in logic: 3, in 3 rungs or lines
+read: text 1
+written: text 2
+members: [..] written text 2; [..] read text 1
+shown: 3 of 3 places
+[writes] FB_TestSuite / AddTest line 44
+      END_IF
+    > TestCycleCountIndex[IteratorCounter] := CycleCount;
+      END_IF
+[writes] FB_TestSuite / AddTest line 52
+      NumberOfTests := NumberOfTests + 1;
+    > TestCycleCountIndex[NumberOfTests] := CycleCount;
+      IF IgnoreCurrentTestCase THEN
+[reads] FB_TestSuite / AddTest line 28
+      // Check if a test with this name has already been called in this PLC cycle
+    > IF TestCycleCountIndex[IteratorCounter] = CycleCount THEN
+      GVL_TcUnit.IgnoreCurrentTest := TRUE;
+-----
+id: e653c2b0fed6/program:FB_TestSuite/AssertResults
+tag: AssertResults
+scope: function block FB_TestSuite
+controller: FB_TestSuite
+type: FB_AssertResultStatic
+description: (none)
+uses in logic: 24, in 24 rungs or lines
+used, access not known: text 24
+members: .ReportResult used text 23; .GetNumberOfAssertsForTest used text 1
+shown: 6 of 24 places
+[uses] FB_TestSuite / AssertEquals line 276
+      END_IF
+    > AssertResults.ReportResult(ExpectedSize := DINT_TO_UDINT(Expected.diSize),
+      ExpectedTypeClass := UDINT_TO_INT(Expected.TypeClass),
+[uses] FB_TestSuite / AssertEquals_DINT line 7
+      TestInstancePath := AddTestNameToInstancePath(TestInstancePath := FindTestSuiteInstancePath());
+    > AssertResults.ReportResult(ExpectedSize := SIZEOF(Expected),
+      ExpectedTypeClass := IBaseLibrary.TypeClass.TYPE_DINT,
+[uses] FB_TestSuite / AssertEquals_LREAL line 7
+      TestInstancePath := AddTestNameToInstancePath(TestInstancePath := FindTestSuiteInstancePath());
+    > AssertResults.ReportResult(ExpectedSize := SIZEOF(Expected),
+      ExpectedTypeClass := IBaseLibrary.TypeClass.TYPE_LREAL,
+[uses] FB_TestSuite / AssertEquals_STRING line 7
+      TestInstancePath := AddTestNameToInstancePath(TestInstancePath := FindTestSuiteInstancePath());
+    > AssertResults.ReportResult(ExpectedSize := SIZEOF(Expected),
+      ExpectedTypeClass := IBaseLibrary.TypeClass.TYPE_STRING,
+[uses] FB_TestSuite / AssertEquals_UINT line 7
+      TestInstancePath := AddTestNameToInstancePath(TestInstancePath := FindTestSuiteInstancePath());
+    > AssertResults.ReportResult(ExpectedSize := SIZEOF(Expected),
+      ExpectedTypeClass := IBaseLibrary.TypeClass.TYPE_UINT,
+[uses] FB_TestSuite / CalculateAndSetNumberOfAssertsForTest line 2
+      TestInstancePath := AddTestNameToInstancePath(FindTestSuiteInstancePath());
+    > NumberOfAsserts := AssertResults.GetNumberOfAssertsForTest(CompleteTestInstancePath := TestInstancePath);
+      NumberOfArrayAsserts := AssertArrayResults.GetNumberOfArrayAssertsForTest(CompleteTestInstancePath := TestInstancePath);
+-----
+id: e653c2b0fed6/program:FB_TestSuite/AssertArrayResults
+tag: AssertArrayResults
+scope: function block FB_TestSuite
+controller: FB_TestSuite
+type: FB_AssertArrayResultStatic
+description: (none)
+uses in logic: 20, in 20 rungs or lines
+used, access not known: text 20
+members: .ReportResult used text 19; .GetNumberOfArrayAssertsForTest used text 1
+shown: 6 of 20 places
+[uses] FB_TestSuite / AssertArray2dEquals_LREAL line 57
+      END_IF
+    > AssertArrayResults.ReportResult(ExpectedsSize := DINT_TO_UDINT(SizeOfExpecteds[1] * SizeOfExpecteds[2]),
+      ExpectedsTypeClass := IBaseLibrary.TypeClass.TYPE_LREAL,
+[uses] FB_TestSuite / AssertArrayEquals_BOOL line 28
+      END_IF
+    > AssertArrayResults.ReportResult(ExpectedsSize := DINT_TO_UDINT(SizeOfExpecteds),
+      ExpectedsTypeClass := IBaseLibrary.TypeClass.TYPE_BOOL,
+[uses] FB_TestSuite / AssertArrayEquals_INT line 28
+      END_IF
+    > AssertArrayResults.ReportResult(ExpectedsSize := DINT_TO_UDINT(SizeOfExpecteds),
+      ExpectedsTypeClass := IBaseLibrary.TypeClass.TYPE_INT,
+[uses] FB_TestSuite / AssertArrayEquals_LWORD line 28
+      END_IF
+    > AssertArrayResults.ReportResult(ExpectedsSize := DINT_TO_UDINT(SizeOfExpecteds),
+      ExpectedsTypeClass := IBaseLibrary.TypeClass.TYPE_LWORD,
+[uses] FB_TestSuite / AssertArrayEquals_UINT line 28
+      END_IF
+    > AssertArrayResults.ReportResult(ExpectedsSize := DINT_TO_UDINT(SizeOfExpecteds),
+      ExpectedsTypeClass := IBaseLibrary.TypeClass.TYPE_UINT,
+[uses] FB_TestSuite / CalculateAndSetNumberOfAssertsForTest line 3
+      NumberOfAsserts := AssertResults.GetNumberOfAssertsForTest(CompleteTestInstancePath := TestInstancePath);
+    > NumberOfArrayAsserts := AssertArrayResults.GetNumberOfArrayAssertsForTest(CompleteTestInstancePath := TestInstancePath);
+      TotalNumberOfAsserts := NumberOfAsserts + NumberOfArrayAsserts;
+-----
+id: e653c2b0fed6/program:FB_TestSuite/AdsAssertMessageFormatter
+tag: AdsAssertMessageFormatter
+scope: function block FB_TestSuite
+controller: FB_TestSuite
+type: FB_AdsAssertMessageFormatter
+description: (none)
+uses in logic: none
+-----
+id: e653c2b0fed6/program:FB_TestSuite/AssertMessageFormatter
+tag: AssertMessageFormatter
+scope: function block FB_TestSuite
+controller: FB_TestSuite
+type: I_AssertMessageFormatter
+description: (none)
+uses in logic: 42, in 42 rungs or lines
+used, access not known: text 42
+members: .LogAssertFailure used text 42
+shown: 6 of 42 places
+[uses] FB_TestSuite / AssertArray2dEquals_LREAL line 114
+      END_IF
+    > AssertMessageFormatter.LogAssertFailure(Expected := ExpectedString,
+      Actual := ActualString,
+[uses] FB_TestSuite / AssertArrayEquals_INT line 58
+      END_IF
+    > AssertMessageFormatter.LogAssertFailure(Expected := ExpectedString,
+      Actual := ActualString,
+[uses] FB_TestSuite / AssertArrayEquals_ULINT line 58
+      END_IF
+    > AssertMessageFormatter.LogAssertFailure(Expected := ExpectedString,
+      Actual := ActualString,
+[uses] FB_TestSuite / AssertEquals_DWORD line 21
+      AssertionMessage := Message);
+    > AssertMessageFormatter.LogAssertFailure(Expected := CONCAT(
+      STR1 := '0x',
+[uses] FB_TestSuite / AssertEquals_STRING line 21
+      AssertionMessage := Message);
+    > AssertMessageFormatter.LogAssertFailure(Expected := Expected,
+      Actual := Actual,
+[uses] FB_TestSuite / AssertEquals_WSTRING line 21
+      AssertionMessage := Message);
+    > AssertMessageFormatter.LogAssertFailure(Expected := 'Not possible to print EXP unicode WSTRING value',
+      Actual := 'Not possible to print ACT unicode WSTRING value',
+-----
+id: e653c2b0fed6/program:FB_TestSuite/StartedAt
+tag: StartedAt
+scope: function block FB_TestSuite
+controller: FB_TestSuite
+type: LWORD
+description: (none)
+uses in logic: 6, in 6 rungs or lines
+read: text 4
+written: text 2
+shown: 6 of 6 places
+[writes] FB_TestSuite / SetStartedAtIfNotSet line 2
+      IF StartedAt = 0 THEN
+    > StartedAt := Timestamp;
+      END_IF
+[writes] FB_TestSuite / SetStartedAtTimeBasedOnCpuCounter line 1
+    > StartedAt := F_GetCpuCounterAs64bit(GVL_TcUnit.GetCpuCounter);
+[reads] FB_TestSuite / AreAllTestsFinished line 16
+      GetCurTaskIndex();
+    > IF NumberOfTests = 0 AND NOT TwinCAT_SystemInfoVarList._TaskInfo[GetCurTaskIndex.index].FirstCycle AND StartedAt > 0 THEN
+      AreAllTestsFinished := TRUE;
+[reads] FB_TestSuite / CalculateDuration line 2
+      IF Duration = 0.0 THEN
+    > Duration := LWORD_TO_LREAL(FinishedAt - StartedAt) * GVL_TcUnit.HundredNanosecondToSecond; // Seconds
+      END_IF
+[reads] FB_TestSuite / GetHasStartedRunning line 1
+    > GetHasStartedRunning := StartedAt > 0;
+[reads] FB_TestSuite / SetStartedAtIfNotSet line 1
+    > IF StartedAt = 0 THEN
+      StartedAt := Timestamp;
+-----
+id: e653c2b0fed6/program:FB_TestSuite/Duration
+tag: Duration
+scope: function block FB_TestSuite
+controller: FB_TestSuite
+type: LREAL
+description: (none)
+uses in logic: 3, in 3 rungs or lines
+read: text 2
+written: text 1
+shown: 3 of 3 places
+[writes] FB_TestSuite / CalculateDuration line 2
+      IF Duration = 0.0 THEN
+    > Duration := LWORD_TO_LREAL(FinishedAt - StartedAt) * GVL_TcUnit.HundredNanosecondToSecond; // Seconds
+      END_IF
+[reads] FB_TestSuite / CalculateDuration line 1
+    > IF Duration = 0.0 THEN
+      Duration := LWORD_TO_LREAL(FinishedAt - StartedAt) * GVL_TcUnit.HundredNanosecondToSecond; // Seconds
+[reads] FB_TestSuite / GetDuration line 1
+    > GetDuration := Duration;
+-----
+id: e653c2b0fed6/program:FB_TestSuite/NumberOfOrderedTests
+tag: NumberOfOrderedTests
+scope: function block FB_TestSuite
+controller: FB_TestSuite
+type: UINT(0..GVL_Param_TcUnit.MaxNumberOfTestsForEachTestSuite)
+description: (none)
+uses in logic: 3, in 2 rungs or lines
+read: text 2
+written: text 1
+shown: 2 of 2 places
+[reads+writes] FB_TestSuite / AddTest line 59
+      IF IsTestOrdered THEN
+    > NumberOfOrderedTests := NumberOfOrderedTests + 1;
+      Tests[IteratorCounter].SetTestOrder(OrderNumber := NumberOfOrderedTests);
+[reads] FB_TestSuite / AddTest line 60
+      NumberOfOrderedTests := NumberOfOrderedTests + 1;
+    > Tests[IteratorCounter].SetTestOrder(OrderNumber := NumberOfOrderedTests);
+      END_IF

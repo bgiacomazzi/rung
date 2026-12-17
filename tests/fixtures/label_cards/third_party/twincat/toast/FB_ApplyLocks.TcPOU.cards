@@ -1,0 +1,28 @@
+id: af1ab233f914/program:FB_ApplyLocks/isStationLocked
+tag: isStationLocked
+scope: function block FB_ApplyLocks
+controller: FB_ApplyLocks
+type: BOOL
+kind: input parameter
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: contact 1
+never written in logic
+shown: 1 of 1 places
+[reads] FB_ApplyLocks / FB_ApplyLocks rung 1
+    contact(isStationLocked) coil(stationState.IsStationLocked)
+-----
+id: af1ab233f914/program:FB_ApplyLocks/stationState
+tag: stationState
+scope: function block FB_ApplyLocks
+controller: FB_ApplyLocks
+type: typeStationMode
+kind: in_out parameter
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: coil 1
+never read in logic
+members: .IsStationLocked written coil 1
+shown: 1 of 1 places
+[writes] FB_ApplyLocks / FB_ApplyLocks rung 1
+    contact(isStationLocked) coil(stationState.IsStationLocked)

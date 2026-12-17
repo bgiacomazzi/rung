@@ -1,0 +1,40 @@
+Rung 12
+  : Agitator M-201 run permissive
+  |  M201_Start_Req   LSL2010_Level_OK    M201_Overload  M201_Run_Permit  |
+  |-------] [-------+-------] [---------+------]/[-------------( )--------|
+  |                 | M201_Maint_Bypass |                                 |
+  |                 +--------] [--------+                                 |
+
+Rung 13
+  : Jacket steam valve XV-2014 command
+  |  R201_Heat_Req  R201_Steam_Trip  XV2016_Vent_Closed  XV2014_Cmd  |
+  |-------] [-------------]/[---------------] [-------------( )------|
+
+Rung 14
+  : High-high temperature must hold for 2 s before the trip
+  |  TT2011_HiHi  +----------------------+  |
+  |------] [------| TON                  |--|
+  |               | Timer  R201_HiHi_Dly |  |
+  |               | Preset          2000 |  |
+  |               | Accum              0 |  |
+  |               +----------------------+  |
+
+Rung 15
+  : Steam trip, held until reset
+  |   R201_HiHi_Dly.DN                   R201_Steam_Trip  |
+  |-+-------] [------------------------+-------( )--------|
+  | | R201_Steam_Trip  R201_Trip_Reset |                  |
+  | +-------] [--------------]/[-------+                  |
+
+Rung 16
+  : Vent valve feedback alarm
+  |  XV2016_Open_Cmd  XV2016_Open_FB  +----------------------+  |
+  |--------] [-------------]/[--------| TON                  |--|
+  |                                   | Timer  XV2016_FB_Tmr |  |
+  |                                   | Preset          5000 |  |
+  |                                   | Accum              0 |  |
+  |                                   +----------------------+  |
+
+Rung 17
+  |  XV2016_FB_Tmr.DN  XV2016_FB_Alarm  |
+  |--------] [---------------(L)--------|

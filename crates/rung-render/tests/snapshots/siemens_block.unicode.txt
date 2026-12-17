@@ -1,0 +1,32 @@
+Network 1: Start and run-up
+  ┆ The motor is at speed five seconds after start.
+  │                                 "IEC_Timer_0_DB"              │
+  │                                 ┌────────┐                    │
+  │     #start         #stop        │  TON   │             #run   │
+  ├─┬────┤P├─────────┬──┤/├─────────┤        ├──────────────(S)───┤
+  │ │ #start_mem     │        T#5s ─┤PT     Q├─ #at_speed         │
+  │ │ "HMI_DB".Start │              │      ET│                    │
+  │ └──────┤ ├───────┘              └────────┘                    │
+
+Network 2: Latch
+  │                           ┌────────┐            │
+  │                           │   Rs   │            │
+  ├───────────────────────────┤        ├────────────┤
+  │  <Contact(#set_request)> ─┤s1     q├─ #latched  │
+  │                   #reset ○┤r       │            │
+  │                           └────────┘            │
+
+Network 3
+  Label Skip
+  │  #latched           #fault  │
+  ├────┤ ├──────┤Not├────(R)────┤
+
+Network 4: Scaling
+  Structured text
+      1  #speed := #raw * 0.1;
+      2  #ok := #speed < 100.0;
+
+Network 5
+  (Graph content is not a series and parallel circuit, so it is kept as text rather than guessed at.)
+    n1 contact a
+    n2 coil b <- n1

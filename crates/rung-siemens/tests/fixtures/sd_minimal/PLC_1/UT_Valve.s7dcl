@@ -1,0 +1,7 @@
+TYPE
+    UT_Valve : STRUCT
+        open : Bool;
+        { S7_Setpoint := "False" }
+        travelTime : Time := T#5s;
+    END_STRUCT;
+END_TYPE

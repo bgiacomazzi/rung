@@ -1,0 +1,385 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hand-written for Rung's tests in the dialect CODESYS V3.5 writes with
+  "Export PLCopenXML". NOT an export from CODESYS and never opened in it.
+  Written from the project's notes on one real V3.5 SP15 export: namespace
+  tc6_0200, all coordinates zero, one left rail with localId 0 for the whole
+  POU, one right rail that nothing is wired to, a comment / optional label /
+  vendorElement "networktitle" in front of each network, the declaration as
+  plain text, a byte order mark at the start of the file.
+-->
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP15" creationDateTime="2026-11-30T16:00:00.0000000" />
+  <contentHeader name="codesys_dialect.project" modificationDateTime="2026-11-30T15:59:00.0000000">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="PLC_PRG" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="Start">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Stop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Motor">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Running">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="AtSpeed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Ready">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Faulted">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Enable">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Reset_PB">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Auto_Reset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="RunTimer">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="Elapsed">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <LD>
+            <leftPowerRail localId="0">
+              <position x="0" y="0" />
+              <connectionPointOut formalParameter="none" />
+            </leftPowerRail>
+            <comment localId="1" height="0" width="0">
+              <position x="0" y="0" />
+              <content><xhtml xmlns="http://www.w3.org/1999/xhtml">Start/stop seal-in.</xhtml></content>
+            </comment>
+            <vendorElement localId="2">
+              <position x="0" y="0" />
+              <alternativeText><xhtml xmlns="http://www.w3.org/1999/xhtml">Motor run</xhtml></alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="3" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Start</variable>
+            </contact>
+            <contact localId="4" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Motor</variable>
+            </contact>
+            <contact localId="5" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="3" />
+                <connection refLocalId="4" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Stop</variable>
+            </contact>
+            <coil localId="6" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="5" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Motor</variable>
+            </coil>
+            <coil localId="7" negated="false" storage="set">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="5" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Running</variable>
+            </coil>
+            <comment localId="8" height="0" width="0">
+              <position x="0" y="0" />
+              <content><xhtml xmlns="http://www.w3.org/1999/xhtml" /></content>
+            </comment>
+            <label localId="9" label="Timing">
+              <position x="0" y="0" />
+            </label>
+            <vendorElement localId="10">
+              <position x="0" y="0" />
+              <alternativeText><xhtml xmlns="http://www.w3.org/1999/xhtml" /></alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="11" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Motor</variable>
+            </contact>
+            <inVariable localId="12">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>T#5s</expression>
+            </inVariable>
+            <block localId="13" typeName="TON" instanceName="RunTimer">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="IN">
+                  <connectionPointIn>
+                    <connection refLocalId="11" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="PT">
+                  <connectionPointIn>
+                    <connection refLocalId="12" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Q">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="ET">
+                  <connectionPointOut><expression>Elapsed</expression></connectionPointOut>
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType xmlns="">functionblock</CallType>
+                </data>
+              </addData>
+            </block>
+            <coil localId="14" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="13" formalParameter="Q" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>AtSpeed</variable>
+            </coil>
+            <comment localId="15" height="0" width="0">
+              <position x="0" y="0" />
+              <content><xhtml xmlns="http://www.w3.org/1999/xhtml">Result pin has no name.</xhtml></content>
+            </comment>
+            <vendorElement localId="16">
+              <position x="0" y="0" />
+              <alternativeText><xhtml xmlns="http://www.w3.org/1999/xhtml" /></alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="17" negated="false" storage="none" edge="rising">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Enable</variable>
+            </contact>
+            <inVariable localId="18">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>???</expression>
+            </inVariable>
+            <block localId="19" typeName="AND">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="17" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="18" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="   ">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType xmlns="">function</CallType>
+                </data>
+              </addData>
+            </block>
+            <coil localId="20" negated="true" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="19" formalParameter="   " />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Ready</variable>
+            </coil>
+            <comment localId="21" height="0" width="0">
+              <position x="0" y="0" />
+              <content><xhtml xmlns="http://www.w3.org/1999/xhtml" /></content>
+            </comment>
+            <vendorElement localId="22">
+              <position x="0" y="0" />
+              <alternativeText><xhtml xmlns="http://www.w3.org/1999/xhtml">Fault reset</xhtml></alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="23" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Reset_PB</variable>
+            </contact>
+            <contact localId="24" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Auto_Reset</variable>
+            </contact>
+            <vendorElement localId="25">
+              <position x="0" y="0" />
+              <alternativeText><xhtml xmlns="http://www.w3.org/1999/xhtml">ParallelBranch</xhtml></alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/ldparallelbranch" handleUnknown="implementation">
+                  <ParallelBranch mode="sce" xmlns="">
+                    <BranchInput><connectionPointIn><connection refLocalId="0" /></connectionPointIn></BranchInput>
+                    <BranchTrees>
+                      <Tree><connectionPointIn><connection refLocalId="23" /></connectionPointIn></Tree>
+                      <Tree><connectionPointIn><connection refLocalId="24" /></connectionPointIn></Tree>
+                    </BranchTrees>
+                  </ParallelBranch>
+                </data>
+              </addData>
+            </vendorElement>
+            <coil localId="26" negated="false" storage="reset">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="23" />
+                <connection refLocalId="24" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>Faulted</variable>
+            </coil>
+            <comment localId="27" height="0" width="0">
+              <position x="0" y="0" />
+              <content><xhtml xmlns="http://www.w3.org/1999/xhtml">Spare network.</xhtml></content>
+            </comment>
+            <vendorElement localId="28">
+              <position x="0" y="0" />
+              <alternativeText><xhtml xmlns="http://www.w3.org/1999/xhtml" /></alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <rightPowerRail localId="2147483646">
+              <position x="0" y="0" />
+              <connectionPointIn />
+            </rightPowerRail>
+          </LD>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText><xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PLC_PRG
+VAR
+	Start, Stop : BOOL; // push buttons
+	Motor, Running, AtSpeed, Ready, Faulted : BOOL;
+	Enable, Reset_PB, Auto_Reset : BOOL;
+	RunTimer : TON;
+	Elapsed : TIME;
+END_VAR</xhtml></InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>5b1f3a52-7b63-4c0e-9d0a-0f6d3f3c0a11</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="PLC_PRG" ObjectId="5b1f3a52-7b63-4c0e-9d0a-0f6d3f3c0a11" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

@@ -1,0 +1,135 @@
+id: e70d3e377804/program:DB38151_Dy_SubTimeEventRTC/_DB_Header
+tag: _DB_Header
+scope: data block DB38151_Dy_SubTimeEventRTC
+controller: (no name)
+type: Array[0..79] of Bool
+kind: static parameter; external access ExternalAccessible=f…
+description: Dynamic DB [SUBROUTINE] — Event Timer RTC
+member descriptions: [0] = ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄ ＳＴＡＮＤＡＲＤ ▄▄; [2] = TITLE: SUBROUTINE — EVENT TIMER RTC; [4] = ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀; [5] = TYPE: DYNAMIC; [6] = ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄ (+34 more)
+uses in logic: none
+-----
+id: e70d3e377804/program:DB38151_Dy_SubTimeEventRTC/__________0000_0
+tag: __________0000_0
+scope: data block DB38151_Dy_SubTimeEventRTC
+controller: (no name)
+type: Bool
+kind: static parameter; external access ExternalWritable=fal…
+description: (none)
+uses in logic: none
+-----
+id: e70d3e377804/program:DB38151_Dy_SubTimeEventRTC/__________0000_1
+tag: __________0000_1
+scope: data block DB38151_Dy_SubTimeEventRTC
+controller: (no name)
+type: Bool
+kind: static parameter; external access ExternalWritable=fal…
+description: ▀▀▀▀ DB CURRENT REVISION
+uses in logic: none
+-----
+id: e70d3e377804/program:DB38151_Dy_SubTimeEventRTC/revInfo
+tag: revInfo
+scope: data block DB38151_Dy_SubTimeEventRTC
+controller: (no name)
+type: "UT01000_St_SysRevision"
+kind: static parameter; external access ExternalWritable=fal…
+description: Revision information
+uses in logic: none
+-----
+id: e70d3e377804/program:DB38151_Dy_SubTimeEventRTC/__________0010_0
+tag: __________0010_0
+scope: data block DB38151_Dy_SubTimeEventRTC
+controller: (no name)
+type: Bool
+kind: static parameter; external access ExternalAccessible=f…
+description: (none)
+uses in logic: none
+-----
+id: e70d3e377804/program:DB38151_Dy_SubTimeEventRTC/__________0010_1
+tag: __________0010_1
+scope: data block DB38151_Dy_SubTimeEventRTC
+controller: (no name)
+type: Bool
+kind: static parameter; external access ExternalAccessible=f…
+description: ▀▀▀▀ SYSTEM EVENT TIMER
+uses in logic: none
+-----
+id: e70d3e377804/program:DB38151_Dy_SubTimeEventRTC/FC18151_Event
+tag: FC18151_Event
+scope: data block DB38151_Dy_SubTimeEventRTC
+controller: (no name)
+type: "UT38151_Dy_SubTimeEventRTC"
+kind: static parameter; external access ExternalWritable=fal…
+description: Event timer — 1 Day
+uses in logic: none
+-----
+id: e70d3e377804/program:DB38151_Dy_SubTimeEventRTC/FC02001_AlmH_OnTime
+tag: FC02001_AlmH_OnTime
+scope: data block DB38151_Dy_SubTimeEventRTC
+controller: (no name)
+type: "UT38151_Dy_SubTimeEventRTC"
+kind: static parameter; external access ExternalWritable=fal…
+description: FC02001 Test — Alarm High On Time
+uses in logic: none
+-----
+id: e70d3e377804/program:DB38151_Dy_SubTimeEventRTC/FC02001_AlmH_OffTime
+tag: FC02001_AlmH_OffTime
+scope: data block DB38151_Dy_SubTimeEventRTC
+controller: (no name)
+type: "UT38151_Dy_SubTimeEventRTC"
+kind: static parameter; external access ExternalWritable=fal…
+description: FC02001 Test — Alarm High Off Time
+uses in logic: none
+-----
+id: e70d3e377804/program:DB38151_Dy_SubTimeEventRTC/FC02001_AlmL_OnTime
+tag: FC02001_AlmL_OnTime
+scope: data block DB38151_Dy_SubTimeEventRTC
+controller: (no name)
+type: "UT38151_Dy_SubTimeEventRTC"
+kind: static parameter; external access ExternalWritable=fal…
+description: FC02001 Test — Alarm Low On Time
+uses in logic: none
+-----
+id: e70d3e377804/program:DB38151_Dy_SubTimeEventRTC/FC02001_AlmL_OffTime
+tag: FC02001_AlmL_OffTime
+scope: data block DB38151_Dy_SubTimeEventRTC
+controller: (no name)
+type: "UT38151_Dy_SubTimeEventRTC"
+kind: static parameter; external access ExternalWritable=fal…
+description: FC02001 Test — Alarm Low Off Time
+uses in logic: none
+-----
+id: e70d3e377804/program:DB38151_Dy_SubTimeEventRTC/FC02001_WrnH_OnTime
+tag: FC02001_WrnH_OnTime
+scope: data block DB38151_Dy_SubTimeEventRTC
+controller: (no name)
+type: "UT38151_Dy_SubTimeEventRTC"
+kind: static parameter; external access ExternalWritable=fal…
+description: FC02001 Test — Warning High On Time
+uses in logic: none
+-----
+id: e70d3e377804/program:DB38151_Dy_SubTimeEventRTC/FC02001_WrnH_OffTime
+tag: FC02001_WrnH_OffTime
+scope: data block DB38151_Dy_SubTimeEventRTC
+controller: (no name)
+type: "UT38151_Dy_SubTimeEventRTC"
+kind: static parameter; external access ExternalWritable=fal…
+description: FC02001 Test — Warning High Off Time
+uses in logic: none
+-----
+id: e70d3e377804/program:DB38151_Dy_SubTimeEventRTC/FC02001_WrnL_OnTime
+tag: FC02001_WrnL_OnTime
+scope: data block DB38151_Dy_SubTimeEventRTC
+controller: (no name)
+type: "UT38151_Dy_SubTimeEventRTC"
+kind: static parameter; external access ExternalWritable=fal…
+description: FC02001 Test — Warning Low On Time
+uses in logic: none
+-----
+id: e70d3e377804/program:DB38151_Dy_SubTimeEventRTC/FC02001_WrnL_OffTime
+tag: FC02001_WrnL_OffTime
+scope: data block DB38151_Dy_SubTimeEventRTC
+controller: (no name)
+type: "UT38151_Dy_SubTimeEventRTC"
+kind: static parameter; external access ExternalWritable=fal…
+description: FC02001 Test — Warning Low Off Time
+uses in logic: none

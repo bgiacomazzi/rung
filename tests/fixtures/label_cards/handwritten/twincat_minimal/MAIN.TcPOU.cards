@@ -1,0 +1,86 @@
+id: 65ea0ffd7978/program:MAIN/bStart
+tag: bStart
+scope: program MAIN
+controller: MAIN
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: text 1
+never written in logic
+shown: 1 of 1 places
+[reads] MAIN / MAIN line 1
+    > bMotor := (bStart OR bMotor) AND NOT bStop;
+      fbRunTimer(IN := bMotor, PT := T#5S);
+-----
+id: 65ea0ffd7978/program:MAIN/bStop
+tag: bStop
+scope: program MAIN
+controller: MAIN
+type: BOOL
+description: (none)
+uses in logic: 2, in 2 rungs or lines
+read: text 2
+never written in logic
+shown: 2 of 2 places
+[reads] MAIN / MAIN line 1
+    > bMotor := (bStart OR bMotor) AND NOT bStop;
+      fbRunTimer(IN := bMotor, PT := T#5S);
+[reads] MAIN / ResetCounter line 1
+    > IF bStop THEN
+      nStarts := 0;
+-----
+id: 65ea0ffd7978/program:MAIN/bMotor
+tag: bMotor
+scope: program MAIN
+controller: MAIN
+type: BOOL
+description: (none)
+uses in logic: 4, in 3 rungs or lines
+read: text 3
+written: text 1
+shown: 3 of 3 places
+[reads+writes] MAIN / MAIN line 1
+    > bMotor := (bStart OR bMotor) AND NOT bStop;
+      fbRunTimer(IN := bMotor, PT := T#5S);
+[reads] MAIN / MAIN line 2
+      bMotor := (bStart OR bMotor) AND NOT bStop;
+    > fbRunTimer(IN := bMotor, PT := T#5S);
+      ResetCounter();
+[reads] MAIN / Running.Get line 1
+    > Running := bMotor;
+-----
+id: 65ea0ffd7978/program:MAIN/fbRunTimer
+tag: fbRunTimer
+scope: program MAIN
+controller: MAIN
+type: TON
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read and written: text 1
+shown: 1 of 1 places
+[reads+writes] MAIN / MAIN line 2
+      bMotor := (bStart OR bMotor) AND NOT bStop;
+    > fbRunTimer(IN := bMotor, PT := T#5S);
+      ResetCounter();
+-----
+id: 65ea0ffd7978/program:MAIN/nStarts
+tag: nStarts
+scope: program MAIN
+controller: MAIN
+type: UDINT
+description: (none)
+uses in logic: 4, in 3 rungs or lines
+read: text 2
+written: text 2
+shown: 3 of 3 places
+[writes] MAIN / ResetCounter line 2
+      IF bStop THEN
+    > nStarts := 0;
+      END_IF
+[reads+writes] MAIN / CountStart line 2
+      IF bEdge THEN
+    > nStarts := nStarts + 1;
+      END_IF
+[reads] MAIN / CountStart line 4
+      END_IF
+    > CountStart := nStarts;

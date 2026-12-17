@@ -1,0 +1,13 @@
+[33m~[0m On rung 14, OTE R201_Steam_Trip was replaced by TON R201_HiHi_Dly.
+  [2mReactor_R201 / R201_Interlocks / rung 14 · safety · - OTE R201_Steam_Trip · + TON R201_HiHi_Dly 2000 0[0m
+  [33m~[0m Rung 14
+    [2m┆ High-high temperature must hold for 2 s before the trip[0m
+    [34m│  [0mTT2011_HiHi   [31m- R201_Steam_Trip          [0m[34m│[0m
+    [34m├[0m──────┤ ├─────[31m┬╌╌╌╌╌╌╌╌( )╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┬[0m─[34m┤[0m
+    [34m│              [0m[32m┃ ┌──────────────────────┐ ┃ [0m[34m│[0m
+    [34m│              [0m[32m└━┤ + TON                ├━┘ [0m[34m│[0m
+    [34m│                [0m[32m│ Timer  R201_HiHi_Dly │   [0m[34m│[0m
+    [34m│                [0m[32m│ Preset          2000 │   [0m[34m│[0m
+    [34m│                [0m[32m│ Accum              0 │   [0m[34m│[0m
+    [34m│                [0m[32m└──────────────────────┘   [0m[34m│[0m
+    [2m╌╌╌ with - was removed, ━━━ with + was added. Both are drawn in one rung here; they are not parallel logic.[0m

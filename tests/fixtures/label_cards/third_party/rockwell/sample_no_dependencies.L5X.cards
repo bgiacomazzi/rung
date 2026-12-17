@@ -1,0 +1,15 @@
+id: f2f670ea6e80/controller/TestTag
+tag: TestTag
+scope: controller
+controller: TestProject (1756-L85E)
+type: DINT
+description: (none)
+uses in logic: none
+-----
+id: f2f670ea6e80/program:MainProgram/ProgramTag
+tag: ProgramTag
+scope: program MainProgram
+controller: TestProject (1756-L85E)
+type: DINT
+description: (none)
+uses in logic: none

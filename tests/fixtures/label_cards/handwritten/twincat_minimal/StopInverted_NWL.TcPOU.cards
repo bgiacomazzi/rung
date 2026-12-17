@@ -1,0 +1,27 @@
+id: f15074d781e4/program:StopInverted_NWL/Stop
+tag: Stop
+scope: program StopInverted_NWL
+controller: StopInverted_NWL
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: contact 1
+never written in logic
+shown: 1 of 1 places
+[reads] StopInverted_NWL / StopInverted_NWL rung 1
+    comment: Healthy when Stop is not pressed
+    contact{negated=true}(Stop) coil(Healthy)
+-----
+id: f15074d781e4/program:StopInverted_NWL/Healthy
+tag: Healthy
+scope: program StopInverted_NWL
+controller: StopInverted_NWL
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: coil 1
+never read in logic
+shown: 1 of 1 places
+[writes] StopInverted_NWL / StopInverted_NWL rung 1
+    comment: Healthy when Stop is not pressed
+    contact{negated=true}(Stop) coil(Healthy)

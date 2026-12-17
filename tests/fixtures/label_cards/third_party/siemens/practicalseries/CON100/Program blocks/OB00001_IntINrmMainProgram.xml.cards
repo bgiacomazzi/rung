@@ -1,0 +1,24 @@
+id: daf85ebf9c7e/program:OB00001_IntINrmMainProgram/revInfo
+tag: revInfo
+scope: organization block OB00001_IntINrmMainProgram
+controller: (no name)
+type: "UT01000_St_SysRevision"
+kind: temp parameter
+description: Revision information for this block
+uses in logic: none
+-----
+id: daf85ebf9c7e/program:OB00001_IntINrmMainProgram/licInfo
+tag: licInfo
+scope: organization block OB00001_IntINrmMainProgram
+controller: (no name)
+type: "UT01001_St_SysLicence"
+kind: temp parameter
+description: Licence information for this block
+uses in logic: 2, in 1 rungs or lines
+written: S_Move 2
+never read in logic
+members: .COPYRIGHT written S_Move 1; .LICENCE_TYPE written S_Move 1
+shown: 1 of 1 places
+[writes] OB00001_IntINrmMainProgram / OB00001_IntINrmMainProgram rung 4
+    comment: ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ LICENCE AND CONTACT INFORMATION This software and its associated documentation is made available under the MIT Licence: ═══════════════════════════════════…
+    Contact(`"_True"`) [S_Move{DisabledENO=true}(in:=`'MIT LICENSE'`,out=>#licInfo.LICENCE_TYPE),S_Move{DisabledENO=true}(in:=`'2020 Michael Gledhill'`,out=>#licInfo.COPYRIGHT)]

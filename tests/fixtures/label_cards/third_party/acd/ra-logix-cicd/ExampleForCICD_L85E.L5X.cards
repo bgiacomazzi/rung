@@ -1,0 +1,436 @@
+id: af708750e79a/controller/AT_ClearFault
+tag: AT_ClearFault
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: Automated Testing -------------------- clear the fault type & code
+uses in logic: 1, in 1 rungs or lines
+read: XIC 1
+never written in logic
+shown: 1 of 1 places
+[reads] P01_ClearFault / R00_ClearFault rung 0
+    comment: AUTOMATED TESTING | FAULT HANDLING - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - Clear the tags storing the fault Type and Code information.
+    XIC(AT_ClearFault) CLR(AT_FaultType) CLR(AT_FaultCode)
+-----
+id: af708750e79a/controller/AT_EnableIn
+tag: AT_EnableIn
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: Automated Testing -------------------- set the EnableIn AOI input parameter
+uses in logic: none
+-----
+id: af708750e79a/controller/AT_FaultCode
+tag: AT_FaultCode
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: DINT
+description: Automated Testing -------------------- contains fault code number
+uses in logic: 2, in 2 rungs or lines
+written: CLR 1, MOV 1
+never read in logic
+shown: 2 of 2 places
+[writes] P01_ClearFault / R00_ClearFault rung 0
+    comment: AUTOMATED TESTING | FAULT HANDLING - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - Clear the tags storing the fault Type and Code information.
+    XIC(AT_ClearFault) CLR(AT_FaultType) CLR(AT_FaultCode)
+[writes] PXX_FaultHandler / RXX_FaultHandler rung 0
+    comment: FAULT HANDLER - - - - - - - - - - - - - - - Get the fault (GSV) and store the fault Type and Code (MOVEs) in two tags that can be programmatically obtained during testing for better troubleshooting as…
+    GSV(Program,THIS,MajorFaultRecord,major_fault_record.Time_Low) [MOV(major_fault_record.Type,AT_FaultType) MOV(major_fault_record.Code,AT_FaultCode),CLR(major_fault_record.Type) CLR(major_fault_record.Code),SSV(Program,THIS,MajorFaultRecord,major_fault_record.Time_Low),OTE(AT_FaultedIndicator)]
+-----
+id: af708750e79a/controller/AT_FaultedIndicator
+tag: AT_FaultedIndicator
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: Automated Testing -------------------- boolean HIGH if controller faulted
+uses in logic: 1, in 1 rungs or lines
+written: OTE 1
+never read in logic
+shown: 1 of 1 places
+[writes] PXX_FaultHandler / RXX_FaultHandler rung 0
+    comment: FAULT HANDLER - - - - - - - - - - - - - - - Get the fault (GSV) and store the fault Type and Code (MOVEs) in two tags that can be programmatically obtained during testing for better troubleshooting as…
+    GSV(Program,THIS,MajorFaultRecord,major_fault_record.Time_Low) [MOV(major_fault_record.Type,AT_FaultType) MOV(major_fault_record.Code,AT_FaultCode),CLR(major_fault_record.Type) CLR(major_fault_record.Code),SSV(Program,THIS,MajorFaultRecord,major_fault_record.Time_Low),OTE(AT_FaultedIndicator)]
+-----
+id: af708750e79a/controller/AT_FaultType
+tag: AT_FaultType
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: DINT
+description: Automated Testing -------------------- contains fault type number
+uses in logic: 2, in 2 rungs or lines
+written: CLR 1, MOV 1
+never read in logic
+shown: 2 of 2 places
+[writes] P01_ClearFault / R00_ClearFault rung 0
+    comment: AUTOMATED TESTING | FAULT HANDLING - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - Clear the tags storing the fault Type and Code information.
+    XIC(AT_ClearFault) CLR(AT_FaultType) CLR(AT_FaultCode)
+[writes] PXX_FaultHandler / RXX_FaultHandler rung 0
+    comment: FAULT HANDLER - - - - - - - - - - - - - - - Get the fault (GSV) and store the fault Type and Code (MOVEs) in two tags that can be programmatically obtained during testing for better troubleshooting as…
+    GSV(Program,THIS,MajorFaultRecord,major_fault_record.Time_Low) [MOV(major_fault_record.Type,AT_FaultType) MOV(major_fault_record.Code,AT_FaultCode),CLR(major_fault_record.Type) CLR(major_fault_record.Code),SSV(Program,THIS,MajorFaultRecord,major_fault_record.Time_Low),OTE(AT_FaultedIndicator)]
+-----
+id: af708750e79a/controller/AT_ToggleTest
+tag: AT_ToggleTest
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: Automated Testing -------------------- toggle to progress AOI testing by 1 clock cycle
+uses in logic: none
+-----
+id: af708750e79a/controller/I_AND_1
+tag: I_AND_1
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: AND Logic -------------------- input 1
+uses in logic: 1, in 1 rungs or lines
+read: XIC 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_AND_OR_Logic / R01_AND_Example rung 0
+    XIC(I_AND_1) XIC(I_AND_2) OTE(O_AND)
+-----
+id: af708750e79a/controller/I_AND_2
+tag: I_AND_2
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: AND Logic -------------------- input 2
+uses in logic: 1, in 1 rungs or lines
+read: XIC 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_AND_OR_Logic / R01_AND_Example rung 0
+    XIC(I_AND_1) XIC(I_AND_2) OTE(O_AND)
+-----
+id: af708750e79a/controller/I_OR_1
+tag: I_OR_1
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: OR Logic -------------------- input 1
+uses in logic: 1, in 1 rungs or lines
+read: XIC 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_AND_OR_Logic / R02_OR_Example rung 0
+    [XIC(I_OR_1),XIC(I_OR_2)] OTE(O_OR)
+-----
+id: af708750e79a/controller/I_OR_2
+tag: I_OR_2
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: OR Logic -------------------- input 2
+uses in logic: 1, in 1 rungs or lines
+read: XIC 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_AND_OR_Logic / R02_OR_Example rung 0
+    [XIC(I_OR_1),XIC(I_OR_2)] OTE(O_OR)
+-----
+id: af708750e79a/controller/LowerBound_LINT
+tag: LowerBound_LINT
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: LINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: MOV 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 4
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleLINT_LocalTag) MOV(UpperBound_LINT,O_LINT_LocalTag),XIO(I_ToggleLINT_LocalTag) MOV(LowerBound_LINT,O_LINT_LocalTag)]
+-----
+id: af708750e79a/controller/LowerBound_REAL
+tag: LowerBound_REAL
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: REAL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: MOV 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 5
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleREAL_LocalTag) MOV(UpperBound_REAL,O_REAL_LocalTag),XIO(I_ToggleREAL_LocalTag) MOV(LowerBound_REAL,O_REAL_LocalTag)]
+-----
+id: af708750e79a/controller/LowerBound_STRING
+tag: LowerBound_STRING
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: STRING
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: MOV 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 6
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleSTRING_LocalTag) MOV(UpperBound_STRING,O_STRING_LocalTag),XIO(I_ToggleSTRING_LocalTag) MOV(LowerBound_STRING,O_STRING_LocalTag)]
+-----
+id: af708750e79a/controller/major_fault_record
+tag: major_fault_record
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: FAULTRECORD (a user data type)
+type members: Time_Low DINT, Time_High DINT, Type INT, Code INT, Info DINT
+description: (none)
+uses in logic: 6, in 1 rungs or lines
+read: MOV 2, SSV 1
+written: CLR 2, GSV 1
+members: .Code read MOV 1; .Code written CLR 1; .Time_Low read SSV 1; .Time_Low written GSV 1; .Type read MOV 1; .Type written CLR 1
+shown: 1 of 1 places
+[reads+writes] PXX_FaultHandler / RXX_FaultHandler rung 0
+    comment: FAULT HANDLER - - - - - - - - - - - - - - - Get the fault (GSV) and store the fault Type and Code (MOVEs) in two tags that can be programmatically obtained during testing for better troubleshooting as…
+    GSV(Program,THIS,MajorFaultRecord,major_fault_record.Time_Low) [MOV(major_fault_record.Type,AT_FaultType) MOV(major_fault_record.Code,AT_FaultCode),CLR(major_fault_record.Type) CLR(major_fault_record.Code),SSV(Program,THIS,MajorFaultRecord,major_fault_record.Time_Low),OTE(AT_FaultedIndicator)]
+-----
+id: af708750e79a/controller/O_AND
+tag: O_AND
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: AND Logic -------------------- output
+uses in logic: 1, in 1 rungs or lines
+written: OTE 1
+never read in logic
+shown: 1 of 1 places
+[writes] P00_AND_OR_Logic / R01_AND_Example rung 0
+    XIC(I_AND_1) XIC(I_AND_2) OTE(O_AND)
+-----
+id: af708750e79a/controller/O_OR
+tag: O_OR
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: OR Logic -------------------- output
+uses in logic: 1, in 1 rungs or lines
+written: OTE 1
+never read in logic
+shown: 1 of 1 places
+[writes] P00_AND_OR_Logic / R02_OR_Example rung 0
+    [XIC(I_OR_1),XIC(I_OR_2)] OTE(O_OR)
+-----
+id: af708750e79a/controller/test2
+tag: test2
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: DINT
+description: (none)
+uses in logic: none
+-----
+id: af708750e79a/controller/UpperBound_LINT
+tag: UpperBound_LINT
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: LINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: MOV 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 4
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleLINT_LocalTag) MOV(UpperBound_LINT,O_LINT_LocalTag),XIO(I_ToggleLINT_LocalTag) MOV(LowerBound_LINT,O_LINT_LocalTag)]
+-----
+id: af708750e79a/controller/UpperBound_REAL
+tag: UpperBound_REAL
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: REAL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: MOV 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 5
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleREAL_LocalTag) MOV(UpperBound_REAL,O_REAL_LocalTag),XIO(I_ToggleREAL_LocalTag) MOV(LowerBound_REAL,O_REAL_LocalTag)]
+-----
+id: af708750e79a/controller/UpperBound_STRING
+tag: UpperBound_STRING
+scope: controller
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: STRING
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: MOV 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 6
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleSTRING_LocalTag) MOV(UpperBound_STRING,O_STRING_LocalTag),XIO(I_ToggleSTRING_LocalTag) MOV(LowerBound_STRING,O_STRING_LocalTag)]
+-----
+id: af708750e79a/program:P00_ShowcaseDataTypes/I_ToggleDINT_LocalTag
+tag: I_ToggleDINT_LocalTag
+scope: program P00_ShowcaseDataTypes
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: (none)
+uses in logic: 2, in 1 rungs or lines
+read: XIC 1, XIO 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 3
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleDINT_LocalTag) MOV(2147483647,O_DINT_LocalTag),XIO(I_ToggleDINT_LocalTag) MOV(-2147483648,O_DINT_LocalTag)]
+-----
+id: af708750e79a/program:P00_ShowcaseDataTypes/I_ToggleEnable_LocalTag
+tag: I_ToggleEnable_LocalTag
+scope: program P00_ShowcaseDataTypes
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: (none)
+uses in logic: 6, in 6 rungs or lines
+read: XIC 6
+never written in logic
+shown: 6 of 6 places
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 1
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleSINT_LocalTag) MOV(127,O_SINT_LocalTag),XIO(I_ToggleSINT_LocalTag) MOV(-128,O_SINT_LocalTag)]
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 2
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleINT_LocalTag) MOV(32767,O_INT_LocalTag),XIO(I_ToggleINT_LocalTag) MOV(-32768,O_INT_LocalTag)]
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 3
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleDINT_LocalTag) MOV(2147483647,O_DINT_LocalTag),XIO(I_ToggleDINT_LocalTag) MOV(-2147483648,O_DINT_LocalTag)]
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 4
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleLINT_LocalTag) MOV(UpperBound_LINT,O_LINT_LocalTag),XIO(I_ToggleLINT_LocalTag) MOV(LowerBound_LINT,O_LINT_LocalTag)]
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 5
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleREAL_LocalTag) MOV(UpperBound_REAL,O_REAL_LocalTag),XIO(I_ToggleREAL_LocalTag) MOV(LowerBound_REAL,O_REAL_LocalTag)]
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 6
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleSTRING_LocalTag) MOV(UpperBound_STRING,O_STRING_LocalTag),XIO(I_ToggleSTRING_LocalTag) MOV(LowerBound_STRING,O_STRING_LocalTag)]
+-----
+id: af708750e79a/program:P00_ShowcaseDataTypes/I_ToggleINT_LocalTag
+tag: I_ToggleINT_LocalTag
+scope: program P00_ShowcaseDataTypes
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: (none)
+uses in logic: 2, in 1 rungs or lines
+read: XIC 1, XIO 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 2
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleINT_LocalTag) MOV(32767,O_INT_LocalTag),XIO(I_ToggleINT_LocalTag) MOV(-32768,O_INT_LocalTag)]
+-----
+id: af708750e79a/program:P00_ShowcaseDataTypes/I_ToggleLINT_LocalTag
+tag: I_ToggleLINT_LocalTag
+scope: program P00_ShowcaseDataTypes
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: (none)
+uses in logic: 2, in 1 rungs or lines
+read: XIC 1, XIO 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 4
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleLINT_LocalTag) MOV(UpperBound_LINT,O_LINT_LocalTag),XIO(I_ToggleLINT_LocalTag) MOV(LowerBound_LINT,O_LINT_LocalTag)]
+-----
+id: af708750e79a/program:P00_ShowcaseDataTypes/I_ToggleREAL_LocalTag
+tag: I_ToggleREAL_LocalTag
+scope: program P00_ShowcaseDataTypes
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: (none)
+uses in logic: 2, in 1 rungs or lines
+read: XIC 1, XIO 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 5
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleREAL_LocalTag) MOV(UpperBound_REAL,O_REAL_LocalTag),XIO(I_ToggleREAL_LocalTag) MOV(LowerBound_REAL,O_REAL_LocalTag)]
+-----
+id: af708750e79a/program:P00_ShowcaseDataTypes/I_ToggleSINT_LocalTag
+tag: I_ToggleSINT_LocalTag
+scope: program P00_ShowcaseDataTypes
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: (none)
+uses in logic: 2, in 1 rungs or lines
+read: XIC 1, XIO 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 1
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleSINT_LocalTag) MOV(127,O_SINT_LocalTag),XIO(I_ToggleSINT_LocalTag) MOV(-128,O_SINT_LocalTag)]
+-----
+id: af708750e79a/program:P00_ShowcaseDataTypes/I_ToggleSTRING_LocalTag
+tag: I_ToggleSTRING_LocalTag
+scope: program P00_ShowcaseDataTypes
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: BOOL
+description: (none)
+uses in logic: 2, in 1 rungs or lines
+read: XIC 1, XIO 1
+never written in logic
+shown: 1 of 1 places
+[reads] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 6
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleSTRING_LocalTag) MOV(UpperBound_STRING,O_STRING_LocalTag),XIO(I_ToggleSTRING_LocalTag) MOV(LowerBound_STRING,O_STRING_LocalTag)]
+-----
+id: af708750e79a/program:P00_ShowcaseDataTypes/O_DINT_LocalTag
+tag: O_DINT_LocalTag
+scope: program P00_ShowcaseDataTypes
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: DINT
+description: (none)
+uses in logic: 2, in 1 rungs or lines
+written: MOV 2
+never read in logic
+shown: 1 of 1 places
+[writes] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 3
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleDINT_LocalTag) MOV(2147483647,O_DINT_LocalTag),XIO(I_ToggleDINT_LocalTag) MOV(-2147483648,O_DINT_LocalTag)]
+-----
+id: af708750e79a/program:P00_ShowcaseDataTypes/O_INT_LocalTag
+tag: O_INT_LocalTag
+scope: program P00_ShowcaseDataTypes
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: INT
+description: (none)
+uses in logic: 2, in 1 rungs or lines
+written: MOV 2
+never read in logic
+shown: 1 of 1 places
+[writes] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 2
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleINT_LocalTag) MOV(32767,O_INT_LocalTag),XIO(I_ToggleINT_LocalTag) MOV(-32768,O_INT_LocalTag)]
+-----
+id: af708750e79a/program:P00_ShowcaseDataTypes/O_LINT_LocalTag
+tag: O_LINT_LocalTag
+scope: program P00_ShowcaseDataTypes
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: LINT
+description: (none)
+uses in logic: 2, in 1 rungs or lines
+written: MOV 2
+never read in logic
+shown: 1 of 1 places
+[writes] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 4
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleLINT_LocalTag) MOV(UpperBound_LINT,O_LINT_LocalTag),XIO(I_ToggleLINT_LocalTag) MOV(LowerBound_LINT,O_LINT_LocalTag)]
+-----
+id: af708750e79a/program:P00_ShowcaseDataTypes/O_REAL_LocalTag
+tag: O_REAL_LocalTag
+scope: program P00_ShowcaseDataTypes
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: REAL
+description: (none)
+uses in logic: 2, in 1 rungs or lines
+written: MOV 2
+never read in logic
+shown: 1 of 1 places
+[writes] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 5
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleREAL_LocalTag) MOV(UpperBound_REAL,O_REAL_LocalTag),XIO(I_ToggleREAL_LocalTag) MOV(LowerBound_REAL,O_REAL_LocalTag)]
+-----
+id: af708750e79a/program:P00_ShowcaseDataTypes/O_SINT_LocalTag
+tag: O_SINT_LocalTag
+scope: program P00_ShowcaseDataTypes
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: SINT
+description: (none)
+uses in logic: 2, in 1 rungs or lines
+written: MOV 2
+never read in logic
+shown: 1 of 1 places
+[writes] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 1
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleSINT_LocalTag) MOV(127,O_SINT_LocalTag),XIO(I_ToggleSINT_LocalTag) MOV(-128,O_SINT_LocalTag)]
+-----
+id: af708750e79a/program:P00_ShowcaseDataTypes/O_STRING_LocalTag
+tag: O_STRING_LocalTag
+scope: program P00_ShowcaseDataTypes
+controller: ExampleWithCICD_L85E (1756-L85E)
+type: STRING
+description: (none)
+uses in logic: 2, in 1 rungs or lines
+written: MOV 2
+never read in logic
+shown: 1 of 1 places
+[writes] P00_ShowcaseDataTypes / R00_ShowcaseDataTypes rung 6
+    XIC(I_ToggleEnable_LocalTag) [XIC(I_ToggleSTRING_LocalTag) MOV(UpperBound_STRING,O_STRING_LocalTag),XIO(I_ToggleSTRING_LocalTag) MOV(LowerBound_STRING,O_STRING_LocalTag)]

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hand-written sample for Rung's cross-reference tests. Not exported from any tool.
+  PLCopen TC6 XML v2.01 with one piece of the CODESYS dialect: the attribute
+  list CODESYS writes as vendor data on a global variable list.
+-->
+<project xmlns="http://www.plcopen.org/xml/tc6_0201" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <fileHeader companyName="Rung" productName="hand-written" productVersion="1" creationDateTime="2026-12-01T22:00:00"/>
+  <contentHeader name="global_lists" modificationDateTime="2026-12-01T22:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1"/>
+      </fbd>
+      <ld>
+        <scaling x="1" y="1"/>
+      </ld>
+      <sfc>
+        <scaling x="1" y="1"/>
+      </sfc>
+    </coordinateInfo>
+  </contentHeader>
+  <types>
+    <dataTypes/>
+    <pous>
+      <pou name="FB_Valve" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="bEnable">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="bOpened">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+          </outputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml:p><![CDATA[bOpened := bEnable;]]></xhtml:p>
+          </ST>
+        </body>
+      </pou>
+      <pou name="PLC_PRG" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="bStart">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="bMotor">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="bOpen">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="fbValve">
+              <type>
+                <derived name="FB_Valve"/>
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml:p><![CDATA[bMotor := bStart AND bEstopOk AND rSpeed < rMax;
+fbValve(bEnable := bEstopOk, bOpened => bOpen);
+IF GVL_Limits.rMax > 100.0 THEN
+  bMotor := FALSE;
+END_IF;]]></xhtml:p>
+          </ST>
+        </body>
+      </pou>
+      <pou name="Shadow" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="bEstopOk">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml:p><![CDATA[bEstopOk := TRUE;]]></xhtml:p>
+          </ST>
+        </body>
+      </pou>
+      <pou name="ValveLadder" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="bRequest">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="bIsOpen">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="fbValve2">
+              <type>
+                <derived name="FB_Valve"/>
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <LD>
+            <!-- bRequest -> FB_Valve fbValve2(bEnable).bOpened -> ( bIsOpen ) -->
+            <leftPowerRail localId="1" height="40" width="3">
+              <position x="20" y="20"/>
+              <connectionPointOut formalParameter="">
+                <relPosition x="3" y="20"/>
+              </connectionPointOut>
+            </leftPowerRail>
+            <contact localId="2" height="15" width="21" negated="false">
+              <position x="60" y="32"/>
+              <connectionPointIn>
+                <relPosition x="0" y="8"/>
+                <connection refLocalId="1"/>
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="21" y="8"/>
+              </connectionPointOut>
+              <variable>bRequest</variable>
+            </contact>
+            <block localId="3" typeName="FB_Valve" instanceName="fbValve2" height="40" width="60">
+              <position x="140" y="20"/>
+              <inputVariables>
+                <variable formalParameter="bEnable">
+                  <connectionPointIn>
+                    <relPosition x="0" y="20"/>
+                    <connection refLocalId="2"/>
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables/>
+              <outputVariables>
+                <variable formalParameter="bOpened">
+                  <connectionPointOut>
+                    <relPosition x="60" y="20"/>
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <coil localId="4" height="15" width="21" negated="false">
+              <position x="240" y="32"/>
+              <connectionPointIn>
+                <relPosition x="0" y="8"/>
+                <connection refLocalId="3" formalParameter="bOpened"/>
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="21" y="8"/>
+              </connectionPointOut>
+              <variable>bIsOpen</variable>
+            </coil>
+            <rightPowerRail localId="5" height="40" width="3">
+              <position x="300" y="20"/>
+              <connectionPointIn>
+                <relPosition x="0" y="20"/>
+                <connection refLocalId="4"/>
+              </connectionPointIn>
+            </rightPowerRail>
+          </LD>
+        </body>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="Config0">
+        <resource name="Res0">
+          <task name="MainTask" interval="T#20ms" priority="1">
+            <pouInstance name="PLC_PRG0" typeName="PLC_PRG"/>
+          </task>
+          <globalVars name="GVL_Plant">
+            <variable name="bEstopOk">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="rSpeed">
+              <type>
+                <REAL/>
+              </type>
+            </variable>
+          </globalVars>
+          <globalVars name="GVL_Limits">
+            <variable name="rMax">
+              <type>
+                <REAL/>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+            </addData>
+          </globalVars>
+        </resource>
+      </configuration>
+    </configurations>
+  </instances>
+</project>

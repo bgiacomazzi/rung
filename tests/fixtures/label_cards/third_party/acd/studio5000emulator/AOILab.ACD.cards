@@ -1,0 +1,203 @@
+id: 159c376aec3f/controller/AccumulatorA
+tag: AccumulatorA
+scope: controller
+controller: AOILab
+type: LabAccumulator (an Add-On Instruction instance)
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read and written: LabAccumulator 1
+shown: 1 of 1 places
+[reads+writes] MainProgram / MainRoutine rung 0
+    XIC(EnableA) LabAccumulator(AccumulatorA,StepA,TotalA,SharedA) OTE(AReady)
+-----
+id: 159c376aec3f/controller/AccumulatorB
+tag: AccumulatorB
+scope: controller
+controller: AOILab
+type: LabAccumulator (an Add-On Instruction instance)
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read and written: LabAccumulator 1
+shown: 1 of 1 places
+[reads+writes] MainProgram / MainRoutine rung 1
+    XIC(EnableB) LabAccumulator(AccumulatorB,StepB,TotalB,SharedB) OTE(BReady)
+-----
+id: 159c376aec3f/controller/AReady
+tag: AReady
+scope: controller
+controller: AOILab
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: OTE 1
+never read in logic
+shown: 1 of 1 places
+[writes] MainProgram / MainRoutine rung 0
+    XIC(EnableA) LabAccumulator(AccumulatorA,StepA,TotalA,SharedA) OTE(AReady)
+-----
+id: 159c376aec3f/controller/BReady
+tag: BReady
+scope: controller
+controller: AOILab
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: OTE 1
+never read in logic
+shown: 1 of 1 places
+[writes] MainProgram / MainRoutine rung 1
+    XIC(EnableB) LabAccumulator(AccumulatorB,StepB,TotalB,SharedB) OTE(BReady)
+-----
+id: 159c376aec3f/controller/EnableA
+tag: EnableA
+scope: controller
+controller: AOILab
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: XIC 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / MainRoutine rung 0
+    XIC(EnableA) LabAccumulator(AccumulatorA,StepA,TotalA,SharedA) OTE(AReady)
+-----
+id: 159c376aec3f/controller/EnableB
+tag: EnableB
+scope: controller
+controller: AOILab
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: XIC 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / MainRoutine rung 1
+    XIC(EnableB) LabAccumulator(AccumulatorB,StepB,TotalB,SharedB) OTE(BReady)
+-----
+id: 159c376aec3f/controller/NestedScale
+tag: NestedScale
+scope: controller
+controller: AOILab
+type: LabWrapper (an Add-On Instruction instance)
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read and written: LabWrapper 1
+shown: 1 of 1 places
+[reads+writes] MainProgram / MainRoutine rung 2
+    LabWrapper(NestedScale,RawValue,ScaledValue)
+-----
+id: 159c376aec3f/controller/RawValue
+tag: RawValue
+scope: controller
+controller: AOILab
+type: REAL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: LabWrapper 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / MainRoutine rung 2
+    LabWrapper(NestedScale,RawValue,ScaledValue)
+-----
+id: 159c376aec3f/controller/ScaledValue
+tag: ScaledValue
+scope: controller
+controller: AOILab
+type: REAL
+description: (none)
+uses in logic: 2, in 2 rungs or lines
+written: LabWrapper 1
+used, access not known: TRN 1
+shown: 2 of 2 places
+[writes] MainProgram / MainRoutine rung 2
+    LabWrapper(NestedScale,RawValue,ScaledValue)
+[uses] MainProgram / MainRoutine rung 3
+    TRN(ScaledValue,Truncated)
+-----
+id: 159c376aec3f/controller/SharedA
+tag: SharedA
+scope: controller
+controller: AOILab
+type: DINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read and written: LabAccumulator 1
+shown: 1 of 1 places
+[reads+writes] MainProgram / MainRoutine rung 0
+    XIC(EnableA) LabAccumulator(AccumulatorA,StepA,TotalA,SharedA) OTE(AReady)
+-----
+id: 159c376aec3f/controller/SharedB
+tag: SharedB
+scope: controller
+controller: AOILab
+type: DINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read and written: LabAccumulator 1
+shown: 1 of 1 places
+[reads+writes] MainProgram / MainRoutine rung 1
+    XIC(EnableB) LabAccumulator(AccumulatorB,StepB,TotalB,SharedB) OTE(BReady)
+-----
+id: 159c376aec3f/controller/StepA
+tag: StepA
+scope: controller
+controller: AOILab
+type: DINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: LabAccumulator 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / MainRoutine rung 0
+    XIC(EnableA) LabAccumulator(AccumulatorA,StepA,TotalA,SharedA) OTE(AReady)
+-----
+id: 159c376aec3f/controller/StepB
+tag: StepB
+scope: controller
+controller: AOILab
+type: DINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: LabAccumulator 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / MainRoutine rung 1
+    XIC(EnableB) LabAccumulator(AccumulatorB,StepB,TotalB,SharedB) OTE(BReady)
+-----
+id: 159c376aec3f/controller/TotalA
+tag: TotalA
+scope: controller
+controller: AOILab
+type: DINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: LabAccumulator 1
+never read in logic
+shown: 1 of 1 places
+[writes] MainProgram / MainRoutine rung 0
+    XIC(EnableA) LabAccumulator(AccumulatorA,StepA,TotalA,SharedA) OTE(AReady)
+-----
+id: 159c376aec3f/controller/TotalB
+tag: TotalB
+scope: controller
+controller: AOILab
+type: DINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: LabAccumulator 1
+never read in logic
+shown: 1 of 1 places
+[writes] MainProgram / MainRoutine rung 1
+    XIC(EnableB) LabAccumulator(AccumulatorB,StepB,TotalB,SharedB) OTE(BReady)
+-----
+id: 159c376aec3f/controller/Truncated
+tag: Truncated
+scope: controller
+controller: AOILab
+type: DINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+used, access not known: TRN 1
+shown: 1 of 1 places
+[uses] MainProgram / MainRoutine rung 3
+    TRN(ScaledValue,Truncated)

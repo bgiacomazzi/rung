@@ -1,0 +1,19 @@
+FUNCTION_BLOCK "FB_Case"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      Set : Bool;
+   END_VAR
+   VAR_OUTPUT
+      Q : Bool;
+   END_VAR
+   VAR
+      delayTimer {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;
+   END_VAR
+
+BEGIN
+	"Horn" := #Set AND NOT "DB_Motor".Stop;
+	#delayTimer(IN := "Guard_OK",
+	            PT := T#2s);
+	#Q := #delayTimer.Q;
+END_FUNCTION_BLOCK

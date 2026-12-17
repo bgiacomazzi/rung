@@ -1,0 +1,639 @@
+id: ab13a155e764/controller/Another
+tag: Another
+scope: controller
+controller: TestController (1756-L83E)
+type: DINT
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/aoiTestInstance
+tag: aoiTestInstance
+scope: controller
+controller: TestController (1756-L83E)
+type: aoi_Test (an Add-On Instruction instance)
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read and written: aoi_Test 1
+shown: 1 of 1 places
+[reads+writes] MainProgram / Main rung 2
+    aoi_Test(aoiTestInstance,TestSimpleTag,SimpleInt,RealArray,0)
+-----
+id: ab13a155e764/controller/AsciiTag
+tag: AsciiTag
+scope: controller
+controller: TestController (1756-L83E)
+type: SINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: MOV 1
+never read in logic
+shown: 1 of 1 places
+[writes] MainProgram / Main rung 5
+    MOV(SimpleSint,AsciiTag)
+-----
+id: ab13a155e764/controller/DateTimeNs
+tag: DateTimeNs
+scope: controller
+controller: TestController (1756-L83E)
+type: LINT
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/EPProgram
+tag: EPProgram
+scope: controller
+controller: TestController (1756-L83E)
+type: PHASE
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/FakeStringTag
+tag: FakeStringTag
+scope: controller
+controller: TestController (1756-L83E)
+type: FakeString (a user data type)
+type members: LEN DINT, DATA SINT
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/MultiDimensionalArray
+tag: MultiDimensionalArray
+scope: controller
+controller: TestController (1756-L83E)
+type: DINT[3 5]
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: XIO 1
+never written in logic
+members: [..].3 read XIO 1
+shown: 1 of 1 places
+[reads] MainProgram / Main rung 9
+    GRT(SimpleInt,400) XIO(MultiDimensionalArray[1,3].3) CMP(`ATN(_Test) > 1.0`) [TON(TimerArray[0],?,?),OTU(TestComplexTag.SimpleMember.BoolMember)]
+-----
+id: ab13a155e764/controller/NewTag
+tag: NewTag
+scope: controller
+controller: TestController (1756-L83E)
+type: ComplexType (a user data type)
+type members: SimpleMember SimpleType, CounterMember COUNTER, TimeMember TIMER, AlarmMember ALARM, AOIType aoi_Test, SimplArray SimpleType, ZZZZZZZZZZComplexTyp6 SINT, NewMember BIT, StringMember STRING, MyStringMember MyStringType
+kind: external access None
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/RealArray
+tag: RealArray
+scope: controller
+controller: TestController (1756-L83E)
+type: REAL[5]
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read and written: aoi_Test 1
+shown: 1 of 1 places
+[reads+writes] MainProgram / Main rung 2
+    aoi_Test(aoiTestInstance,TestSimpleTag,SimpleInt,RealArray,0)
+-----
+id: ab13a155e764/controller/SimpleArray
+tag: SimpleArray
+scope: controller
+controller: TestController (1756-L83E)
+type: DINT[10]
+kind: external access Read Only
+description: This is a test
+uses in logic: 1, in 1 rungs or lines
+written: OTE 1
+never read in logic
+members: [4].0 written OTE 1
+shown: 1 of 1 places
+[writes] MainProgram / Main rung 8
+    GRT(SimpleInt,100) OTE(SimpleArray[4].0)
+-----
+id: ab13a155e764/controller/SimpleBool
+tag: SimpleBool
+scope: controller
+controller: TestController (1756-L83E)
+type: BOOL
+description: (none)
+uses in logic: 5, in 2 rungs or lines
+read: XIC 2
+written: OTE 1, OTU 1, text 1
+also named in 2 function block or chart routines that are not read
+shown: 2 of 2 places
+[reads+writes] MainProgram / Main rung 3
+    [XIC(SimpleBool),XIC(SimpleBool)] [OTE(SimpleBool),OTU(SimpleBool)]
+[writes] MainProgram / ST line 1
+    > SimpleBool := TestComplexTag.SimpleMember.BoolMember;
+-----
+id: ab13a155e764/controller/SimpleDint
+tag: SimpleDint
+scope: controller
+controller: TestController (1756-L83E)
+type: DINT
+kind: external access None
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/SimpleInt
+tag: SimpleInt
+scope: controller
+controller: TestController (1756-L83E)
+type: INT
+kind: external access None
+description: This is a simple integer tag
+uses in logic: 3, in 3 rungs or lines
+read: GRT 2, aoi_Test 1
+never written in logic
+shown: 3 of 3 places
+[reads] MainProgram / Main rung 2
+    aoi_Test(aoiTestInstance,TestSimpleTag,SimpleInt,RealArray,0)
+[reads] MainProgram / Main rung 8
+    GRT(SimpleInt,100) OTE(SimpleArray[4].0)
+[reads] MainProgram / Main rung 9
+    GRT(SimpleInt,400) XIO(MultiDimensionalArray[1,3].3) CMP(`ATN(_Test) > 1.0`) [TON(TimerArray[0],?,?),OTU(TestComplexTag.SimpleMember.BoolMember)]
+-----
+id: ab13a155e764/controller/SimpleLint
+tag: SimpleLint
+scope: controller
+controller: TestController (1756-L83E)
+type: LINT
+kind: external access None
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/SimpleReal
+tag: SimpleReal
+scope: controller
+controller: TestController (1756-L83E)
+type: REAL
+kind: external access None
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/SimpleSint
+tag: SimpleSint
+scope: controller
+controller: TestController (1756-L83E)
+type: SINT
+kind: external access None
+description: (none)
+member descriptions: .0 = This is a test
+uses in logic: 2, in 2 rungs or lines
+read: MOV 1
+written: MOV 1
+shown: 2 of 2 places
+[writes] MainProgram / Main rung 1
+    MOV(16#20,SimpleSint)
+[reads] MainProgram / Main rung 5
+    MOV(SimpleSint,AsciiTag)
+-----
+id: ab13a155e764/controller/SimpleString
+tag: SimpleString
+scope: controller
+controller: TestController (1756-L83E)
+type: STRING
+description: This is a test string
+uses in logic: none
+-----
+id: ab13a155e764/controller/SimpleUDint
+tag: SimpleUDint
+scope: controller
+controller: TestController (1756-L83E)
+type: UDINT
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/SimpleUInt
+tag: SimpleUInt
+scope: controller
+controller: TestController (1756-L83E)
+type: UINT
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/SimpleULint
+tag: SimpleULint
+scope: controller
+controller: TestController (1756-L83E)
+type: ULINT
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/SimpleUSint
+tag: SimpleUSint
+scope: controller
+controller: TestController (1756-L83E)
+type: USINT
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/SintArray
+tag: SintArray
+scope: controller
+controller: TestController (1756-L83E)
+type: SINT[100]
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/StringArray
+tag: StringArray
+scope: controller
+controller: TestController (1756-L83E)
+type: STRING[5]
+description: String Array
+uses in logic: none
+-----
+id: ab13a155e764/controller/TagParameter
+tag: TagParameter
+scope: controller
+controller: TestController (1756-L83E)
+type: SimpleType (a user data type)
+type members: ZZZZZZZZZZSimpleType0 SINT, BoolMember BIT, SintMember SINT, IntMember INT, DintMember DINT, LintMember LINT, RealMember REAL
+kind: external access None
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/TestAlarmTag
+tag: TestAlarmTag
+scope: controller
+controller: TestController (1756-L83E)
+type: ALARM
+kind: external access None
+description: Alarm
+uses in logic: none
+-----
+id: ab13a155e764/controller/TestAlarmType
+tag: TestAlarmType
+scope: controller
+controller: TestController (1756-L83E)
+type: AlarmType (a user data type)
+type members: DigitalMember CAM
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/TestAnalogAlarm
+tag: TestAnalogAlarm
+scope: controller
+controller: TestController (1756-L83E)
+type: ALARM_ANALOG
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/TestArray
+tag: TestArray
+scope: controller
+controller: TestController (1756-L83E)
+type: DINT[1 1 2]
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/TestArrayOfArray
+tag: TestArrayOfArray
+scope: controller
+controller: TestController (1756-L83E)
+type: ArrayType[5] (a user data type)
+type members: SintArray SINT, IntArray INT, DintArray DINT, LintArray LINT, RealArray REAL, BoolArray BOOL, StringArray STRING
+description: tessting an array of arrays
+uses in logic: none
+-----
+id: ab13a155e764/controller/TestArrayTag
+tag: TestArrayTag
+scope: controller
+controller: TestController (1756-L83E)
+type: ArrayType (a user data type)
+type members: SintArray SINT, IntArray INT, DintArray DINT, LintArray LINT, RealArray REAL, BoolArray BOOL, StringArray STRING
+kind: external access Read Only
+description: Base
+uses in logic: none
+-----
+id: ab13a155e764/controller/TestComplexTag
+tag: TestComplexTag
+scope: controller
+controller: TestController (1756-L83E)
+type: ComplexType (a user data type)
+type members: SimpleMember SimpleType, CounterMember COUNTER, TimeMember TIMER, AlarmMember ALARM, AOIType aoi_Test, SimplArray SimpleType, ZZZZZZZZZZComplexTyp6 SINT, NewMember BIT, StringMember STRING, MyStringMember MyStringType
+kind: external access None
+description: Base
+uses in logic: 3, in 3 rungs or lines
+read: text 1
+written: OTE 1, OTU 1
+members: .SimpleMember.BoolMember read text 1; .SimpleMember.BoolMember written OTE 1; .SimpleMember.BoolMember written OTU 1
+also named in 2 function block or chart routines that are not read
+shown: 3 of 3 places
+[writes] MainProgram / Main rung 4
+    OTE(TestComplexTag.SimpleMember.BoolMember)
+[writes] MainProgram / Main rung 9
+    GRT(SimpleInt,400) XIO(MultiDimensionalArray[1,3].3) CMP(`ATN(_Test) > 1.0`) [TON(TimerArray[0],?,?),OTU(TestComplexTag.SimpleMember.BoolMember)]
+[reads] MainProgram / ST line 1
+    > SimpleBool := TestComplexTag.SimpleMember.BoolMember;
+-----
+id: ab13a155e764/controller/TestDigitalAlarm
+tag: TestDigitalAlarm
+scope: controller
+controller: TestController (1756-L83E)
+type: ALARM_DIGITAL
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/TestSimpleTag
+tag: TestSimpleTag
+scope: controller
+controller: TestController (1756-L83E)
+type: SimpleType (a user data type)
+type members: ZZZZZZZZZZSimpleType0 SINT, BoolMember BIT, SintMember SINT, IntMember INT, DintMember DINT, LintMember LINT, RealMember REAL
+kind: external access Read Only
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read and written: aoi_Test 1
+shown: 1 of 1 places
+[reads+writes] MainProgram / Main rung 2
+    aoi_Test(aoiTestInstance,TestSimpleTag,SimpleInt,RealArray,0)
+-----
+id: ab13a155e764/controller/TestStringTag
+tag: TestStringTag
+scope: controller
+controller: TestController (1756-L83E)
+type: MyStringType (a user data type)
+type members: LEN DINT, DATA SINT
+kind: external access None
+description: String
+member descriptions: .DATA = Data
+uses in logic: none
+-----
+id: ab13a155e764/controller/TestTimer
+tag: TestTimer
+scope: controller
+controller: TestController (1756-L83E)
+type: TIMER
+kind: external access None
+description: (none)
+member descriptions: .PRE = Test Timer PRE
+uses in logic: 1, in 1 rungs or lines
+read and written: TON 1
+shown: 1 of 1 places
+[reads+writes] MainProgram / Main rung 0
+    TON(TestTimer,?,?)
+-----
+id: ab13a155e764/controller/TimerArray
+tag: TimerArray
+scope: controller
+controller: TestController (1756-L83E)
+type: TIMER[5]
+description: Base Timer
+member descriptions: [1] = Index 1; [1].PRE = PRE 1
+uses in logic: 1, in 1 rungs or lines
+read and written: TON 1
+members: [0] read+written TON 1
+shown: 1 of 1 places
+[reads+writes] MainProgram / Main rung 9
+    GRT(SimpleInt,400) XIO(MultiDimensionalArray[1,3].3) CMP(`ATN(_Test) > 1.0`) [TON(TimerArray[0],?,?),OTU(TestComplexTag.SimpleMember.BoolMember)]
+-----
+id: ab13a155e764/controller/XIC
+tag: XIC
+scope: controller
+controller: TestController (1756-L83E)
+type: BOOL
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/controller/_Test
+tag: _Test
+scope: controller
+controller: TestController (1756-L83E)
+type: DINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: CMP 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / Main rung 9
+    GRT(SimpleInt,400) XIO(MultiDimensionalArray[1,3].3) CMP(`ATN(_Test) > 1.0`) [TON(TimerArray[0],?,?),OTU(TestComplexTag.SimpleMember.BoolMember)]
+-----
+id: ab13a155e764/program:MainProgram/Action_000
+tag: Action_000
+scope: program MainProgram
+controller: TestController (1756-L83E)
+type: SFC_ACTION
+description: (none)
+uses in logic: none
+also named in 1 function block or chart routines that are not read
+-----
+id: ab13a155e764/program:MainProgram/BufferTag
+tag: BufferTag
+scope: program MainProgram
+controller: TestController (1756-L83E)
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: OTE 1
+never read in logic
+shown: 1 of 1 places
+[writes] MainProgram / Main rung 6
+    XIC(FlexIO:3:I.Pt01.Data) OTE(BufferTag)
+-----
+id: ab13a155e764/program:MainProgram/Channel
+tag: Channel
+scope: program MainProgram
+controller: TestController (1756-L83E)
+type: DINT
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/program:MainProgram/InputParameter
+tag: InputParameter
+scope: program MainProgram
+controller: TestController (1756-L83E)
+type: DINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: JSR 1
+never written in logic
+shown: 1 of 1 places
+[reads] MainProgram / Main rung 7
+    JSR(FBD,1,InputParameter,OutputParameter)
+-----
+id: ab13a155e764/program:MainProgram/OutputParameter
+tag: OutputParameter
+scope: program MainProgram
+controller: TestController (1756-L83E)
+type: DINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: JSR 1
+never read in logic
+shown: 1 of 1 places
+[writes] MainProgram / Main rung 7
+    JSR(FBD,1,InputParameter,OutputParameter)
+-----
+id: ab13a155e764/program:MainProgram/Step_000
+tag: Step_000
+scope: program MainProgram
+controller: TestController (1756-L83E)
+type: SFC_STEP
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/program:MainProgram/Step_001
+tag: Step_001
+scope: program MainProgram
+controller: TestController (1756-L83E)
+type: SFC_STEP
+description: (none)
+uses in logic: none
+also named in 1 function block or chart routines that are not read
+-----
+id: ab13a155e764/program:MainProgram/Step_002
+tag: Step_002
+scope: program MainProgram
+controller: TestController (1756-L83E)
+type: SFC_STEP
+description: (none)
+uses in logic: none
+also named in 1 function block or chart routines that are not read
+-----
+id: ab13a155e764/program:MainProgram/Step_003
+tag: Step_003
+scope: program MainProgram
+controller: TestController (1756-L83E)
+type: SFC_STEP
+description: (none)
+uses in logic: none
+also named in 1 function block or chart routines that are not read
+-----
+id: ab13a155e764/program:MainProgram/Step_004
+tag: Step_004
+scope: program MainProgram
+controller: TestController (1756-L83E)
+type: SFC_STEP
+description: (none)
+uses in logic: none
+also named in 1 function block or chart routines that are not read
+-----
+id: ab13a155e764/program:MainProgram/Stop_000
+tag: Stop_000
+scope: program MainProgram
+controller: TestController (1756-L83E)
+type: SFC_STOP
+description: (none)
+uses in logic: none
+also named in 1 function block or chart routines that are not read
+-----
+id: ab13a155e764/program:MainProgram/Test
+tag: Test
+scope: program MainProgram
+controller: TestController (1756-L83E)
+type: SERIAL_PORT_CONTROL
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/program:MainProgram/Tran_000
+tag: Tran_000
+scope: program MainProgram
+controller: TestController (1756-L83E)
+type: BOOL
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/program:MainProgram/Tran_001
+tag: Tran_001
+scope: program MainProgram
+controller: TestController (1756-L83E)
+type: BOOL
+description: (none)
+uses in logic: none
+also named in 1 function block or chart routines that are not read
+-----
+id: ab13a155e764/program:MainProgram/Tran_002
+tag: Tran_002
+scope: program MainProgram
+controller: TestController (1756-L83E)
+type: BOOL
+description: (none)
+uses in logic: none
+also named in 1 function block or chart routines that are not read
+-----
+id: ab13a155e764/program:NProgram/InOutTag
+tag: InOutTag
+scope: program NProgram
+controller: TestController (1756-L83E)
+type: INT
+kind: in_out parameter
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/program:NProgram/InTag
+tag: InTag
+scope: program NProgram
+controller: TestController (1756-L83E)
+type: DINT
+kind: input parameter
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/program:NProgram/LocalBool
+tag: LocalBool
+scope: program NProgram
+controller: TestController (1756-L83E)
+type: BOOL
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+read: XIC 1
+never written in logic
+shown: 1 of 1 places
+[reads] NProgram / Main rung 0
+    XIC(LocalBool) MOV(1234,LocalDint)
+-----
+id: ab13a155e764/program:NProgram/LocalComplex
+tag: LocalComplex
+scope: program NProgram
+controller: TestController (1756-L83E)
+type: ComplexType (a user data type)
+type members: SimpleMember SimpleType, CounterMember COUNTER, TimeMember TIMER, AlarmMember ALARM, AOIType aoi_Test, SimplArray SimpleType, ZZZZZZZZZZComplexTyp6 SINT, NewMember BIT, StringMember STRING, MyStringMember MyStringType
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/program:NProgram/LocalDint
+tag: LocalDint
+scope: program NProgram
+controller: TestController (1756-L83E)
+type: DINT
+description: (none)
+uses in logic: 1, in 1 rungs or lines
+written: MOV 1
+never read in logic
+shown: 1 of 1 places
+[writes] NProgram / Main rung 0
+    XIC(LocalBool) MOV(1234,LocalDint)
+-----
+id: ab13a155e764/program:NProgram/LocalReal
+tag: LocalReal
+scope: program NProgram
+controller: TestController (1756-L83E)
+type: REAL
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/program:NProgram/LocalSimlpe
+tag: LocalSimlpe
+scope: program NProgram
+controller: TestController (1756-L83E)
+type: SimpleType (a user data type)
+type members: ZZZZZZZZZZSimpleType0 SINT, BoolMember BIT, SintMember SINT, IntMember INT, DintMember DINT, LintMember LINT, RealMember REAL
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/program:NProgram/OutTag
+tag: OutTag
+scope: program NProgram
+controller: TestController (1756-L83E)
+type: DINT
+kind: output parameter
+description: (none)
+uses in logic: none
+-----
+id: ab13a155e764/program:NProgram/PublicInt
+tag: PublicInt
+scope: program NProgram
+controller: TestController (1756-L83E)
+type: INT
+kind: public parameter
+description: (none)
+uses in logic: none
