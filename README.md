@@ -12,7 +12,7 @@ It comes in three forms that share one set of readers:
 
 | Form | What it is | Where |
 |---|---|---|
-| Command line | `rung`, one program for macOS and Linux | `crates/rung-cli` |
+| Command line | `rung`, one program for macOS, Windows and Linux | `crates/rung-cli` |
 | Desktop app | A window with the project tree, drawn rungs, cross-reference and comparison | `app/` |
 | Browser build | The desktop app's page with the readers as WebAssembly, a folder of static files | `web/` |
 
@@ -141,25 +141,28 @@ Next: rung show examples/motor_after.L5X Motor_Control
 
 ## Install
 
-A release comes with three files, each with its SHA-256 checksum:
+Download a release from [GitHub Releases](https://github.com/tractian/rung/releases).
+A release comes with six files, each with its `.sha256` checksum and a combined
+`SHA256SUMS.txt`:
 
 | File | For |
 |---|---|
 | `Rung_0.1.0_aarch64.dmg` | The desktop app, macOS on Apple silicon (macOS 10.15 or later) |
+| `Rung_0.1.0_x64-setup.exe` | The desktop app installer (NSIS), Windows on x86-64 |
+| `Rung_0.1.0_x64_en-US.msi` | The desktop app installer (MSI), Windows on x86-64 |
 | `rung-0.1.0-aarch64-apple-darwin.tar.gz` | The `rung` command line, macOS on Apple silicon |
+| `rung-0.1.0-x86_64-pc-windows-msvc.zip` | The `rung` command line, Windows on x86-64 |
 | `rung-0.1.0-x86_64-unknown-linux-gnu.tar.gz` | The `rung` command line, Linux on x86-64. Built on Ubuntu 24.04; it needs glibc 2.39 or later. On an older system, build from source. |
 
-There is no Windows release, and no desktop app release for Linux or for
-Intel Macs. The browser build is not hosted anywhere yet; build it from
-source.
+There is no desktop app release for Linux or for Intel Macs. The browser build
+is not hosted anywhere yet; build it from source.
 
-**The macOS app is not signed with an Apple developer identity and not
-notarized.** The first time you open it, macOS says it could not verify
-that "Rung" is free of malware and offers to move it to the Trash. Click
-Done, open System Settings, go to Privacy & Security, scroll to Security
-and click Open Anyway, then confirm with your password. The button is
-there for about an hour after the refused attempt. macOS asks once. Check
-the file against its checksum first (`shasum -a 256 Rung_0.1.0_aarch64.dmg`).
+**Release builds are signed.** The macOS desktop app (`.dmg` and `Rung.app`)
+and `rung` binary are signed with an Apple Developer ID certificate and
+notarized by Apple. The Windows installers (`.exe`, `.msi`) and `rung.exe` are
+Authenticode-signed via Azure Artifact Signing. You can verify any download
+against its checksum file (`shasum -a 256 -c Rung_0.1.0_aarch64.dmg.sha256` on
+macOS, `sha256sum -c` on Linux, or `Get-FileHash` on Windows).
 
 Once installed, the app is offered for controller program files (`.ACD`,
 `.L5X`, TIA Portal, TwinCAT 3 and CODESYS project files): a double-click
@@ -167,10 +170,9 @@ opens one in Rung where no other program opens the type, and Rung is under
 "Open with" where the vendor's software does. It never takes a type from
 the vendor's software. `app/README.md` says how.
 
-The command line's archive holds the program, `rung`, and the notices
-(`LICENSE`, `licenses/`); unpack it and put `rung` somewhere on
-your `PATH`. If macOS refuses to run it because it was downloaded,
-`xattr -d com.apple.quarantine rung` releases it.
+The command line's archive holds the program (`rung` or `rung.exe`) and the
+notices (`LICENSE`, `licenses/`); unpack it and put the binary somewhere on
+your `PATH`.
 
 ## Build from source
 
@@ -180,7 +182,7 @@ packages it is built on do. The repository is three cargo workspaces (the
 root, `app/` and `web/`) that share one `target/` folder.
 
 ```
-git clone <address of this repository>
+git clone https://github.com/tractian/rung.git
 cd rung
 ```
 

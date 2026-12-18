@@ -3,7 +3,7 @@
 Every release is listed here, newest first, with what was added, changed,
 fixed and removed. Versions follow [Semantic Versioning](https://semver.org).
 
-## 0.1.0 (not yet released)
+## 0.1.0 (2026-12-15)
 
 The first release.
 
@@ -14,12 +14,15 @@ The first release.
   saved without the integrity check, and PLCopen XML. A zip archive is
   opened by what it holds. What each reader reads and what it keeps as
   text is in `docs/formats.md`.
-- **The command line**, `rung`: `open`, `show`, `diff`, `xref`, `tags`,
-  `roles`, `print`, `export` and `doctor`. Every command takes `--json`.
-- **The desktop app** for macOS on Apple silicon: the project tree, drawn
-  rungs, hover cards, cross-reference, search, comparison, and themes. It
-  is offered by the system for controller program files without taking a
-  file type from the vendor's software.
+- **The command line**, `rung`, for macOS (Apple silicon), Windows (x86-64)
+  and Linux (x86-64): `open`, `show`, `diff`, `xref`, `tags`, `roles`,
+  `print`, `export` and `doctor`. Every command takes `--json`.
+- **The desktop app** for macOS on Apple silicon (Developer ID signed and
+  notarized) and Windows on x86-64 (NSIS and MSI installers, Authenticode
+  signed via Azure Artifact Signing): the project tree, drawn rungs, hover
+  cards, cross-reference, search, comparison, and themes. It is offered by
+  the system for controller program files without taking a file type from the
+  vendor's software.
 - **The browser build**: the desktop app's page with the same Rust code as
   WebAssembly, in one folder of static files. Files are read in the
   browser's memory and sent nowhere. It can be installed as an app and
@@ -55,9 +58,9 @@ The first release.
 
 ### Not in this release
 
-- A Windows release, a desktop app release for Linux or Intel Macs, and
-  code signing. The macOS app is not signed with a developer identity and
-  not notarized; the README says what to expect on first open.
+- A desktop app release for Linux or Intel Macs, and a bundled offline
+  WebView2 Windows installer (build from source with
+  `app/tauri.offline.conf.json` if needed).
 - CODESYS projects saved with the integrity check, or encrypted.
 - Drawing CFC and SFC, Siemens GRAPH, and function block diagrams other
   than those of CODESYS project files. They are kept as text or named, so

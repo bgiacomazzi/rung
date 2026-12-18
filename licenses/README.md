@@ -12,8 +12,8 @@ and notice files those packages carry, each text printed once.
 | `desktop-macos.txt` | The desktop app, macOS on Apple silicon | `rung-app` | `aarch64-apple-darwin` |
 | `web.txt` | The build for a browser | `rung-web` | `wasm32-unknown-unknown` |
 
-There is no file for the desktop app on Windows or Linux, which is not
-released; the script below makes one for any target.
+There is no separate file yet for Windows or for the Linux desktop app; the
+script below makes one for any target.
 
 What is in a file and what is not:
 

@@ -91,13 +91,12 @@ with the weights, and `LICENSE` and `licenses/` with the licence
 texts of the packages compiled in. The page is compiled into the program.
 Minimum system: macOS 10.15.
 
-The bundle carries an ad-hoc signature (`bundle.macOS.signingIdentity` is
-`-` in `tauri.conf.json`), which Apple silicon needs for any program to run
-and which `codesign --verify --deep --strict` accepts. It is not signed
-with a developer identity and not notarized, so Gatekeeper refuses a
-downloaded copy on first open until the person allows it in System
-Settings, Privacy & Security, Open Anyway; the repository's README walks
-through it. See Signing for what removes that step.
+A local build from source carries an ad-hoc signature
+(`bundle.macOS.signingIdentity` is `-` in `tauri.conf.json`), which Apple
+silicon needs for any program to run and which
+`codesign --verify --deep --strict` accepts. Release builds published by
+`.github/workflows/release.yml` override this to sign with an Apple Developer
+ID certificate and notarize both `Rung.app` and the `.dmg`. See Signing below.
 
 ### Check a build
 
@@ -374,7 +373,9 @@ icon.
 
 ## Windows
 
-There is no Windows release. To make the installers on a Windows machine:
+Signed Windows installers (`-setup.exe` and `.msi`) are published with each
+release by `.github/workflows/release.yml`. To make the installers locally on a
+Windows machine:
 
 1. Install Rust with the MSVC toolchain and the Visual Studio C++ build
    tools.
@@ -434,17 +435,30 @@ machine with WebKitGTK makes a `.deb`, an `.rpm` and an AppImage.
 
 ## Signing
 
-Nothing is signed with a developer identity yet.
+Release builds are signed in CI by `.github/workflows/release.yml` (triggered
+on `v*` tags or `workflow_dispatch`):
 
-**macOS** needs an Apple Developer ID Application certificate and
-notarization. With the certificate in the keychain:
+- **macOS**: signed with an Apple Developer ID Application certificate and
+  notarized and stapled via the App Store Connect API (`APPLE_CERTIFICATE`,
+  `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_API_KEY`,
+  `APPLE_API_ISSUER`, `APPLE_API_KEY_P8`). Both the desktop bundle
+  (`Rung.app` and `.dmg`) and the `rung` CLI binary are signed and notarized.
+- **Windows**: Authenticode-signed with Azure Artifact Signing via OIDC
+  (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` secrets and
+  `AZURE_SIGNING_ENDPOINT`, `AZURE_SIGNING_ACCOUNT`,
+  `AZURE_SIGNING_CERT_PROFILE` variables). The NSIS installer, MSI installer
+  and `rung.exe` are all signed and verified with `Get-AuthenticodeSignature`.
+
+To sign locally on **macOS** with a Developer ID Application certificate in the
+keychain, override `bundle.macOS.signingIdentity` (which defaults to `-` in
+`tauri.conf.json`) and set the App Store Connect API variables:
 
 ```
 export APPLE_SIGNING_IDENTITY="Developer ID Application: <name> (<team id>)"
 export APPLE_API_ISSUER=<issuer id>
 export APPLE_API_KEY=<key id>
 export APPLE_API_KEY_PATH=<path to the .p8 key>
-cargo tauri build
+cargo tauri build --config '{"bundle":{"macOS":{"signingIdentity":"'"$APPLE_SIGNING_IDENTITY"'"}}}'
 ```
 
 The bundler signs with the hardened runtime, sends the app to Apple's notary
@@ -452,10 +466,11 @@ service and staples the ticket. `APPLE_ID`, `APPLE_PASSWORD` and
 `APPLE_TEAM_ID` work in place of the three API variables. Notarization is a
 network step on the build machine.
 
-**Windows** needs a code-signing certificate. Set
+To sign locally on **Windows**, pass a `--config` overlay with
 `bundle.windows.certificateThumbprint`, `digestAlgorithm` (`sha256`) and
-`timestampUrl` in `tauri.conf.json`, or `signCommand` for a signing service
-or hardware token; the bundler then signs the program and both installers.
+`timestampUrl`, or `signCommand` for a signing service (as `release.yml` does
+for Azure Artifact Signing) or hardware token; the bundler then signs the
+program and both installers.
 
 ## Look
 
